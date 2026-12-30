@@ -1,0 +1,48 @@
+{
+  "name": "backlabel",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "scan:keys": "node .github/scripts/scan-key-prefix.mjs",
+    "check:boundaries": "node .github/scripts/check-boundaries.mjs",
+    "check:ownership": "node .github/scripts/check-ownership.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:boundaries && npm run scan:keys"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

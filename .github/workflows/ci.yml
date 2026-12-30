@@ -1,0 +1,120 @@
+# PR마다 도는 자동 시험. 0번 묶음 소유예요.
+# 실패하면 병합하지 않아요.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: 시험, 타입 검사, 키 검색, 구조 규칙
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+
+      - name: 키 머리글자 검색 (저장소)
+        run: npm run scan:keys
+
+      - name: 타입 검사
+        run: npm run typecheck
+
+      - name: 린트
+        run: npm run lint
+
+      - name: 단위 시험
+        run: npm run test
+
+      - name: 구조 규칙 (가짜 응답, 화면의 API 직접 호출, 브라우저의 서버 값, 로그인과 DB)
+        run: npm run check:boundaries
+
+      - name: 묶음 소유 경로
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        # 여기서 받은 HEAD는 PR을 main에 합쳐 본 커밋이고, 첫째 부모가 그때의 main이에요.
+        # 이벤트의 base.sha는 더 오래된 main일 수 있어서, 그 사이 main에 들어온 남의 파일까지
+        # 이 PR이 고친 것으로 세게 돼요.
+        # 둘째 부모가 없으면 합쳐 본 커밋이 아니에요. 그때 첫째 부모를 기준으로 쓰면 PR의 마지막
+        # 커밋만 보게 되니, 검사하지 않고 실패해요.
+        run: |
+          if ! git rev-parse --verify --quiet "HEAD^2" > /dev/null; then
+            echo "::error title=소유 경로 검사 실패::받은 커밋이 PR을 main에 합쳐 본 커밋이 아니에요"
+            exit 1
+          fi
+          node .github/scripts/check-ownership.mjs --branch "$HEAD_REF" --base "$(git rev-parse HEAD^1)"
+
+  build-e2e:
+    name: 빌드, 빌드 결과 키 검색, 휴대폰 폭 화면 시험
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+
+      # 진짜 키는 CI에 없어요. 서버 환경 변수마다 머리글자가 같은 가짜 값을 넣고 빌드한 뒤,
+      # 빌드 결과에 그 값이 섞여 들어갔는지 찾아요. 키를 읽는 코드가 화면이나 정적 파일로 새면 걸려요.
+      # 식품안전나라 키도 실제 모양과 관계없이, 새는지 보려고 같은 머리글자의 가짜 값을 넣어요.
+      # 머리글자를 두 조각으로 나눠 적어 이 파일 자체는 저장소 키 검색에 걸리지 않아요.
+      - name: 빌드 (가짜 키 넣고)
+        run: |
+          export GENRANK_API_KEY="grk""_ci${GITHUB_RUN_ID}canary"
+          export CRON_SECRET="grk""_ci${GITHUB_RUN_ID}cron"
+          export FOODSAFETY_API_KEY="grk""_ci${GITHUB_RUN_ID}foodsafety"
+          npm run build
+
+      - name: 키 머리글자 검색 (빌드 결과)
+        run: node .github/scripts/scan-key-prefix.mjs --dir .next
+
+      - name: Playwright 브라우저 설치
+        run: npx playwright install --with-deps chromium
+
+      - name: 휴대폰 폭 360, 390 화면 시험
+        run: npm run test:e2e
+
+      - name: 휴대폰 폭 화면 사진 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phone-screens
+          path: e2e-screens/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: 실패한 시험 기록 올리기
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

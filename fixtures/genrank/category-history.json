@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "category": {
+    "key": "example-supplements",
+    "name_ko": "예시 영양제",
+    "name_en": "Example supplements",
+    "level": 2,
+    "geo_mode": "country"
+  },
+  "weeks": [
+    {
+      "week_start": "2026-11-29",
+      "methodology_version": "5.1"
+    },
+    {
+      "week_start": "2026-12-06",
+      "methodology_version": "5.1"
+    },
+    {
+      "week_start": "2026-12-13",
+      "methodology_version": "5.1"
+    },
+    {
+      "week_start": "2026-12-20",
+      "methodology_version": "5.1"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ex-brand-1",
+      "slug": "가나다-바이탈",
+      "name": "가나다 바이탈",
+      "current_rank": 1
+    },
+    {
+      "id": "ex-brand-2",
+      "slug": "라마바-뉴트리",
+      "name": "라마바 뉴트리",
+      "current_rank": 2
+    }
+  ],
+  "points": [
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "ex-brand-1",
+      "rank": 1,
+      "score": 8.9
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "ex-brand-2",
+      "rank": 2,
+      "score": 7.4
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "ex-brand-1",
+      "rank": 1,
+      "score": 8.9
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "ex-brand-2",
+      "rank": 2,
+      "score": 7.4
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "ex-brand-1",
+      "rank": 2,
+      "score": 8.9
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "ex-brand-2",
+      "rank": 1,
+      "score": 7.4
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "ex-brand-1",
+      "rank": 1,
+      "score": 8.9
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "ex-brand-2",
+      "rank": 2,
+      "score": 7.4
+    }
+  ]
+}

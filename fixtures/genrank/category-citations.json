@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "category": {
+    "key": "example-supplements",
+    "name_ko": "예시 영양제",
+    "name_en": "Example supplements",
+    "level": 2,
+    "geo_mode": "country"
+  },
+  "week_start": "2026-12-20",
+  "weeks": [
+    "2026-12-20",
+    "2026-12-13"
+  ],
+  "answers": [
+    {
+      "model_id": "assistant-a",
+      "asked": 40,
+      "answers": 40,
+      "cited_answers": 22
+    },
+    {
+      "model_id": "assistant-b",
+      "asked": 40,
+      "answers": 39,
+      "cited_answers": 15
+    }
+  ],
+  "types": [
+    {
+      "type": "media",
+      "by_model": [
+        {
+          "model_id": "assistant-a",
+          "responses": 12,
+          "questions": 6,
+          "answers": 14
+        },
+        {
+          "model_id": "assistant-b",
+          "responses": 6,
+          "questions": 4,
+          "answers": 12
+        }
+      ]
+    },
+    {
+      "type": "shopping",
+      "by_model": [
+        {
+          "model_id": "assistant-a",
+          "responses": 8,
+          "questions": 4,
+          "answers": 10
+        },
+        {
+          "model_id": "assistant-b",
+          "responses": 4,
+          "questions": 2,
+          "answers": 8
+        }
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "domain": "news.example",
+      "type": "media",
+      "responses": 12,
+      "questions": 6,
+      "models": 2,
+      "by_model": [
+        {
+          "model_id": "assistant-a",
+          "responses": 12,
+          "questions": 6,
+          "answers": 14
+        },
+        {
+          "model_id": "assistant-b",
+          "responses": 6,
+          "questions": 4,
+          "answers": 12
+        }
+      ],
+      "urls": [
+        {
+          "url": "https://news.example/health/vitamin-guide",
+          "title": "예시 기사: 영양제 고르는 법",
+          "responses": 7
+        }
+      ]
+    },
+    {
+      "domain": "shop.example",
+      "type": "shopping",
+      "responses": 8,
+      "questions": 4,
+      "models": 2,
+      "by_model": [
+        {
+          "model_id": "assistant-a",
+          "responses": 8,
+          "questions": 4,
+          "answers": 10
+        },
+        {
+          "model_id": "assistant-b",
+          "responses": 4,
+          "questions": 2,
+          "answers": 8
+        }
+      ],
+      "urls": [
+        {
+          "url": "https://shop.example/c/supplements",
+          "title": "예시 쇼핑몰 영양제 목록",
+          "responses": 5
+        }
+      ]
+    }
+  ]
+}

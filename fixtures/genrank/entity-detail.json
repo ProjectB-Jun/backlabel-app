@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "entity": {
+    "id": "ex-brand-1",
+    "slug": "가나다-바이탈",
+    "name": "가나다 바이탈",
+    "type": "brand",
+    "aliases": [
+      "GND Vital"
+    ],
+    "website": "https://brand.example",
+    "region_id": null,
+    "parent_entity_id": null,
+    "categories": [
+      {
+        "key": "example-supplements",
+        "name_ko": "예시 영양제",
+        "name_en": "Example supplements",
+        "level": 2,
+        "geo_mode": "country"
+      }
+    ],
+    "description": "지어낸 시험용 브랜드예요.",
+    "region": null,
+    "parent": null,
+    "score_summary": {
+      "inclusion_rate_4w": 0.42,
+      "trials_4w": 480,
+      "mentions_4w": 202,
+      "questions": 12
+    }
+  },
+  "questions": [
+    {
+      "slug": "example-question-1",
+      "text": "지어낸 질문: 하루 한 알 영양제 추천해 줘",
+      "status": "active",
+      "from_week": "2026-11-29",
+      "to_week": "2026-12-20",
+      "inclusion_rate_4w": 0.5,
+      "mean_rank": 2.1,
+      "models": [
+        {
+          "model_id": "assistant-a",
+          "trials": 40,
+          "mentions": 22,
+          "mean_rank": 1.8,
+          "cited": null
+        }
+      ]
+    }
+  ],
+  "peers": [
+    {
+      "id": "ex-brand-2",
+      "slug": "라마바-뉴트리",
+      "name": "라마바 뉴트리",
+      "category_key": "example-supplements",
+      "rank": 2,
+      "inclusion_rate_4w": 0.35
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# 의존성
+/node_modules
+
+# 시험 결과물
+/coverage
+/playwright-report
+/test-results
+/e2e-screens
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# 비밀 값: 키는 배포 서비스의 비밀 값에만 둬요. 예시 파일만 저장소에 둬요.
+.env*
+!.env.example
+
+# 배포 서비스
+.vercel
+
+# GenRank 응답 저장본과 측정 결과는 공개 저장소에 넣지 않아요(재배포 금지 조항).
+/snapshots
+/genrank-results
+
+# 기타
+.DS_Store
+*.pem
+npm-debug.log*
+
+# AI 작업 도구용 지시 파일은 공개 저장소에 두지 않아요.
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.cursor/
+.windsurfrules
+.github/copilot-instructions.md

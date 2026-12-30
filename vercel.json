@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/collect", "schedule": "0 0 * * *" },
+    { "path": "/api/collect", "schedule": "0 6 * * *" },
+    { "path": "/api/collect", "schedule": "0 12 * * *" },
+    { "path": "/api/collect", "schedule": "0 18 * * *" },
+    { "path": "/api/collect/foodsafety", "schedule": "0 0 * * *" },
+    { "path": "/api/collect/foodsafety", "schedule": "0 6 * * *" },
+    { "path": "/api/collect/foodsafety", "schedule": "0 12 * * *" },
+    { "path": "/api/collect/foodsafety", "schedule": "0 18 * * *" },
+    { "path": "/api/collect/shelf", "schedule": "0 2 * * *" },
+    { "path": "/api/collect/shelf", "schedule": "0 8 * * *" },
+    { "path": "/api/collect/shelf", "schedule": "0 14 * * *" },
+    { "path": "/api/collect/shelf", "schedule": "0 20 * * *" }
+  ]
+}

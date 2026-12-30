@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "category": {
+    "key": "example-supplements",
+    "name_ko": "예시 영양제",
+    "name_en": "Example supplements",
+    "level": 2,
+    "geo_mode": "country"
+  },
+  "week_start": "2026-12-20",
+  "previous_week": "2026-12-13",
+  "methodology_version": "5.1",
+  "total": 4,
+  "offset": 0,
+  "rankings": [
+    {
+      "id": "ex-brand-1",
+      "slug": "가나다-바이탈",
+      "name": "가나다 바이탈",
+      "rank": 1,
+      "score": 9.5,
+      "previous_rank": 2
+    },
+    {
+      "id": "ex-brand-2",
+      "slug": "라마바-뉴트리",
+      "name": "라마바 뉴트리",
+      "rank": 2,
+      "score": 7.8,
+      "previous_rank": 1
+    },
+    {
+      "id": "ex-brand-3",
+      "slug": "sample-vita",
+      "name": "Sample Vita",
+      "rank": 3,
+      "score": 6.1,
+      "previous_rank": null
+    },
+    {
+      "id": "ex-brand-4",
+      "slug": "아자차-헬스",
+      "name": "아자차 헬스",
+      "rank": 4,
+      "score": 4.4,
+      "previous_rank": 4
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "runs": [
+    {
+      "id": "run-example-1",
+      "week_start": "2026-12-27",
+      "scope": "national",
+      "language": "ko",
+      "trigger_type": "schedule",
+      "status": "running",
+      "questions_total": 120,
+      "questions_completed": 64,
+      "started_at": "2026-12-27T00:05:00.000Z",
+      "completed_at": null,
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    },
+    {
+      "id": "run-example-2",
+      "week_start": "2026-12-20",
+      "scope": "national",
+      "language": "ko",
+      "trigger_type": "schedule",
+      "status": "completed",
+      "questions_total": 120,
+      "questions_completed": 120,
+      "started_at": "2026-12-20T00:05:00.000Z",
+      "completed_at": "2026-12-20T09:30:00.000Z",
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    },
+    {
+      "id": "run-example-3",
+      "week_start": "2026-12-20",
+      "scope": "regional",
+      "language": "ko",
+      "trigger_type": "schedule",
+      "status": "completed",
+      "questions_total": 120,
+      "questions_completed": 120,
+      "started_at": "2026-12-20T00:05:00.000Z",
+      "completed_at": "2026-12-20T11:00:00.000Z",
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    },
+    {
+      "id": "run-example-4",
+      "week_start": "2026-11-29",
+      "scope": "national",
+      "language": "en",
+      "trigger_type": "schedule",
+      "status": "completed",
+      "questions_total": 120,
+      "questions_completed": 120,
+      "started_at": "2026-11-29T00:05:00.000Z",
+      "completed_at": "2026-11-29T12:00:00.000Z",
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    },
+    {
+      "id": "run-example-5",
+      "week_start": "2026-12-13",
+      "scope": "national",
+      "language": "ko",
+      "trigger_type": "schedule",
+      "status": "completed",
+      "questions_total": 120,
+      "questions_completed": 120,
+      "started_at": "2026-12-13T00:05:00.000Z",
+      "completed_at": "2026-12-13T09:10:00.000Z",
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    },
+    {
+      "id": "run-example-6",
+      "week_start": "2026-12-06",
+      "scope": "national",
+      "language": "ko",
+      "trigger_type": "schedule",
+      "status": "failed",
+      "questions_total": 120,
+      "questions_completed": 64,
+      "started_at": "2026-12-06T00:05:00.000Z",
+      "completed_at": null,
+      "routes": {
+        "batch": 80,
+        "direct": 30,
+        "openrouter": 10
+      }
+    }
+  ]
+}

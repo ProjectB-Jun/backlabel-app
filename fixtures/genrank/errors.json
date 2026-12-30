@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "name": "401 키 없음",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": "Missing or unknown API key.",
+        "code": "UNAUTHORIZED"
+      },
+      "expect": "unauthorized"
+    },
+    {
+      "name": "403 경로 금지",
+      "status": 403,
+      "headers": {},
+      "body": {
+        "error": "This key may not call this route.",
+        "code": "FORBIDDEN"
+      },
+      "expect": "unauthorized"
+    },
+    {
+      "name": "404 없는 카테고리",
+      "status": 404,
+      "headers": {},
+      "body": {
+        "error": "No such category in this language.",
+        "code": "NOT_FOUND"
+      },
+      "expect": "not_found"
+    },
+    {
+      "name": "404 측정 없는 주",
+      "status": 404,
+      "headers": {},
+      "body": {
+        "error": "Nothing was measured for that week.",
+        "code": "WEEK_NOT_MEASURED"
+      },
+      "expect": "week_not_measured"
+    },
+    {
+      "name": "410 빠진 개체",
+      "status": 410,
+      "headers": {},
+      "body": {
+        "error": "The entity was removed from the index.",
+        "code": "GONE"
+      },
+      "expect": "not_found"
+    },
+    {
+      "name": "400 매개변수 오류",
+      "status": 400,
+      "headers": {},
+      "body": {
+        "error": "language is required.",
+        "code": "VALIDATION_ERROR"
+      },
+      "expect": "bad_request"
+    },
+    {
+      "name": "429 분당 초과",
+      "status": 429,
+      "headers": {
+        "Retry-After": "17",
+        "X-RateLimit-Limit": "10",
+        "X-RateLimit-Remaining": "0",
+        "X-Quota-Remaining": "88",
+        "X-Quota-Month-Remaining": "950"
+      },
+      "body": {
+        "error": "Too many requests this minute. Wait 17 seconds.",
+        "code": "RATE_LIMITED",
+        "retry_after_seconds": 17,
+        "retry_at": "2026-12-21T01:00:17.000Z",
+        "limits": {
+          "per_minute": 10,
+          "per_day": 100,
+          "per_month": 1000
+        },
+        "remaining": {
+          "day": 88,
+          "month": 950
+        },
+        "docs": "https://www.genrank.com/data/api"
+      },
+      "expect": "rate_limited",
+      "retryAfterSeconds": 17
+    },
+    {
+      "name": "429 하루 한도 소진",
+      "status": 429,
+      "headers": {
+        "Retry-After": "54000",
+        "X-Quota-Remaining": "0",
+        "X-Quota-Month-Remaining": "900"
+      },
+      "body": {
+        "error": "Daily quota used up.",
+        "code": "QUOTA_EXCEEDED",
+        "retry_after_seconds": 54000,
+        "retry_at": "2026-12-21T16:00:00.000Z",
+        "limits": {
+          "per_minute": 10,
+          "per_day": 100,
+          "per_month": 1000
+        },
+        "remaining": {
+          "day": 0,
+          "month": 900
+        },
+        "docs": "https://www.genrank.com/data/api"
+      },
+      "expect": "quota",
+      "retryAfterSeconds": 54000
+    },
+    {
+      "name": "429 한 달 한도 소진, 머리말 없음",
+      "status": 429,
+      "headers": {},
+      "body": {
+        "error": "Monthly quota used up.",
+        "code": "QUOTA_EXCEEDED",
+        "retry_after_seconds": 864000,
+        "limits": {
+          "per_minute": 10,
+          "per_day": 100,
+          "per_month": 1000
+        },
+        "remaining": {
+          "day": 40,
+          "month": 0
+        },
+        "docs": "https://www.genrank.com/data/api"
+      },
+      "expect": "quota",
+      "retryAfterSeconds": 864000
+    },
+    {
+      "name": "503 색인 응답 없음",
+      "status": 503,
+      "headers": {
+        "Retry-After": "5"
+      },
+      "body": {
+        "error": "Index did not answer in time.",
+        "code": "UNAVAILABLE"
+      },
+      "expect": "unavailable",
+      "retryAfterSeconds": 5
+    },
+    {
+      "name": "500 서버 오류",
+      "status": 500,
+      "headers": {},
+      "body": {
+        "error": "Internal error.",
+        "code": "INTERNAL_ERROR"
+      },
+      "expect": "unavailable"
+    },
+    {
+      "name": "301 합쳐진 개체",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.genrank.com/api/v2/entities/ex-brand-9?language=ko"
+      },
+      "body": {
+        "redirected_to": {
+          "id": "ex-brand-9",
+          "slug": "합친-브랜드"
+        }
+      },
+      "expect": "moved",
+      "movedToId": "ex-brand-9"
+    },
+    {
+      "name": "301 본문 없이 Location만",
+      "status": 301,
+      "headers": {
+        "Location": "/api/v2/entities/ex-brand-8"
+      },
+      "body": null,
+      "expect": "moved",
+      "movedToId": "ex-brand-8"
+    }
+  ]
+}

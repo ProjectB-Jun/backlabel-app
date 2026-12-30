@@ -1,0 +1,1815 @@
+{
+ "version": 1,
+ "builtAt": "2026-12-22T02:00:00.000Z",
+ "inputs": "sample",
+ "weekStart": "2026-12-20",
+ "fetchedAt": "2026-12-21T01:00:00.000Z",
+ "category": {
+  "key": "sample-supplements",
+  "name": "비타민 및 영양제",
+  "sourceUrl": "https://www.genrank.com/ko-kr/c/sample-supplements"
+ },
+ "topicName": "영양제",
+ "checked": {
+  "reports": {
+   "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+   "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030",
+   "asOf": "2026-12-21"
+  },
+  "recalls": {
+   "source": "식품안전나라 회수·판매중지 정보",
+   "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490",
+   "asOf": "2026-12-21"
+  },
+  "penalties": {
+   "source": "식품안전나라 행정처분결과",
+   "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470",
+   "asOf": "2026-12-21"
+  }
+ },
+ "entries": [
+  {
+   "id": "sample-kkeudeokdam",
+   "slug": "kkeudeokdam",
+   "name": "끄덕담",
+   "rank": 1,
+   "previousRank": 3,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/kkeudeokdam",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000001",
+     "name": "봄눈재팜",
+     "by": "product",
+     "productCount": 3,
+     "products": [
+      {
+       "name": "끄덕담 비타민D 1000IU",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-kkeudeokdam-bom-1",
+        "asOf": "2024-01-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "끄덕담 비타민D 2000IU",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "20 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(20 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-kkeudeokdam-bom-2",
+        "asOf": "2023-01-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "끄덕담 키즈 비타민D 젤리",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "30 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(30 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-kkeudeokdam-bom-3",
+        "asOf": "2022-01-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "끄덕담 비타민D 1000IU",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "오보록 비타민D 5000IU",
+        "reason": "비타민D 함량이 표시한 양보다 적음",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r1",
+         "asOf": "2026-11-21",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-neurupin",
+   "slug": "neurupin",
+   "name": "느루핀",
+   "rank": 2,
+   "previousRank": 1,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/neurupin",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000002",
+     "name": "서릿골바이오",
+     "by": "product",
+     "productCount": 3,
+     "products": [
+      {
+       "name": "느루핀 멀티비타민",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-neurupin-seo-1",
+        "asOf": "2024-02-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "느루핀 비타민D3 4000IU",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "20 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(20 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-neurupin-seo-2",
+        "asOf": "2023-02-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "느루핀 마그네슘",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "30 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(30 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-neurupin-seo-3",
+        "asOf": "2022-02-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "느루핀 멀티비타민",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [
+       {
+        "type": "과태료 부과",
+        "violation": "종업원 건강진단을 받지 않음",
+        "agency": "지어낸시 위생과",
+        "publicUntil": "2099-12-31",
+        "evidence": {
+         "source": "식품안전나라 행정처분결과",
+         "recordId": "sample-p1",
+         "asOf": "2026-08-05",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470"
+        }
+       }
+      ],
+      "complete": true
+     }
+    },
+    {
+     "id": "00000000004",
+     "name": "두메찬식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "느루핀 비타민C 츄어블",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-neurupin-du-1",
+        "asOf": "2024-02-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "느루핀 비타민C 츄어블",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "두메찬 잔대가루",
+        "reason": "대장균 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r2",
+         "asOf": "2026-10-08",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 도라지차",
+        "reason": "소비기한 표시 누락",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r3",
+         "asOf": "2026-07-02",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 볶은깨",
+        "reason": "금속 이물 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r4",
+         "asOf": "2025-09-17",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-salpindal",
+   "slug": "salpindal",
+   "name": "살핀달",
+   "rank": 3,
+   "previousRank": 2,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/salpindal",
+   "kind": "name",
+   "makers": [],
+   "unsure": null
+  },
+  {
+   "id": "sample-oborok",
+   "slug": "oborok",
+   "name": "오보록",
+   "rank": 4,
+   "previousRank": 4,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/oborok",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000001",
+     "name": "봄눈재팜",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "오보록 비타민D 5000IU",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-oborok-bom-1",
+        "asOf": "2024-04-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "오보록 비타민D 5000IU",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "name",
+        "productName": "오보록 비타민D 5000IU",
+        "reason": "비타민D 함량이 표시한 양보다 적음",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r1",
+         "asOf": "2026-11-21",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-moonmark-verified",
+   "slug": "moonmark-verified",
+   "name": "Moonmark Verified",
+   "rank": 5,
+   "previousRank": 6,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/moonmark-verified",
+   "kind": "mark",
+   "makers": [],
+   "unsure": null
+  },
+  {
+   "id": "sample-chorongku-omega3",
+   "slug": "chorongku-omega3",
+   "name": "초롱쿠 식물성 퓨어 알티지 오메가3",
+   "rank": 6,
+   "previousRank": 9,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/chorongku-omega3",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000002",
+     "name": "서릿골바이오",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "초롱쿠 식물성 퓨어 알티지 오메가3 1200",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-chorongku-omega3-seo-1",
+        "asOf": "2024-06-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "초롱쿠 식물성 퓨어 알티지 오메가3 1200",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [
+       {
+        "type": "과태료 부과",
+        "violation": "종업원 건강진단을 받지 않음",
+        "agency": "지어낸시 위생과",
+        "publicUntil": "2099-12-31",
+        "evidence": {
+         "source": "식품안전나라 행정처분결과",
+         "recordId": "sample-p1",
+         "asOf": "2026-08-05",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470"
+        }
+       }
+      ],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-modorion",
+   "slug": "modorion",
+   "name": "모도리온",
+   "rank": 7,
+   "previousRank": 5,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/modorion",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000004",
+     "name": "두메찬식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "모도리온 종합비타민 플러스",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-modorion-du-1",
+        "asOf": "2024-07-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "모도리온 종합비타민 플러스",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "두메찬 잔대가루",
+        "reason": "대장균 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r2",
+         "asOf": "2026-10-08",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 도라지차",
+        "reason": "소비기한 표시 누락",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r3",
+         "asOf": "2026-07-02",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 볶은깨",
+        "reason": "금속 이물 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r4",
+         "asOf": "2025-09-17",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-duruming",
+   "slug": "duruming",
+   "name": "두루밍",
+   "rank": 8,
+   "previousRank": 7,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/duruming",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000003",
+     "name": "너울목헬스",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "두루밍 데일리 비타민",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-duruming-neo-1",
+        "asOf": "2024-08-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "두루밍 데일리 비타민",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-poseuldam",
+   "slug": "poseuldam",
+   "name": "포슬담 (서릿골 브랜드)",
+   "rank": 9,
+   "previousRank": null,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/poseuldam",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000002",
+     "name": "서릿골바이오",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "포슬담 홍삼정",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 고형분: 60% 이상\n3) 납(mg/kg): 1.0 이하\n4) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-poseuldam-seo-1",
+        "asOf": "2024-09-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "포슬담 홍삼정",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [
+       {
+        "type": "과태료 부과",
+        "violation": "종업원 건강진단을 받지 않음",
+        "agency": "지어낸시 위생과",
+        "publicUntil": "2099-12-31",
+        "evidence": {
+         "source": "식품안전나라 행정처분결과",
+         "recordId": "sample-p1",
+         "asOf": "2026-08-05",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470"
+        }
+       }
+      ],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-hanuibum",
+   "slug": "hanuibum",
+   "name": "하늬붐",
+   "rank": 10,
+   "previousRank": 8,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/hanuibum",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000003",
+     "name": "너울목헬스",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "하늬붐 유산균",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "프로바이오틱스 수",
+         "amount": "10,000,000,000(100억) CFU",
+         "per": "2 g"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 프로바이오틱스 수: 10,000,000,000(100억) CFU / 2 g\n3) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-hanuibum-neo-1",
+        "asOf": "2024-10-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": null,
+     "recalls": {
+      "found": [],
+      "complete": false
+     },
+     "penalties": {
+      "found": [],
+      "complete": false
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-dumechan",
+   "slug": "dumechan",
+   "name": "두메찬식품",
+   "rank": 11,
+   "previousRank": 12,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/dumechan",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000004",
+     "name": "두메찬식품",
+     "by": "company",
+     "productCount": 6,
+     "products": [
+      {
+       "name": "모락핏 골드 스틱",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-dumechan-morakpit-du-1",
+        "asOf": "2024-12-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "두메찬식품 홍삼정",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 고형분: 60% 이상\n3) 납(mg/kg): 1.0 이하\n4) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-dumechan-du-1",
+        "asOf": "2024-11-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "모도리온 종합비타민 플러스",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-modorion-du-1",
+        "asOf": "2024-07-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "흐늘봄결 칼슘",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "칼슘",
+         "amount": "210 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 칼슘: 표시량(210 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-heuneulbom-du-1",
+        "asOf": "2024-07-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      },
+      {
+       "name": "옴폭담 비타민D 4000",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-du-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "두메찬식품 홍삼정",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "두메찬 잔대가루",
+        "reason": "대장균 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r2",
+         "asOf": "2026-10-08",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 도라지차",
+        "reason": "소비기한 표시 누락",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r3",
+         "asOf": "2026-07-02",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 볶은깨",
+        "reason": "금속 이물 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r4",
+         "asOf": "2025-09-17",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-dumechan-morakpit",
+   "slug": "dumechan-morakpit",
+   "name": "두메찬식품 모락핏 골드 시리즈",
+   "rank": 12,
+   "previousRank": null,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/dumechan-morakpit",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000004",
+     "name": "두메찬식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "모락핏 골드 스틱",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-dumechan-morakpit-du-1",
+        "asOf": "2024-12-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "모락핏 골드 스틱",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "두메찬 잔대가루",
+        "reason": "대장균 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r2",
+         "asOf": "2026-10-08",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 도라지차",
+        "reason": "소비기한 표시 누락",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r3",
+         "asOf": "2026-07-02",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 볶은깨",
+        "reason": "금속 이물 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r4",
+         "asOf": "2025-09-17",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-mungesol",
+   "slug": "mungesol",
+   "name": "뭉게솔",
+   "rank": 13,
+   "previousRank": 10,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/mungesol",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000001",
+     "name": "봄눈재팜",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "뭉게솔 아연 미니",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-mungesol-bom-1",
+        "asOf": "2024-01-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "뭉게솔 아연 미니",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "오보록 비타민D 5000IU",
+        "reason": "비타민D 함량이 표시한 양보다 적음",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r1",
+         "asOf": "2026-11-21",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-moru-nuvo",
+   "slug": "moru-nuvo",
+   "name": "Moru Nuvo",
+   "rank": 14,
+   "previousRank": 17,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/moru-nuvo",
+   "kind": "name",
+   "makers": [],
+   "unsure": null
+  },
+  {
+   "id": "sample-opokdam",
+   "slug": "opokdam",
+   "name": "옴폭담",
+   "rank": 15,
+   "previousRank": 14,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/opokdam",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000003",
+     "name": "너울목헬스",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "옴폭담 비타민D 젤리",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-neo-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "옴폭담 비타민D 젤리",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    },
+    {
+     "id": "00000000004",
+     "name": "두메찬식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "옴폭담 비타민D 4000",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-du-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "옴폭담 비타민D 4000",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "두메찬 잔대가루",
+        "reason": "대장균 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r2",
+         "asOf": "2026-10-08",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 도라지차",
+        "reason": "소비기한 표시 누락",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r3",
+         "asOf": "2026-07-02",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       },
+       {
+        "about": "other",
+        "productName": "두메찬 볶은깨",
+        "reason": "금속 이물 기준 부적합",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r4",
+         "asOf": "2025-09-17",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    },
+    {
+     "id": "00000000001",
+     "name": "봄눈재팜",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "옴폭담 비타민D 1000",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-bom-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "옴폭담 비타민D 1000",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [
+       {
+        "about": "other",
+        "productName": "오보록 비타민D 5000IU",
+        "reason": "비타민D 함량이 표시한 양보다 적음",
+        "grade": "3등급",
+        "evidence": {
+         "source": "식품안전나라 회수·판매중지 정보",
+         "recordId": "sample-r1",
+         "asOf": "2026-11-21",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0490"
+        }
+       }
+      ],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    },
+    {
+     "id": "name:살구골식품",
+     "name": "살구골식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "옴폭담 비타민D 정",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-noLicense-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "옴폭담 비타민D 정",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": false
+     },
+     "penalties": {
+      "found": [],
+      "complete": false
+     }
+    },
+    {
+     "id": "00000000002",
+     "name": "서릿골바이오",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "옴폭담 비타민D 키즈",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-opokdam-seo-1",
+        "asOf": "2024-03-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "옴폭담 비타민D 키즈",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [
+       {
+        "type": "과태료 부과",
+        "violation": "종업원 건강진단을 받지 않음",
+        "agency": "지어낸시 위생과",
+        "publicUntil": "2099-12-31",
+        "evidence": {
+         "source": "식품안전나라 행정처분결과",
+         "recordId": "sample-p1",
+         "asOf": "2026-08-05",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470"
+        }
+       }
+      ],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-chalbangku",
+   "slug": "chalbangku",
+   "name": "찰방쿠",
+   "rank": 16,
+   "previousRank": 15,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/chalbangku",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "name:살구골식품",
+     "name": "살구골식품",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "찰방쿠 칼슘 정",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "칼슘",
+         "amount": "210 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 칼슘: 표시량(210 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-chalbangku-noLicense-1",
+        "asOf": "2024-04-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "찰방쿠 칼슘 정",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": false
+     },
+     "penalties": {
+      "found": [],
+      "complete": false
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-kkomul-haru",
+   "slug": "kkomul-haru",
+   "name": "꼬물꼬물 해바라기 창가 하루 한 알",
+   "rank": 17,
+   "previousRank": null,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/kkomul-haru",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000003",
+     "name": "너울목헬스",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "꼬물꼬물 해바라기 창가 하루 한 알 캡슐",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민C",
+         "amount": "100 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민D",
+         "amount": "10 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민E",
+         "amount": "11 mg α-TE",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민C: 표시량(100 mg/ 1200 mg)의 80 ~ 150%\n3) 비타민D: 표시량(10 ㎍/ 1200 mg)의 80 ~ 180%\n4) 비타민E: 표시량(11 mg α-TE/ 1200 mg)의 80 ~ 150%\n5) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-kkomul-haru-neo-1",
+        "asOf": "2024-05-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "꼬물꼬물 해바라기 창가 하루 한 알 캡슐",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-poljjakrun",
+   "slug": "poljjakrun",
+   "name": "폴짝룬",
+   "rank": 18,
+   "previousRank": 13,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/poljjakrun",
+   "kind": "name",
+   "makers": [
+    {
+     "id": "00000000002",
+     "name": "서릿골바이오",
+     "by": "product",
+     "productCount": 1,
+     "products": [
+      {
+       "name": "폴짝룬 비타민B 맥스",
+       "functions": "칼슘과 인이 흡수되고 이용되는데 필요, 뼈의 형성과 유지에 필요",
+       "ingredients": "비타민D",
+       "caution": "임산부, 수유부는 섭취 전에 전문가와 상담할 것\n이상 사례가 나타나면 섭취를 멈출 것",
+       "intake": "1일 1회, 1회 1정을 물과 함께 섭취하십시오.",
+       "amounts": [
+        {
+         "name": "비타민B1",
+         "amount": "1.2 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민B2",
+         "amount": "1.4 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "나이아신",
+         "amount": "15 mg NE",
+         "per": "1200 mg"
+        },
+        {
+         "name": "판토텐산",
+         "amount": "5 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민B6",
+         "amount": "1.5 mg",
+         "per": "1200 mg"
+        },
+        {
+         "name": "엽산",
+         "amount": "400 ㎍ DFE",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비타민B12",
+         "amount": "2.4 ㎍",
+         "per": "1200 mg"
+        },
+        {
+         "name": "비오틴",
+         "amount": "30 ㎍",
+         "per": "1200 mg"
+        }
+       ],
+       "standards": "1) 성상: 고유의 색택과 향미가 있는 정제\n2) 비타민B1: 표시량(1.2 mg/ 1200 mg)의 80 ~ 180%\n3) 비타민B2: 표시량(1.4 mg/ 1200 mg)의 80 ~ 180%\n4) 나이아신: 표시량(15 mg NE/ 1200 mg)의 80 ~ 180%\n5) 판토텐산: 표시량(5 mg/ 1200 mg)의 80 ~ 180%\n6) 비타민B6: 표시량(1.5 mg/ 1200 mg)의 80 ~ 150%\n7) 엽산: 표시량(400 ㎍ DFE/ 1200 mg)의 80 ~ 180%\n8) 비타민B12: 표시량(2.4 ㎍/ 1200 mg)의 80 ~ 180%\n9) 비오틴: 표시량(30 ㎍/ 1200 mg)의 80 ~ 180%\n10) 대장균군: 음성",
+       "evidence": {
+        "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+        "recordId": "sample-poljjakrun-seo-1",
+        "asOf": "2024-06-15",
+        "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+       }
+      }
+     ],
+     "confirmed": {
+      "by": "ai",
+      "product": "폴짝룬 비타민B 맥스",
+      "checkedOn": "2026-12-21"
+     },
+     "recalls": {
+      "found": [],
+      "complete": true
+     },
+     "penalties": {
+      "found": [
+       {
+        "type": "과태료 부과",
+        "violation": "종업원 건강진단을 받지 않음",
+        "agency": "지어낸시 위생과",
+        "publicUntil": "2099-12-31",
+        "evidence": {
+         "source": "식품안전나라 행정처분결과",
+         "recordId": "sample-p1",
+         "asOf": "2026-08-05",
+         "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0470"
+        }
+       }
+      ],
+      "complete": true
+     }
+    }
+   ],
+   "unsure": null
+  },
+  {
+   "id": "sample-heuneulbom",
+   "slug": "heuneulbom",
+   "name": "흐늘봄",
+   "rank": 19,
+   "previousRank": 19,
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/heuneulbom",
+   "kind": "name",
+   "makers": [],
+   "unsure": "similar"
+  }
+ ]
+}

@@ -1,0 +1,1493 @@
+/*
+ * 추천의 뒷면 공통 스타일. 규칙의 근거는 docs/design-rules.md에 있고, 이 파일은 그 문서를
+ * 그대로 옮긴 것이에요. 규칙을 바꿀 때는 문서를 먼저 고쳐요.
+ *
+ * - 기준 폭 360px, 본문 최대 폭 640px, 한 줄 세로 흐름
+ * - 첫 화면은 선반에 놓인 약통. 통은 3D로 그리고, 그 밖의 화면에는 그림자와 윤기를 두지 않음
+ * - 기록은 굵은 가로줄(먹색 2px)과 가는 줄(1px)로 나누고 상자를 늘어놓지 않음
+ * - 화면 색 열 가지, 밝은 화면 하나. 글자 대비는 components/design-rules.test.ts가 재요
+ * - 기기 글꼴, 굵기 400과 700, 13px 이상
+ * - 여백은 4, 8, 12, 16, 24, 32, 48px
+ * - 그라데이션, 그림자, 흐림, 빛 번짐 없음
+ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #ffffff;
+  --wall: #dfe4e8;
+  --ink: #30353b;
+  --muted: #535a62;
+  --wood: #e2d1b6;
+  --wood-side: #b99d73;
+  --butter: #f2e4b8;
+  --desk: #efede7;
+  --mint: #cfe0d6;
+  --hairline: #d3d8de;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --measure: 640px;
+  --gutter: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right));
+  --tap: 44px;
+  --radius: 2px;
+  --rule-thin: 1px;
+  --rule-heavy: 2px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR",
+    "Malgun Gothic", sans-serif;
+
+  --text-brand: 2.75rem; /* 44px 브랜드 화면의 이름 */
+  --text-company: 2.5rem; /* 40px 회사 이름 */
+  --text-lead: 2.125rem; /* 34px 서비스 한 줄 */
+  --text-figure: 1.75rem; /* 28px 핵심 숫자 */
+  --text-record: 1.5rem; /* 24px 기록 제목 */
+  --text-title: 1.25rem; /* 20px 목록 제목 */
+  --text-bar: 1.0625rem; /* 17px 아래 막대의 이름 */
+  --text-body: 1rem; /* 16px 본문, 이름과 값 줄 */
+  --text-support: 0.9375rem; /* 15px 보조 문장 */
+  --text-small: 0.8125rem; /* 13px 근거, 측정 주, 출처 */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+.bl-intro__lead {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-lead);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--text-record);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-title);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+/* 링크는 먹색에 밑줄. 손을 대면 보조 글자색 */
+
+a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 120ms ease-out;
+}
+
+a:hover {
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.bl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bl-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 화면 틀: 좌우 16px, 본문 최대 640px. 벽(.bl-wall)만 화면 끝까지 닿아요 */
+
+.bl-header__inner,
+.bl-shell > main > :not(.bl-wall),
+.bl-wall > :not(.bl-shelf, .bl-stage),
+.bl-shelf__note > *,
+.bl-bar__inner,
+.bl-stage__tip,
+.bl-footer__inner {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+}
+
+.bl-header {
+  background: var(--wall);
+}
+
+.bl-header__inner {
+  display: flex;
+  align-items: center;
+}
+
+.bl-header__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bl-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-support);
+  cursor: pointer;
+}
+
+.bl-sound:hover {
+  color: var(--muted);
+}
+
+.bl-shell {
+  flex: 1 0 auto;
+  padding-bottom: var(--space-7);
+}
+
+.bl-shell > main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bl-shell > main > :first-child:not(.bl-wall) {
+  margin-top: var(--space-5);
+}
+
+/* 벽: 머리와 이어지는 옅은 회색 바탕. 제목과 약통이 놓이는 자리 */
+
+.bl-wall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+  background: var(--wall);
+}
+
+/* 벽 안의 맨 윗줄: 돌아가는 링크와 제품 종류 */
+
+.bl-trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bl-trail > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+}
+
+/* 본문 사이의 색 칸 */
+
+.bl-panel {
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+}
+
+.bl-panel[data-tone="mint"] {
+  background: var(--mint);
+}
+
+.bl-panel > h2 {
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.bl-panel .bl-source,
+.bl-panel .bl-change__label {
+  color: var(--ink);
+}
+
+.bl-shell > main > .bl-panel:last-child {
+  margin-bottom: calc(-1 * var(--space-7));
+}
+
+/* 지어낸 자료라는 표시. 배포에서는 나오지 않아요 */
+
+.bl-sample {
+  padding: var(--space-2) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-support);
+}
+
+/* 바닥: 화면 맨 아래 출처 줄 */
+
+.bl-footer {
+  border-top: var(--rule-heavy) solid var(--ink);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.bl-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5) max(var(--space-7), env(safe-area-inset-bottom));
+}
+
+.bl-footer__source {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 화면 맨 아래에 작게 적는 안내 */
+
+.bl-fine {
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+/* 서비스 한 줄 */
+
+.bl-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-intro__lead {
+  font-size: var(--text-support);
+}
+
+/* 큰 구획: 위에 굵은 줄, 줄과 제목 사이 8px */
+
+.bl-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-section__desc {
+  color: var(--muted);
+  font-size: var(--text-support);
+}
+
+/* 이름과 값 한 줄: 이름 왼쪽, 값 오른쪽. 좁으면 값이 아래로 내려가도 오른쪽 정렬 */
+
+.bl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+}
+
+.bl-row__value {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 근거 줄: 출처 · 측정 주 · 원본 보기 */
+
+.bl-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+/* 접어 둔 근거 줄. 출처와 측정 주만 한 줄로 보여요. 스크립트 없이 여닫아요 */
+
+.bl-source-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  min-height: var(--tap);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bl-source-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 펼침 표시는 마지막 낱말에 붙여요. 좁은 화면에서 표시만 다음 줄로 내려가지 않아요 */
+.bl-source-fold > summary > :last-child {
+  white-space: nowrap;
+}
+
+.bl-source-fold > summary > :last-child::after {
+  content: "+" / "";
+  margin-left: var(--space-2);
+  color: var(--ink);
+  font-size: var(--text-body);
+}
+
+.bl-source-fold[open] > summary > :last-child::after {
+  content: "−" / "";
+}
+
+.bl-source__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  color: var(--ink);
+}
+
+.bl-icon {
+  width: 0.875em;
+  height: 0.875em;
+  flex: none;
+}
+
+.bl-tag {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: var(--radius);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+/* 값 하나: 이름과 핵심 숫자를 한 줄에 */
+
+.bl-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-figure > .bl-figure__meta,
+.bl-figure > .bl-source {
+  flex-basis: 100%;
+}
+
+.bl-figure__label {
+  font-weight: 700;
+}
+
+.bl-figure__value {
+  margin-left: auto;
+  text-align: right;
+  font-size: var(--text-figure);
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-figure__unit {
+  margin-left: var(--space-1);
+  font-size: var(--text-body);
+}
+
+.bl-figure__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* 지난주와 달라진 것: 방향과 상관없이 굵은 먹색, 화살표 글자와 숫자 */
+
+.bl-change {
+  font-size: var(--text-support);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-change__label {
+  color: var(--muted);
+  margin-right: var(--space-1);
+}
+
+.bl-change[data-direction="up"] .bl-change__text,
+.bl-change[data-direction="down"] .bl-change__text {
+  font-weight: 700;
+}
+
+.bl-change[data-direction="same"] .bl-change__text,
+.bl-change[data-direction="none"] .bl-change__text {
+  color: var(--muted);
+}
+
+.bl-change__arrow {
+  margin-right: var(--space-1);
+}
+
+/* 순위 목록: 이름과 값을 한 줄씩 적은 목록 */
+
+.bl-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-rank-list {
+  list-style: none;
+  padding: 0;
+}
+
+.bl-rank-list__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: baseline;
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-rank-list__rank {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-rank-list__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bl-rank-list__name {
+  font-weight: 700;
+}
+
+/* 이름만이 아니라 줄 전체를 눌러도 열려요 */
+.bl-rank-list__name > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bl-rank-list__record {
+  font-weight: 700;
+}
+
+.bl-rank-list__meta {
+  color: var(--muted);
+  font-size: var(--text-support);
+}
+
+/* 이름과 바뀐 순위를 한 줄씩 */
+
+.bl-moves {
+  list-style: none;
+  padding: 0;
+}
+
+.bl-moves > li {
+  padding-block: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-moves a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+/* 이름과 회사 이름의 크기. 길면 한 단계씩 줄이고, 가장 작은 단계에서는 줄을 바꿔요 */
+
+.bl-name[data-size="brand"] {
+  font-size: var(--text-brand);
+}
+
+.bl-name[data-size="company"] {
+  font-size: var(--text-company);
+  line-height: 1.15;
+}
+
+.bl-name[data-size="lead"] {
+  font-size: var(--text-lead);
+}
+
+.bl-name[data-size="figure"] {
+  font-size: var(--text-figure);
+}
+
+/* 책상에서 내려온 나무 판. 화면에 하나뿐이고, 기록이 판을 따라 위에서 아래로 놓여요 */
+
+.bl-route {
+  list-style: none;
+  padding: 0;
+}
+
+.bl-shell > main > .bl-route,
+.bl-shell > main > .bl-forks {
+  margin-top: calc(-1 * var(--space-6));
+}
+
+.bl-route__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-6) 0 var(--space-2) var(--space-7);
+}
+
+/*
+ * 책상에서 내려온 나무 판. 결이 칸마다 끊기지 않게 목록 전체에 한 번만 깔아요. 그림의 아래 끝을 목록의 끝에
+ * 맞춰서, 이어지는 갈래 제목 옆의 판과도 결이 이어져요.
+ */
+
+.bl-route,
+.bl-forks > h2 {
+  position: relative;
+  isolation: isolate;
+}
+
+.bl-route::before,
+.bl-forks > h2::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  background-color: var(--wood);
+  background-image: url("../components/plank.webp");
+  background-position: 0 100%;
+  background-size: 28px 560px;
+}
+
+/* 갈래로 이어지지 않으면 마지막 칸의 표시 아래에서 끝나요 */
+
+.bl-route:not([data-continues]) > .bl-route__step:last-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  background: var(--paper);
+}
+
+/* 나무 판 위의 네모: 기록은 채우고, 회사는 길게, 찾지 못한 것은 테두리만 */
+
+.bl-route__mark {
+  position: absolute;
+  top: 40px;
+  left: 7px;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+}
+
+/* 통 바로 아래의 답은 첫 화면에 보이도록 위로 붙여요 */
+
+.bl-route__step:first-child {
+  padding-top: var(--space-2);
+}
+
+.bl-route__step:first-child > .bl-route__mark {
+  top: 19px;
+}
+
+.bl-route__step[data-kind="maker"] > .bl-route__mark {
+  top: 28px;
+  height: 44px;
+}
+
+.bl-route__step[data-kind="none"] > .bl-route__mark {
+  background: transparent;
+  border: 2px solid var(--ink);
+}
+
+.bl-route__step[data-kind="none"] > h2 {
+  font-size: var(--text-title);
+}
+
+/* 누구의 기록인지 알리는 문장이라 본문보다 약하게 두지 않아요 */
+
+.bl-route__note {
+  font-weight: 700;
+}
+
+/* 회사가 바뀌는 곳. 이름이 비슷한 회사가 이어져도 기록이 섞여 보이지 않게 굵은 줄로 나눠요 */
+
+.bl-route__step[data-kind="maker"] {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 0;
+}
+
+.bl-route__step[data-kind="maker"] > h2 {
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-products {
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-support);
+}
+
+.bl-evidence > p + .bl-products {
+  margin-top: var(--space-2);
+}
+
+.bl-products > li {
+  padding-block: var(--space-2);
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-products > li > span,
+.bl-products > li > p {
+  display: block;
+  color: var(--muted);
+}
+
+/* 이름을 눌러 신고된 내용을 펼치는 제품 */
+
+.bl-product > summary > span > span {
+  display: block;
+  color: var(--muted);
+}
+
+.bl-product > dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-3);
+  font-size: var(--text-support);
+}
+
+.bl-product dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* 성분과 신고된 함량. 이름은 왼쪽, 양은 오른쪽. 한 줄에 안 들어가면 양이 아래로 내려가요 */
+
+.bl-amounts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  white-space: normal;
+}
+
+.bl-amounts > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-amounts b {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-amounts + p {
+  margin-block: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* 기록 하나의 이름과 값. 값은 왼쪽에 맞춰 긴 위반 내용도 읽히게 해요 */
+
+.bl-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin-block: var(--space-2);
+  border-bottom: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-facts > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-facts dt {
+  color: var(--muted);
+}
+
+.bl-facts dd {
+  font-weight: 700;
+}
+
+/* 통 바로 아래의 답. 찾은 기록을 누르면 아래의 그 자리로 내려가요 */
+
+.bl-route__step > h2.bl-digest__title {
+  font-size: var(--text-figure);
+  line-height: 1.2;
+}
+
+.bl-digest__who {
+  display: block;
+  font-size: var(--text-title);
+  line-height: 1.35;
+}
+
+.bl-digest {
+  list-style: none;
+  margin-block: var(--space-2);
+  padding: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-digest > li {
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-digest > li + li {
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-digest a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  text-decoration: none;
+}
+
+.bl-digest b,
+.bl-digest b ~ span {
+  display: block;
+}
+
+.bl-digest__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+
+.bl-digest b {
+  font-size: var(--text-title);
+  line-height: 1.35;
+}
+
+.bl-words {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2) 0 var(--space-3);
+  font-size: var(--text-support);
+}
+
+.bl-words dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 회사를 찾지 못했을 때 이어서 할 일 */
+
+.bl-next {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+/* 식약처의 조회 화면으로 가는 링크 */
+
+.bl-lookups {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin-block: var(--space-2);
+  padding: 0;
+}
+
+.bl-lookups > li > span {
+  display: block;
+  font-size: var(--text-support);
+}
+
+/* 포장에 적힌 제조원을 고르는 목록. 하나를 누르면 그 회사의 답만 펼쳐져요 */
+
+.bl-check {
+  list-style: none;
+  margin-block: var(--space-2);
+  padding: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-check > li {
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-check > li:first-child {
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-check summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding-block: var(--space-2);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.bl-check summary::-webkit-details-marker {
+  display: none;
+}
+
+.bl-check summary > .bl-icon {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.bl-check details[open] > summary > .bl-icon {
+  transform: rotate(-90deg);
+}
+
+.bl-check details > div {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+}
+
+.bl-check a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+/* 지켜보기 단추와, 첫 화면의 지켜보는 이름 */
+
+.bl-watch {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.bl-watch > .bl-action {
+  justify-self: start;
+}
+
+.bl-watch > p:empty {
+  display: none;
+}
+
+.bl-watch__new {
+  font-weight: 700;
+}
+
+/* 나무 판의 끝에서 같은 회사의 다른 이름으로 갈라져요 */
+
+.bl-forks {
+  padding-top: var(--space-4);
+}
+
+.bl-forks > h2 {
+  padding-left: var(--space-7);
+}
+
+.bl-forks > h2::before {
+  top: calc(-1 * var(--space-4));
+  background-position: 0 0;
+}
+
+.bl-forks__lines {
+  display: block;
+  width: calc(100% - 14px);
+  height: 72px;
+  margin-left: auto;
+  overflow: visible;
+}
+
+/* 갈래 하나를 굵기가 다른 선 여섯으로 겹쳐 그려, 양쪽 옆면과 결이 휘어지며 따라가요 */
+
+.bl-forks__lines path {
+  fill: none;
+  stroke: var(--wood);
+  stroke-width: 28px;
+  vector-effect: non-scaling-stroke;
+}
+
+.bl-forks__lines path:nth-child(odd) {
+  stroke: var(--wood-side);
+}
+
+.bl-forks__lines path:nth-child(2) {
+  stroke-width: 25px;
+}
+
+.bl-forks__lines path:nth-child(3) {
+  stroke-width: 16px;
+  stroke-opacity: 0.45;
+}
+
+.bl-forks__lines path:nth-child(4) {
+  stroke-width: 15px;
+}
+
+.bl-forks__lines path:nth-child(5) {
+  stroke-width: 6px;
+  stroke-opacity: 0.45;
+}
+
+.bl-forks__lines path:nth-child(6) {
+  stroke-width: 5px;
+}
+
+.bl-forks__names {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.bl-forks__names > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bl-forks__names a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 56px;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 3px solid var(--wood-side);
+  background: var(--wood);
+  color: var(--ink);
+  font-size: var(--text-bar);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bl-forks__names a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* 상태 안내. 지난 자료와 오류는 --butter 바탕 */
+
+.bl-notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+}
+
+.bl-notice[data-status="stale"],
+.bl-notice[data-status="error"] {
+  background: var(--butter);
+}
+
+.bl-notice[data-status="collecting"] {
+  background: var(--paper);
+}
+
+.bl-wall > .bl-notice:last-child {
+  margin-bottom: var(--space-6);
+}
+
+.bl-notice[data-status="empty"],
+.bl-notice[data-status="loading"] {
+  padding-inline: 0;
+}
+
+.bl-notice__title {
+  font-weight: 700;
+}
+
+.bl-notice__body {
+  color: var(--muted);
+  font-size: var(--text-support);
+}
+
+.bl-notice__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* 근거 펼치기. 스크립트 없이 돌아요 */
+
+.bl-evidence {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.bl-evidence > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  gap: var(--space-2);
+  cursor: pointer;
+  color: var(--ink);
+  font-size: var(--text-support);
+}
+
+/* 펼치고 접는 표시. 화면 읽기 도구에는 들리지 않아요 */
+
+.bl-evidence > summary::before {
+  content: "+" / "";
+  display: inline-block;
+  width: 1ch;
+  font-size: var(--text-title);
+}
+
+.bl-evidence[open] > summary::before {
+  content: "−" / "";
+}
+
+.bl-evidence__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+}
+
+/* 다음에 할 일 하나 */
+
+.bl-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-4);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 120ms ease-out;
+}
+
+.bl-action:hover {
+  background: var(--muted);
+  border-color: var(--muted);
+  color: var(--paper);
+}
+
+.bl-action[data-variant="plain"] {
+  background: transparent;
+  color: var(--ink);
+}
+
+.bl-action[data-variant="plain"]:hover {
+  color: var(--muted);
+}
+
+.bl-action:disabled {
+  opacity: 0;
+}
+
+/* 아래 막대: 고른 이름과 다음에 할 일 하나 */
+
+.bl-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  /* 상판(.bl-shelf__rack)과 같은 폭이라 앞면만 튀어나와 보이지 않아요 */
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block: var(--space-2) max(var(--space-2), env(safe-area-inset-bottom));
+  /* 흰 나무 책상의 앞면. 위아래 가는 줄이 상판의 모서리예요 */
+  border-block: var(--rule-thin) solid var(--hairline);
+  background-color: var(--desk);
+  background-image: url("../components/bottle/desk.webp");
+  background-size: 720px 160px;
+  color: var(--ink);
+  /* 불투명한 고정 막대가 3D 그림을 가리면 브라우저가 그림 위쪽을 잘라 내는 일이 있어 아주 조금 비치게 둬요 */
+  opacity: 0.999;
+}
+
+.bl-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+}
+
+.bl-bar__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-support);
+  line-height: 1.35;
+}
+
+.bl-bar__name {
+  font-size: var(--text-bar);
+  font-weight: 700;
+}
+
+.bl-bar__record {
+  /* 두 줄이 되면 낱말 하나만 남지 않게 고르게 나눠요 */
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.bl-bar__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding-inline: var(--space-4);
+  background: var(--butter);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bl-bar__action:hover {
+  color: var(--ink);
+  text-decoration-line: underline;
+}
+
+/* 약통 선반: 한 줄에 3개, 폭 600px부터 5개. 여러 칸으로 늘어놓는 곳은 여기뿐이에요 */
+
+.bl-shelf__rack {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.bl-shelf__view,
+.bl-stage__view {
+  position: absolute;
+  inset: 0;
+}
+
+.bl-shelf__view > canvas,
+.bl-stage__view > canvas {
+  display: block;
+}
+
+.bl-shelf__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 172px;
+  list-style: none;
+  padding: 0;
+}
+
+/* 통을 그리지 못하면 글자가 전부예요. 회사 이름이 길어도 옆 칸이나 위의 안내와 겹치지 않게 칸이 늘어나요 */
+
+.bl-shelf[data-flat] .bl-shelf__list {
+  grid-auto-rows: minmax(172px, auto);
+}
+
+.bl-shelf[data-flat] .bl-shelf__cell {
+  padding-block: var(--space-2);
+}
+
+.bl-shelf__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-inline: var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* 통이 놓인 칸을 누를 때 휴대폰 브라우저가 씌우는 회색 네모와 글자 고르기를 막아요. 눌린 것은 통이 도는 것으로 알아요 */
+
+.bl-shelf[data-ready] .bl-shelf__cell,
+.bl-stage__view {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.bl-shelf__cell:hover {
+  color: var(--ink);
+}
+
+.bl-shelf__cell:focus-visible {
+  outline-offset: -4px;
+}
+
+.bl-shelf__name {
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+/* 통이 없는 동안에는 돌리는 방법도 보이지 않게 해요 */
+
+.bl-stage:not([data-ready]) .bl-stage__tip > p {
+  opacity: 0;
+}
+
+/* 통을 다 그리면 같은 자리의 글자를 비워요. 글자는 화면 읽기 도구와 검색엔진을 위해 남아 있어요 */
+
+.bl-shelf[data-ready] .bl-shelf__cell > span,
+.bl-stage[data-ready] .bl-stage__text {
+  opacity: 0;
+}
+
+/* 통을 그리는 동안에는 글자 대신 빈 책상을 보여 줘요. 글자가 나왔다가 사라지면 번쩍여 보여요. 3D를 그리지 못하면
+   바로, 5초가 지나도 그리지 못하면 그때 글자를 보여 줘요. 스크립트를 끈 브라우저에는 처음부터 글자가 보여요 */
+
+.bl-shelf__list > li {
+  position: relative;
+}
+
+@media (scripting: enabled) {
+  .bl-shelf:not([data-ready], [data-flat]) .bl-shelf__cell > span,
+  .bl-stage:not([data-ready], [data-flat]) .bl-stage__text {
+    opacity: 0;
+  }
+
+  .bl-shelf:not([data-flat]) .bl-shelf__list > li:nth-child(3n + 1)::before,
+  .bl-stage:not([data-flat]) > .bl-stage__hold::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 300%;
+    height: 29px;
+    background-color: var(--desk);
+    background-image: url("../components/bottle/desk.webp");
+    background-size: 720px 160px;
+    pointer-events: none;
+  }
+
+  .bl-stage:not([data-flat]) > .bl-stage__hold::before {
+    width: 100%;
+    height: 50px;
+  }
+
+  /* 5초를 세는 일은 스타일이 해요. 스크립트 파일을 받지 못해도 글자가 보여야 해요. 움직임이 아니라 기다림이라서,
+     움직임 줄이기를 켠 기기에서도 꺼지지 않게 !important를 써요 */
+  .bl-shelf:not([data-ready], [data-flat]) .bl-shelf__cell > span,
+  .bl-stage:not([data-ready], [data-flat]) .bl-stage__text,
+  .bl-shelf:not([data-ready], [data-flat]) .bl-shelf__list > li::before,
+  .bl-stage:not([data-ready], [data-flat]) > .bl-stage__hold::before {
+    animation-name: bl-late-text !important;
+    animation-delay: 5s !important;
+    animation-duration: 1ms !important;
+    animation-fill-mode: forwards !important;
+  }
+
+  .bl-shelf:not([data-ready], [data-flat]) .bl-shelf__list > li::before,
+  .bl-stage:not([data-ready], [data-flat]) > .bl-stage__hold::before {
+    animation-name: bl-late-desk !important;
+  }
+}
+
+@keyframes bl-late-text {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bl-late-desk {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 통 그림이 나타나면 빈 책상은 그 위에서 옅어지고, 큰 통은 옅게 겹쳐 나타나요 */
+
+.bl-stage:not([data-ready]) .bl-stage__view {
+  opacity: 0;
+}
+
+.bl-stage[data-ready] .bl-stage__view {
+  transition: opacity 120ms ease-out;
+}
+
+.bl-shelf[data-ready] .bl-shelf__list > li::before,
+.bl-stage[data-ready] > .bl-stage__hold::before {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.bl-shelf__note {
+  padding-top: var(--space-2);
+  background: var(--paper);
+  font-size: var(--text-support);
+}
+
+@media (min-width: 600px) {
+  .bl-shelf__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+  }
+
+  .bl-shelf[data-flat] .bl-shelf__list {
+    grid-auto-rows: minmax(220px, auto);
+  }
+}
+
+@media (scripting: enabled) and (min-width: 600px) {
+  .bl-shelf:not([data-flat]) .bl-shelf__list > li:nth-child(n)::before {
+    content: none;
+  }
+
+  .bl-shelf:not([data-flat]) .bl-shelf__list > li:nth-child(5n + 1)::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500%;
+    height: 37px;
+    background-color: var(--desk);
+    background-image: url("../components/bottle/desk.webp");
+    background-size: 720px 160px;
+    pointer-events: none;
+  }
+}
+
+/* 브랜드 화면의 큰 통 */
+
+.bl-stage__tip {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--space-2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-support);
+}
+
+.bl-stage__tip > .bl-action {
+  flex: none;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+}
+
+.bl-stage__hold {
+  position: relative;
+  /* 통 위의 빈 자리를 줄여 작은 휴대폰에서도 아래의 답이 첫 화면에 보이게 해요. 더 올리면 가장 높은 통이 단추에 닿아요 */
+  margin-top: calc(-1 * var(--space-4));
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bl-stage__view {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.bl-stage__text {
+  width: min(100% - 2 * var(--gutter), 20rem);
+  pointer-events: none;
+}
+
+.bl-stage__text > .bl-row {
+  padding-block: var(--space-2);
+  border-top: var(--rule-thin) solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

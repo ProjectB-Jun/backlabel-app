@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21T01:00:00.000Z",
+    "methodology_version": "5.1"
+  },
+  "category": {
+    "key": "example-supplements",
+    "name_ko": "예시 영양제",
+    "name_en": "Example supplements",
+    "level": 2,
+    "geo_mode": "country"
+  },
+  "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+  },
+  "surfaces": [
+    {
+      "model_id": "assistant-a",
+      "name": "가상 도우미 A",
+      "role": "scored",
+      "weight": 0.5
+    },
+    {
+      "model_id": "assistant-b",
+      "name": "가상 도우미 B",
+      "role": "scored",
+      "weight": 0.5
+    },
+    {
+      "model_id": "assistant-c",
+      "name": "가상 도우미 C",
+      "role": "observed",
+      "weight": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "ex-brand-1",
+      "slug": "가나다-바이탈",
+      "name": "가나다 바이탈",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "assistant-a",
+          "trials": 40,
+          "mentions": 30
+        },
+        {
+          "model_id": "assistant-b",
+          "trials": 40,
+          "mentions": 27
+        },
+        {
+          "model_id": "assistant-c",
+          "trials": 40,
+          "mentions": 24
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 81
+      }
+    },
+    {
+      "id": "ex-brand-2",
+      "slug": "라마바-뉴트리",
+      "name": "라마바 뉴트리",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "assistant-a",
+          "trials": 40,
+          "mentions": 22
+        },
+        {
+          "model_id": "assistant-b",
+          "trials": 40,
+          "mentions": 19
+        },
+        {
+          "model_id": "assistant-c",
+          "trials": 40,
+          "mentions": 16
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 57
+      }
+    },
+    {
+      "id": "ex-brand-3",
+      "slug": "sample-vita",
+      "name": "Sample Vita",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "assistant-a",
+          "trials": 40,
+          "mentions": 14
+        },
+        {
+          "model_id": "assistant-b",
+          "trials": 40,
+          "mentions": 11
+        },
+        {
+          "model_id": "assistant-c",
+          "trials": 40,
+          "mentions": 8
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 33
+      }
+    },
+    {
+      "id": "ex-brand-4",
+      "slug": "아자차-헬스",
+      "name": "아자차 헬스",
+      "rank": null,
+      "pinned": true,
+      "cells": [
+        {
+          "model_id": "assistant-a",
+          "trials": 40,
+          "mentions": 6
+        },
+        {
+          "model_id": "assistant-b",
+          "trials": 40,
+          "mentions": 3
+        },
+        {
+          "model_id": "assistant-c",
+          "trials": 40,
+          "mentions": 0
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 9
+      }
+    }
+  ]
+}

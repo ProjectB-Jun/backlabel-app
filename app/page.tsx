@@ -16,7 +16,7 @@ import {
 } from "@/components";
 import { HOME_COPY, SITE_COPY, WATCH_COPY } from "@/lib/copy";
 import { HOME, HOME_PAGE, pageCatalog, pageMetadata } from "@/lib/seo";
-import { homeShelf } from "@/lib/snapshot";
+import { homeShelf, trayIfReadable } from "@/lib/snapshot";
 import {
   BOTTLE_COUNT,
   brandHref,
@@ -28,6 +28,7 @@ import {
   toRanked,
   toWatch,
 } from "./shelf-view";
+import { pillHrefs } from "./tray-view";
 
 /** 10분마다 새로 그려요. 저장본은 하루에 몇 번만 바뀌어요. */
 export const revalidate = 600;
@@ -39,8 +40,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { status, shelf } = await homeShelf();
-  const bottles = shelf && nonEmpty(namedEntries(shelf).slice(0, BOTTLE_COUNT).map(toBottle));
+  const [{ status, shelf }, tray] = await Promise.all([homeShelf(), trayIfReadable()]);
+  // 쟁반을 읽지 못해도 이 화면은 그대로예요. 알을 대 보는 단추만 빠져요.
+  const pills = tray ? pillHrefs(tray) : new Map<string, string>();
+  const bottles = shelf && nonEmpty(namedEntries(shelf).slice(0, BOTTLE_COUNT).map((entry) => ({ ...toBottle(entry), pillHref: pills.get(entry.name) })));
   if (!shelf || !bottles) {
     return (
       <main>

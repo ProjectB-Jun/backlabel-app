@@ -17,4 +17,5 @@ export * from "./shelf";
 export * from "./snapshot";
 export * from "./source";
 export * from "./topic";
+export * from "./tray";
 export * from "./week";

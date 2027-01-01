@@ -283,9 +283,9 @@ describe("조건부 요청과 301", () => {
 describe("상태 경로 값과 저장본의 원본 주소", () => {
   const week = asWeekStart("2026-12-20");
 
-  it("상태 경로는 다섯 값과 식품안전나라 수집 상태를 내보내요", () => {
+  it("상태 경로는 다섯 값과 식품안전나라 수집 상태, 쟁반의 요약을 내보내요", () => {
     expectTypeOf<keyof CollectorStatus>().toEqualTypeOf<
-      "weekStart" | "lastFetchedAt" | "lastSuccessfulFetchAt" | "lastHttpStatus" | "remaining" | "foodsafety"
+      "weekStart" | "lastFetchedAt" | "lastSuccessfulFetchAt" | "lastHttpStatus" | "remaining" | "foodsafety" | "tray"
     >();
     const status: CollectorStatus = {
       weekStart: week,
@@ -294,6 +294,7 @@ describe("상태 경로 값과 저장본의 원본 주소", () => {
       lastHttpStatus: 503,
       remaining: null,
       foodsafety: null,
+      tray: null,
     };
     expect(status.lastSuccessfulFetchAt).toBe("2026-12-20T01:00:00.000Z");
   });
@@ -429,6 +430,7 @@ describe("식품안전나라 수집 상태", () => {
       lastSuccessfulFetchAt: null,
       lastHttpStatus: null,
       remaining: null,
+      tray: null,
     };
     // @ts-expect-error 식품안전나라 칸을 빠뜨리면 안 돼요.
     const missing: CollectorStatus = base;

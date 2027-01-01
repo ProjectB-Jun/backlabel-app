@@ -2,8 +2,10 @@ import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import { SAMPLE_COPY, SITE_COPY } from "@/lib/copy";
 import { SoundToggle } from "./bottle/SoundToggle";
+import { PickedLink } from "./pill/PickBar";
+import { SiteSwitch } from "./SiteSwitch";
 
-/** 모든 화면 맨 위. 사이트 이름을 두고, 약통이 있는 화면에는 소리 단추를 함께 둬요. */
+/** 모든 화면 맨 위. 사이트 이름과 뒷면, 꿀꺽을 고르는 두 칸을 두고, 오른쪽에는 약통이 있으면 소리 단추를, 꿀꺽에는 담은 알의 수를 둬요. */
 export function SiteHeader() {
   return (
     <header className="bl-header">
@@ -11,8 +13,10 @@ export function SiteHeader() {
         <Link className="bl-header__name" href="/" aria-label={SITE_COPY.homeLinkLabel}>
           {SITE_COPY.name}
         </Link>
+        <PickedLink />
         <SoundToggle />
       </div>
+      <SiteSwitch />
     </header>
   );
 }
@@ -79,17 +83,20 @@ export function Panel({ tone, title, children }: { tone: "mint" | "wall"; title:
 
 /** 큰 구획. 위에 굵은 가로줄을 두고 그 아래 제목을 적어요(docs/design-rules.md). */
 export function Section({
+  id,
   title,
   description,
   children,
 }: {
+  /** 다른 화면에서 이 구획으로 바로 올 때 쓰는 자리 이름. */
+  id?: string;
   title: string;
   description?: string;
   children: ReactNode;
 }) {
   const headingId = useId();
   return (
-    <section className="bl-section" aria-labelledby={headingId}>
+    <section className="bl-section" id={id} aria-labelledby={headingId}>
       <h2 id={headingId}>{title}</h2>
       {description ? <p className="bl-section__desc">{description}</p> : null}
       {children}

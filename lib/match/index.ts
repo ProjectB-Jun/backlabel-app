@@ -26,6 +26,8 @@ export interface MatchTarget {
   aliases?: readonly string[];
   /** 잇지 않기로 한 회사의 인허가번호. `"all"`이면 아무 데도 잇지 않아요. */
   blocked?: readonly string[] | "all";
+  /** 이 이름의 제품으로 확인한 신고번호. 품목명이 흔한 말뿐이라 규칙으로 가릴 수 없어도 이어요. */
+  filings?: readonly string[];
 }
 
 /** 이름에 이어진 회사 하나. */
@@ -158,7 +160,8 @@ export function matchNames(
       patterns.push({ key: nameKey(split.product), company: split.company, entire });
       if (!entire) keys.add(distinctiveKey(split.product));
     }
-    return { target, patterns, keys: [...keys], linked: [] as ProductReportRecord[], doubt: false };
+    const filings = new Set((target.filings ?? []).map(recordNumber));
+    return { target, patterns, filings, keys: [...keys], linked: [] as ProductReportRecord[], doubt: false };
   });
 
   /** 그 자리에서 더 긴 회사 이름이 시작되는지. `가나다`를 찾는데 글이 `가나다 건강`(회사)이면 그래요. */
@@ -196,7 +199,7 @@ export function matchNames(
       const verdicts = item.patterns
         .filter(({ company }) => company === undefined || company === filedBy)
         .map((pattern) => judge(words, afterCompany, filedBy, pattern));
-      if (verdicts.includes("linked")) item.linked.push(report);
+      if (verdicts.includes("linked") || item.filings.has(recordNumber(report.details.reportNo) ?? "")) item.linked.push(report);
       else if (verdicts.includes("doubt") || item.patterns.some(({ entire, key }) => entire && key === words.join(""))) item.doubt = true;
     }
   }

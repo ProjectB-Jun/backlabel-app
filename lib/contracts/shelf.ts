@@ -143,6 +143,8 @@ export interface ShelfAmount {
 export interface ShelfRecall {
   /** 이 이름의 제품인지(`name`), 회사의 다른 제품인지(`other`), 가릴 수 없는지(`unsure`). */
   about: "name" | "other" | "unsure";
+  /** 회수된 제품의 신고번호. 회수 기록에 없으면 null이고, 예전에 만든 파일에는 칸이 없어요. */
+  reportNo?: string | null;
   productName: string;
   reason: string | null;
   grade: string | null;

@@ -1,8 +1,11 @@
-import type { Shelf, WeekStart } from "@/lib/contracts";
-import { homeShelf } from "@/lib/snapshot";
-import { HOME, enabledUnits, pageId, type PageRef } from "./routes";
+import type { Shelf, Tray, WeekStart } from "@/lib/contracts";
+import { TRAY_COPY, aboutSize, pillsText } from "@/lib/copy";
+import { drawnFilings } from "@/lib/match/tray";
+import { kindCounts } from "@/lib/pill";
+import { homeShelf, homeTray } from "@/lib/snapshot";
+import { HOME, SINGLE_PAGES, enabledUnits, pageId, type PageRef } from "./routes";
 import { SITE_NAME } from "./site";
-import { makerSummary } from "./text";
+import { kindSummary, makerSummary, pillSummary } from "./text";
 
 /**
  * 검색 노출에 올릴 페이지 목록.
@@ -10,8 +13,8 @@ import { makerSummary } from "./text";
  * 사이트맵과 공유 그림이 같은 목록을 봐요. 목록에 없는 주소는 공유 그림이 404를 돌려줘요.
  * 아무 주소나 넣어 이 서비스 이름이 찍힌 그림을 만들지 못하게 하려는 거예요.
  *
- * 목록은 첫 화면과, 저장해 둔 선반에 있는 이름마다 하나씩인 브랜드 화면이에요. 선반을 읽지
- * 못하면 첫 화면만 있어요.
+ * 목록은 하나뿐인 화면들과, 저장해 둔 선반에 있는 이름마다 하나씩인 브랜드 화면, 쟁반에 놓은 알마다 하나씩인
+ * 알 화면이에요. 선반이나 쟁반을 읽지 못하면 그 화면들이 빠져요.
  */
 
 export interface SeoPage {
@@ -38,7 +41,7 @@ export interface PageCatalog {
 
 /** 정해 둔 목록으로 만드는 목록. 꺼진 단위의 페이지는 빼요. */
 export function createStaticCatalog(pages: readonly SeoPage[]): PageCatalog {
-  const allowed = new Set<string>(["home", ...enabledUnits()]);
+  const allowed = new Set<string>([...Object.keys(SINGLE_PAGES), ...enabledUnits()]);
   const visible = pages.filter((p) => allowed.has(p.ref.unit));
   const byId = new Map(visible.map((p) => [pageId(p.ref), p]));
   if (byId.size !== visible.length) {
@@ -63,6 +66,33 @@ export const HOME_PAGE: SeoPage = {
   lastModified: null,
 };
 
+/** 꿀꺽의 하나뿐인 화면들. */
+export const PILLS_PAGE: SeoPage = { ...HOME_PAGE, ref: { unit: "pills" } };
+export const MINE_PAGE: SeoPage = { ...HOME_PAGE, ref: { unit: "mine" } };
+export const SEND_PAGE: SeoPage = { ...HOME_PAGE, ref: { unit: "send" } };
+export const DRAW_PAGE: SeoPage = { ...HOME_PAGE, ref: { unit: "draw" } };
+export const HOW_PAGE: SeoPage = { ...HOME_PAGE, ref: { unit: "how" } };
+const PILL_PAGES = [PILLS_PAGE, MINE_PAGE, SEND_PAGE, DRAW_PAGE, HOW_PAGE] as const;
+
+/** 쟁반에 놓은 알의 화면들. 품목명이 같은 신고가 둘이면 신고번호로 구분해요. */
+export function trayPages(tray: Pick<Tray, "names" | "weekStart" | "builtAt">): SeoPage[] {
+  const common = { weekStart: tray.weekStart, lastModified: tray.builtAt, qualifier: null };
+  const drawn = drawnFilings(tray);
+  const seen = new Map<string, number>();
+  for (const { filing } of drawn) seen.set(filing.name, (seen.get(filing.name) ?? 0) + 1);
+  return [
+    ...PILL_PAGES.map((page) => ({ ...page, ...common })),
+    ...kindCounts(drawn).map(({ kind, count }) => ({ ...common, ref: { unit: "kind" as const, key: kind }, name: TRAY_COPY.kinds[kind], summary: kindSummary(TRAY_COPY.kinds[kind], count) })),
+    ...drawn.map(({ filing, pill }) => ({
+      ...common,
+      ref: { unit: "pill" as const, key: filing.reportNo },
+      name: filing.name,
+      qualifier: (seen.get(filing.name) ?? 0) > 1 ? filing.reportNo : null,
+      summary: pillSummary(aboutSize(pill.size.length, pill.size.width), pillsText(pill.perDay)),
+    })),
+  ];
+}
+
 /** 선반에 있는 이름의 페이지들. 이름이 같은 것이 둘이면 슬러그로 구분해요. */
 export function shelfPages(shelf: Shelf): SeoPage[] {
   const common = { weekStart: shelf.weekStart, lastModified: shelf.builtAt };
@@ -82,11 +112,11 @@ export function shelfPages(shelf: Shelf): SeoPage[] {
 }
 
 async function currentCatalog(): Promise<PageCatalog> {
-  const { shelf } = await homeShelf();
-  return createStaticCatalog(shelf ? shelfPages(shelf) : [HOME_PAGE]);
+  const [{ shelf }, { tray }] = await Promise.all([homeShelf(), homeTray()]);
+  return createStaticCatalog([...(shelf ? shelfPages(shelf) : [HOME_PAGE]), ...(tray ? trayPages(tray) : PILL_PAGES)]);
 }
 
-/** 지금 쓰는 목록. 부를 때마다 저장해 둔 선반을 읽어요. */
+/** 지금 쓰는 목록. 부를 때마다 저장해 둔 선반과 쟁반을 읽어요. */
 export const pageCatalog: PageCatalog = {
   list: async () => (await currentCatalog()).list(),
   get: async (ref) => (await currentCatalog()).get(ref),

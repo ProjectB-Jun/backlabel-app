@@ -12,6 +12,8 @@ import {
   type EntityDetailParams,
   type MeasurementStatusBody,
   type MeasurementStatusParams,
+  type QuestionResultsBody,
+  type QuestionResultsParams,
   type RankingHistoryBody,
   type RankingHistoryParams,
 } from "./types";
@@ -20,7 +22,7 @@ import {
  * 경로마다 요청 주소를 만들고, 응답에서 측정 주를 읽는 규칙. 순수 함수라 네트워크 없이 시험해요.
  *
  * 경로, 매개변수 이름과 범위는 GenRank.com API 문서 2.11.2판에서 읽은 것이에요. 서비스가 부르는
- * `/runs`와 카테고리 순위는 실제로 받아 쓰고 있고, 나머지 경로는 부르지 않아요.
+ * `/runs`와 카테고리 순위는 실제로 받아 쓰고 있어요. 질문의 답은 2.13.1판을 읽고 더했고, 나머지 경로는 부르지 않아요.
  */
 
 export const GENRANK_BASE_URL = "https://www.genrank.com/api/v2";
@@ -145,7 +147,7 @@ function build(make: () => GenRankRequest): BuildResult {
 }
 
 // ---------------------------------------------------------------------------
-// 경로 여섯 개
+// 경로 일곱 개
 // ---------------------------------------------------------------------------
 
 /**
@@ -272,6 +274,22 @@ export const entityDetail: EndpointSpec<EntityDetailParams, EntityDetailBody> = 
   },
 };
 
+/**
+ * 질문 하나의 답: GET /questions/{slug}/results. 측정 주는 week_start. null이면 그 주에 답이 없는 것이고, 칸이 없거나 주로 읽을 수
+ * 없으면 문서와 모양이 다른 것이에요.
+ */
+export const questionResults: EndpointSpec<QuestionResultsParams, QuestionResultsBody> = {
+  build: (params) =>
+    build(() => ({
+      path: `/questions/${slugPart("slug", params.slug)}/results`,
+      params: query({ language: language(params), week: weekParam("week", params.week) }),
+    })),
+  weekOf: (body) => {
+    const week = asRecord(body)?.week_start;
+    return reading(readWeek(week), week === null ? "week_not_measured" : "unavailable");
+  },
+};
+
 /** 약속의 경로 이름과 규칙을 잇는 표. */
 export const ENDPOINT_SPECS = {
   measurementStatus,
@@ -280,6 +298,7 @@ export const ENDPOINT_SPECS = {
   aiBreakdown,
   citationSources,
   entityDetail,
+  questionResults,
 } satisfies Record<GenRankEndpoint, EndpointSpec<never, never>>;
 
 /** 기준 주소와 요청으로 실제 부를 주소를 만들어요. pin처럼 쉼표로 이은 값은 나눠 보내요. */

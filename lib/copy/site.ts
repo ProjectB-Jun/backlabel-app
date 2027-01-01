@@ -4,6 +4,14 @@
 export const SITE_COPY = {
   name: "추천의 뒷면",
   homeLinkLabel: "추천의 뒷면 첫 화면",
+  /** 맨 위에서 고르는 두 가지. 이름은 크게, 무엇을 보는 곳인지는 그 아래에 작게 적어요. 안쪽 화면에서는 그 자리에 돌아갈 곳(`up`)을 적어요. */
+  sides: {
+    label: "볼 것 고르기",
+    back: { name: "뒷면", about: "회사와 기록", up: "약통으로 돌아가기" },
+    pills: { name: "꿀꺽", about: "알 크기 대 보기", up: "쟁반으로 돌아가기" },
+  },
+  /** 꿀꺽의 화면마다 맨 위 오른쪽에 있는 길. */
+  picked: (count: number) => `담은 알 ${count}개`,
   footer: {
     source: "출처: GenRank.com",
     rankMeaning:

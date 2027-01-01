@@ -4,6 +4,7 @@
  *
  * - 기준 폭 360px, 본문 최대 폭 640px, 한 줄 세로 흐름
  * - 첫 화면은 선반에 놓인 약통. 통은 3D로 그리고, 그 밖의 화면에는 그림자와 윤기를 두지 않음
+ * - 꿀꺽은 쟁반에 놓은 도트 알. 한 칸이 실제 1mm이고, 크기는 모두 --mm으로 셈함
  * - 기록은 굵은 가로줄(먹색 2px)과 가는 줄(1px)로 나누고 상자를 늘어놓지 않음
  * - 화면 색 열 가지, 밝은 화면 하나. 글자 대비는 components/design-rules.test.ts가 재요
  * - 기기 글꼴, 굵기 400과 700, 13px 이상
@@ -24,6 +25,9 @@
   --desk: #efede7;
   --mint: #cfe0d6;
   --hairline: #d3d8de;
+
+  /* 1mm가 화면에서 몇 픽셀인지. 화면을 그리기 전에 기기에 맞춰 바꿔요(components/pill/scale.ts) */
+  --mm: 6.04px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -156,8 +160,9 @@ a:hover {
 /* 화면 틀: 좌우 16px, 본문 최대 640px. 벽(.bl-wall)만 화면 끝까지 닿아요 */
 
 .bl-header__inner,
+.bl-switch,
 .bl-shell > main > :not(.bl-wall),
-.bl-wall > :not(.bl-shelf, .bl-stage),
+.bl-wall > :not(.bl-shelf, .bl-stage, .bl-tray, .bl-spread),
 .bl-shelf__note > *,
 .bl-bar__inner,
 .bl-stage__tip,
@@ -167,6 +172,7 @@ a:hover {
 }
 
 .bl-header {
+  padding-bottom: var(--space-2);
   background: var(--wall);
 }
 
@@ -181,6 +187,52 @@ a:hover {
   min-height: var(--tap);
   font-weight: 700;
   text-decoration: none;
+}
+
+/* 맨 위에서 고르는 두 칸: 뒷면과 꿀꺽. 지금 있는 쪽은 먹색으로 채워요 */
+
+.bl-switch {
+  display: flex;
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.bl-switch > a {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--tap);
+  padding-inline: var(--space-2);
+  color: var(--ink);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bl-switch > a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bl-switch b {
+  font-size: var(--text-bar);
+}
+
+.bl-switch small {
+  font-size: var(--text-small);
+}
+
+/* 꿀꺽의 화면마다 맨 위 오른쪽에 있는 담은 알의 수 */
+
+.bl-picked {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-left: auto;
+  font-size: var(--text-support);
 }
 
 .bl-sound {
@@ -223,24 +275,11 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding-top: var(--space-2);
   background: var(--wall);
 }
 
-/* 벽 안의 맨 윗줄: 돌아가는 링크와 제품 종류 */
-
-.bl-trail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.bl-trail > a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--tap);
+.bl-wall > .bl-intro:last-child {
+  padding-bottom: var(--space-4);
 }
 
 /* 본문 사이의 색 칸 */
@@ -796,6 +835,11 @@ a:hover {
   font-weight: 700;
 }
 
+.bl-facts dd > span {
+  display: block;
+  font-weight: 400;
+}
+
 /* 통 바로 아래의 답. 찾은 기록을 누르면 아래의 그 자리로 내려가요 */
 
 .bl-route__step > h2.bl-digest__title {
@@ -1232,6 +1276,31 @@ a:hover {
   text-decoration: none;
 }
 
+button.bl-bar__action {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 할 일이 둘이면 위아래로 쌓아서, 왼쪽의 글이 좁아지지 않게 해요 */
+
+.bl-bar__do {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bl-bar__do > .bl-bar__action {
+  justify-content: space-between;
+  min-height: var(--tap);
+}
+
+.bl-shell > main > .bl-bar {
+  width: 100%;
+}
+
 .bl-bar__action:hover {
   color: var(--ink);
   text-decoration-line: underline;
@@ -1490,4 +1559,798 @@ a:hover {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* 쟁반과 도트 알. 크기는 모두 칸(1mm)으로 적고 --mm을 곱해요. 칸 수는 부품이 --l, --w, --x, --y, --r로 넘겨요 */
+
+.bl-px {
+  display: block;
+  flex: none;
+  width: calc(var(--l) * var(--mm));
+  height: calc(var(--w) * var(--mm));
+}
+
+.bl-tray,
+.bl-spread {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--desk);
+  background-image: url("../components/pill/tray.svg");
+  background-size: calc(10 * var(--mm)) calc(10 * var(--mm));
+}
+
+.bl-tray::after,
+.bl-spread::after {
+  content: "";
+  display: block;
+  height: calc(2 * var(--mm));
+  background-color: var(--wood);
+  background-image: url("../components/pill/rim.svg");
+  background-size: calc(10 * var(--mm)) calc(2 * var(--mm));
+}
+
+/* 알을 두 줄로 놓은 쟁반. 큰 알은 칸을 조금 넓혀요. 실제 크기라서 줄여 그리지 않아요 */
+
+.bl-spread > ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+
+.bl-spread li {
+  display: flex;
+  flex: 1 1 40%;
+  max-width: 60%;
+}
+
+.bl-spread li > a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) var(--space-1) var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bl-spread li > a:focus-visible {
+  outline-offset: -4px;
+}
+
+.bl-spread__pill {
+  display: flex;
+  align-items: center;
+  min-height: calc(12 * var(--mm));
+}
+
+.bl-spread b {
+  font-size: var(--text-body);
+}
+
+.bl-spread mark {
+  margin-left: var(--space-1);
+  padding-inline: var(--space-1);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-small);
+}
+
+.bl-spread__name {
+  font-weight: 700;
+}
+
+.bl-spread small {
+  font-size: var(--text-small);
+}
+
+.bl-spread small[data-link] {
+  margin-block: var(--space-1);
+  padding-inline: var(--space-1);
+  border: var(--rule-thin) dashed var(--muted);
+}
+
+@media (min-width: 600px) {
+  .bl-spread li {
+    flex-basis: 30%;
+    max-width: 40%;
+  }
+}
+
+.bl-tray__inner {
+  position: relative;
+  container-type: inline-size;
+  height: calc(var(--w) * var(--mm));
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* 넓은 휴대폰에서 가운데가 비지 않게, 남는 폭의 3분의 1씩 양쪽을 안으로 밀어요 */
+.bl-spot {
+  --push: max(0px, calc((100cqi - 53 * var(--mm)) / 3));
+  position: absolute;
+  top: calc(var(--y) * var(--mm));
+  line-height: 0;
+}
+
+.bl-spot[data-side="left"] {
+  left: calc(var(--x) * var(--mm) + var(--push));
+}
+
+.bl-spot[data-side="right"] {
+  right: calc(var(--r) * var(--mm) + var(--push));
+}
+
+.bl-drag {
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+/* 알이 통에서 떨어지는 움직임. 도트 그림이라 아홉 번에 나눠 끊어서 움직여요 */
+
+@keyframes bl-drop {
+  0% {
+    transform: translateY(calc(-34 * var(--mm)));
+  }
+
+  70% {
+    transform: none;
+  }
+
+  84% {
+    transform: translateY(calc(-2 * var(--mm)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bl-drop {
+    animation: bl-drop 500ms steps(9, end) both;
+    animation-delay: calc(var(--at) * 120ms);
+  }
+}
+
+/* 지금 드시는 알의 점선. 재서 넣은 크기 그대로라 칸에 맞추지 않고 매끈해요 */
+
+.bl-ghost {
+  display: block;
+  flex: none;
+  width: calc(var(--l) * var(--mm));
+  height: calc(var(--w) * var(--mm));
+  border: 2px dashed var(--ink);
+  border-radius: calc(var(--w) * var(--mm));
+  outline: 2px solid var(--paper);
+}
+
+.bl-ghost[data-shape="oval"] {
+  border-radius: 50%;
+}
+
+.bl-ghost[data-filled] {
+  background: var(--paper);
+}
+
+/* 컴퓨터에서만 보이는 안내 */
+
+.bl-desk-only {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .bl-desk-only {
+    display: block;
+  }
+}
+
+/* 접어 둔 글. 여닫는 표시는 근거 줄과 같아요 */
+
+.bl-fold > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bl-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bl-fold > summary::after {
+  content: "+" / "";
+  margin-left: var(--space-2);
+}
+
+.bl-fold[open] > summary::after {
+  content: "−" / "";
+}
+
+input[type="range"] {
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.bl-card-fit {
+  border-block: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-card-fit > label {
+  display: block;
+  margin-top: var(--space-3);
+  font-weight: 700;
+}
+
+.bl-card-fit > p:empty {
+  display: none;
+}
+
+.bl-card-fit__band {
+  width: calc(var(--l) * var(--mm));
+  max-width: 100%;
+  height: 160px;
+  margin-block: var(--space-3) var(--space-4);
+  padding: var(--space-2);
+  border: var(--rule-heavy) solid var(--ink);
+  background: var(--butter);
+  font-size: var(--text-small);
+}
+
+.bl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bl-chip {
+  min-height: var(--tap);
+  padding-inline: var(--space-3);
+  border: var(--rule-thin) solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-support);
+  cursor: pointer;
+}
+
+a.bl-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bl-chip[aria-current],
+.bl-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--butter);
+  font-weight: 700;
+}
+
+/* 종류는 한 줄에 두고, 넘치면 옆으로 밀어요. 고른 종류는 늘 앞쪽에 있어요 */
+
+.bl-kinds {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-block: var(--space-1);
+  scrollbar-width: none;
+}
+
+.bl-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-support);
+}
+
+.bl-pager > :first-child,
+.bl-pager > :last-child {
+  flex: 0 1 112px;
+}
+
+.bl-shell > main > .bl-pager,
+.bl-shell > main > .bl-fit,
+.bl-shell > main > .bl-mine {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+/* 화면 아래의 작은 안내: 어림한 값이라는 말, 세는 법, 출처 */
+
+.bl-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.bl-foot p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* 알 하나의 화면: 크기, 지금 드시는 알과의 차이, 할 일 두 가지 */
+
+.bl-fit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-fit > p:empty {
+  display: none;
+}
+
+.bl-fit b {
+  font-size: var(--text-title);
+}
+
+.bl-fit > p > span {
+  color: var(--muted);
+  font-size: var(--text-support);
+}
+
+.bl-fit > p[role="status"] {
+  font-weight: 700;
+}
+
+.bl-fit__do {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.bl-fit__do > .bl-action {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bl-fit__do > :first-child {
+  flex: 1;
+}
+
+/* 지금 드시는 알을 맞추는 칸 */
+
+.bl-mine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-mine__spot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--w) * var(--mm));
+}
+
+.bl-mine__line {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+}
+
+.bl-mine__line > label {
+  font-weight: 700;
+}
+
+.bl-mine__line > input {
+  grid-column: 1 / -1;
+}
+
+.bl-pill__band {
+  position: relative;
+  display: block;
+  padding: calc(2 * var(--mm));
+  background-color: var(--desk);
+  background-image: url("../components/pill/tray.svg");
+  background-size: calc(10 * var(--mm)) calc(10 * var(--mm));
+}
+
+.bl-pill__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(1 * var(--mm));
+  min-height: max(var(--tap), calc(var(--w, 0) * var(--mm)));
+}
+
+.bl-over {
+  position: relative;
+  flex: none;
+}
+
+.bl-over > .bl-ghost {
+  position: absolute;
+  top: calc(50% - var(--w) * var(--mm) / 2);
+  left: 0;
+}
+
+.bl-pill > p {
+  font-size: var(--text-support);
+}
+
+/* 이름이 똑같은 신고는 채운 표, 비슷하거나 브랜드만 같은 신고는 테두리만 있는 표 */
+
+.bl-pill__link > span {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: var(--rule-thin) dashed var(--muted);
+  font-size: var(--text-small);
+}
+
+.bl-pill__link[data-link="same"] > span {
+  border: var(--rule-thin) solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bl-pill__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.bl-pill__links > a,
+.bl-counted a,
+.bl-missing a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+}
+
+/* 브랜드 화면의 알 */
+
+.bl-name-pills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: var(--space-2) var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.bl-name-pills .bl-pill__pills {
+  min-height: 0;
+}
+
+.bl-name-pills p {
+  margin-block: var(--space-1) var(--space-2);
+}
+
+.bl-name-pills small {
+  display: block;
+  font-size: var(--text-small);
+}
+
+/* 담은 알: 알, 이름과 크기, 빼기 */
+
+.bl-chosen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.bl-chosen > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bl-chosen .bl-pill__band {
+  flex: 1 0 100%;
+}
+
+.bl-chosen p {
+  flex: 1;
+}
+
+.bl-chosen p > span {
+  display: block;
+  font-size: var(--text-support);
+}
+
+.bl-chosen .bl-action {
+  flex: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bl-looks {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-share > .bl-action {
+  display: flex;
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bl-share {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-share > p:empty {
+  display: none;
+}
+
+.bl-share__url {
+  display: block;
+  user-select: all;
+}
+
+/* AI 답에서 센 것, 그리지 못한 이름 */
+
+.bl-counted,
+.bl-missing {
+  padding: 0;
+  list-style: none;
+}
+
+.bl-counted > li,
+.bl-missing > li {
+  padding-block: var(--space-1);
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-counted > li > span,
+.bl-missing > li > span {
+  display: block;
+  font-size: var(--text-support);
+}
+
+.bl-packets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--desk);
+}
+
+.bl-packets > .bl-fine {
+  color: var(--ink);
+}
+
+.bl-draw {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bl-draw__fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.bl-draw__fields > select,
+.bl-draw__fields > input {
+  min-width: 0;
+  min-height: var(--tap);
+  padding-inline: var(--space-2);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* 부모님 화면. 글과 단추를 크게 둬요 */
+
+.bl-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bl-ask > p {
+  font-size: var(--text-title);
+  line-height: 1.35;
+}
+
+.bl-ask > p > b,
+.bl-ask > p > span {
+  display: block;
+}
+
+.bl-ask > .bl-tray {
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.bl-ask__pills {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--mm));
+  height: calc(var(--w) * var(--mm));
+}
+
+.bl-ask__buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.bl-ask__buttons > button {
+  flex: 1 1 0;
+  min-height: 84px;
+  border: var(--rule-heavy) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--butter);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-title);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bl-ask__buttons > button[data-answer="yes"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bl-ask__list {
+  padding: 0;
+  list-style: none;
+}
+
+.bl-ask__list > li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-ask__list b {
+  flex: none;
+}
+
+.bl-ask__foot,
+.bl-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 약국에서 보여 주는 칸 */
+
+.bl-pharmacy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--rule-heavy) solid var(--ink);
+}
+
+.bl-pharmacy .bl-pill__band {
+  margin-inline: calc(-1 * var(--space-4));
+}
+
+/* 쟁반에 놓을 알이 없을 때 */
+
+.bl-shell > main > .bl-tray-status:first-child {
+  width: 100%;
+  margin-top: 0;
+}
+
+.bl-tray-status > :not(.bl-tray) {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin: var(--space-3) auto 0;
+}
+
+.bl-section > .bl-tray-status > :not(.bl-tray) {
+  width: auto;
+}
+
+.bl-tray-status__bottle {
+  display: block;
+}
+
+.bl-tray-status[data-status="error"] .bl-tray-status__bottle {
+  rotate: 90deg;
+}
+
+@keyframes bl-shake {
+  50% {
+    translate: calc(1 * var(--mm)) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bl-tray-status[data-status="loading"] .bl-tray-status__bottle {
+    animation: bl-shake 500ms steps(1, end) infinite;
+  }
+}
+
+/* 세는 법 화면 */
+
+.bl-points > div {
+  padding-block: var(--space-3);
+  border-top: var(--rule-thin) solid var(--hairline);
+}
+
+.bl-points dt {
+  font-weight: 700;
+}
+
+.bl-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+}
+
+.bl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-support);
+  line-height: 1.45;
+}
+
+.bl-table th,
+.bl-table td {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: var(--rule-thin) solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bl-table small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+/* 여러 휴대폰 폭으로 보는 화면. 옆으로 밀어서 봐요 */
+
+.bl-shell > main > .bl-phones {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+.bl-phones__row {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  padding-block: var(--space-3);
+}
+
+.bl-phones figure {
+  flex: none;
+}
+
+.bl-phones iframe {
+  display: block;
+  border: var(--rule-heavy) solid var(--ink);
+  background: var(--paper);
 }

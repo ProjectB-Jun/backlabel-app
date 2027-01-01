@@ -20,6 +20,15 @@ export interface HomeTopic {
    * 통과 기록 화면은 만들지 않아요. 무엇인지 확인한 이름만 넣어요.
    */
   marks: readonly string[];
+  /** 답을 받는 질문. 쟁반에 올릴 이름과, 답이 알의 크기를 말하는지 세는 데 써요. */
+  questions: readonly TopicQuestion[];
+}
+
+export interface TopicQuestion {
+  /** GenRank.com 질문의 슬러그. 실제로 있는 것을 확인한 값만 넣어요. */
+  slug: string;
+  /** 화면에서 고를 때 쓰는 짧은 이름. */
+  label: string;
 }
 
 /**
@@ -39,5 +48,16 @@ export const HOME_TOPIC: HomeTopic = {
     "식품안전나라",
     // 정부 기관이에요. https://www.mfds.go.kr
     "식품의약품안전처",
+  ],
+  // 앞의 일곱은 이 카테고리의 질문 모두이고(2026-12-30에 카테고리 화면에서 봄), 마지막은 부모님 선물을 묻는 질문이에요.
+  questions: [
+    { slug: "health-vitamins-best-omega3", label: "오메가3" },
+    { slug: "health-vitamins-best-multivitamin-2", label: "종합비타민" },
+    { slug: "supplement-brands-older-adults-ko", label: "중장년" },
+    { slug: "health-best-general-4", label: "부모님 선물" },
+    { slug: "trusted-vitamins-supplements-ko", label: "믿을 만한 영양제" },
+    { slug: "health-vitamins-best-probiotics", label: "유산균" },
+    { slug: "health-vitamins-best-red-ginseng", label: "홍삼" },
+    { slug: "health-vitamins-best-kids-supplement", label: "어린이" },
   ],
 };

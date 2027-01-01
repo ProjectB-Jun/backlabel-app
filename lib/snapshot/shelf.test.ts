@@ -15,7 +15,7 @@ import { SHELF_PATH, readShelf, runShelfBuilder, withoutExpired } from "./shelf"
 import { createSnapshotStore } from "./store";
 
 // 이름, 회사, 번호는 모두 지어낸 것이에요.
-const TOPIC: HomeTopic = { categoryKey: "k", name: "비타민D", words: ["비타민D"], marks: [] };
+const TOPIC: HomeTopic = { categoryKey: "k", name: "비타민D", words: ["비타민D"], marks: [], questions: [] };
 const KEY: SnapshotKey = { source: "genrank", path: "/categories/k/rankings", params: { language: "ko", limit: 20 } };
 const NOW = new Date("2026-12-22T14:10:00.000Z");
 const WEEK = asWeekStart("2026-12-20");

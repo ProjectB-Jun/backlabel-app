@@ -20,7 +20,7 @@ describe("확인하지 않은 짝", () => {
       status: "ok",
       weekStart: "2026-12-20",
       pairs: [
-        { entityId: "sample-hanuibum", name: "하늬붐", makerId: "00000000003", company: "너울목헬스", by: "product", products: ["하늬붐 유산균"] },
+        { entityId: "sample-hanuibum", name: "하늬붐", makerId: "20990000003", company: "너울목헬스", by: "product", products: ["하늬붐 유산균"] },
       ],
     });
   });

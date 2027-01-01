@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { CHECK_COPY } from "@/lib/copy";
 import { ChevronIcon } from "./bottle/icons";
+import { JumpLink } from "./JumpLink";
 import { LOOKUPS_ID } from "./OfficialLookups";
 
 /** 회사 하나를 골랐을 때의 답. */
@@ -35,11 +36,11 @@ export function MakerCheck({ answers }: { answers: readonly MakerAnswer[] }) {
                 <p key={line}>{line}</p>
               ))}
               {targets.map((target, index) => (
-                <a key={target} href={`#${target}`}>
+                <JumpLink key={target} target={target}>
                   {targets.length > 1 ? CHECK_COPY.openAt(index + 1) : CHECK_COPY.open}
-                </a>
+                </JumpLink>
               ))}
-              {targets.length === 0 ? <a href={`#${LOOKUPS_ID}`}>{CHECK_COPY.lookup}</a> : null}
+              {targets.length === 0 ? <JumpLink target={LOOKUPS_ID}>{CHECK_COPY.lookup}</JumpLink> : null}
             </div>
           </details>
         </li>

@@ -28,14 +28,27 @@ export interface PageUnitConfig {
 export const PAGE_UNITS = {
   category: { segment: "category", label: "카테고리", sourceKind: "category", enabled: true },
   brand: { segment: "brand", label: "브랜드", sourceKind: "entity", enabled: true },
+  /** 쟁반을 종류로 나눈 화면과, 신고번호가 키인 알 하나의 화면. */
+  kind: { segment: "pills", label: "종류", sourceKind: "category", enabled: true },
+  pill: { segment: "pill", label: "알", sourceKind: "entity", enabled: true },
   question: { segment: "question", label: "질문", sourceKind: "question", enabled: true },
   company: { segment: "company", label: "회사", sourceKind: null, enabled: false },
 } as const satisfies Record<string, PageUnitConfig>;
 
 export type PageUnit = keyof typeof PAGE_UNITS;
 
-/** 페이지 하나를 가리키는 값. 첫 화면이거나, 단위와 그 안의 키. */
-export type PageRef = { unit: "home" } | { unit: PageUnit; key: string };
+/**
+ * 하나뿐인 화면: 약통이 있는 첫 화면(뒷면), 쟁반(꿀꺽), 지금 드시는 알 맞추기, 담은 알과 부모님께 묻기, 통에 적힌 무게로
+ * 그려 보기, 세는 법.
+ * 다른 화면은 이 값으로 길을 걸어요. 무엇을 먼저 보여 줄지 바꾸려면 여기의 두 주소와 두 화면 파일의 자리를 바꿔요.
+ */
+export const SINGLE_PAGES = { home: "/", pills: "/pills", mine: "/my-pill", send: "/ask", draw: "/draw", how: "/how" } as const;
+export type SinglePage = keyof typeof SINGLE_PAGES;
+
+/** 페이지 하나를 가리키는 값. 하나뿐인 화면이거나, 단위와 그 안의 키. */
+export type PageRef = { unit: SinglePage } | { unit: PageUnit; key: string };
+export type KeyedRef = Extract<PageRef, { key: string }>;
+export const isSingle = (ref: PageRef): ref is { unit: SinglePage } => ref.unit in SINGLE_PAGES;
 
 export const HOME: PageRef = { unit: "home" };
 
@@ -59,7 +72,7 @@ export function isValidKey(key: string): boolean {
 
 /** 페이지의 주소 경로. 꺼진 단위나 쓸 수 없는 키면 오류를 던져요. */
 export function pagePath(ref: PageRef, units: Record<PageUnit, PageUnitConfig> = PAGE_UNITS): string {
-  if (ref.unit === "home") return "/";
+  if (isSingle(ref)) return SINGLE_PAGES[ref.unit];
   const config = units[ref.unit];
   if (!config.enabled) {
     throw new Error(`꺼진 단위의 주소는 만들 수 없어요: ${ref.unit}`);
@@ -81,7 +94,10 @@ export function parsePageSegments(
   segments: readonly string[],
   units: Record<PageUnit, PageUnitConfig> = PAGE_UNITS,
 ): PageRef | null {
-  if (segments.length === 0) return HOME;
+  if (segments.length < 2) {
+    const single = (Object.keys(SINGLE_PAGES) as SinglePage[]).find((unit) => SINGLE_PAGES[unit] === `/${segments.join("/")}`);
+    return single ? { unit: single } : null;
+  }
   if (segments.length !== 2) return null;
   const [segment, rawKey] = segments;
   const unit = enabledUnits(units).find((u) => units[u].segment === segment);
@@ -105,11 +121,10 @@ export function parsePagePath(path: string, units: Record<PageUnit, PageUnitConf
 
 /** 두 페이지가 같은지. */
 export function samePage(a: PageRef, b: PageRef): boolean {
-  if (a.unit === "home" || b.unit === "home") return a.unit === b.unit;
-  return a.unit === b.unit && a.key === b.key;
+  return pageId(a) === pageId(b);
 }
 
 /** 목록이나 사전의 열쇠로 쓰는 문자열. */
 export function pageId(ref: PageRef): string {
-  return ref.unit === "home" ? "home" : `${ref.unit}:${ref.key}`;
+  return isSingle(ref) ? ref.unit : `${ref.unit}:${ref.key}`;
 }

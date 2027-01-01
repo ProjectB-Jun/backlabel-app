@@ -21,6 +21,7 @@ import type {
 import { amountsOf } from "./amounts";
 import { CONFIRMED, type Confirmations } from "./confirmed";
 import { CORRECTIONS, type Corrections } from "./corrections";
+import { CHECKED_FILINGS, checkedNumbers, type CheckedFilings } from "./filings";
 import { linkRecords, matchNames, type MatchedCompany, type NameMatch } from "./index";
 import { nameKey } from "./names";
 
@@ -57,6 +58,8 @@ export interface ShelfInput {
   corrections?: Corrections;
   /** 신고 자료를 보고 확인한 목록. 넘기지 않으면 `confirmed.ts`의 것을 써요. */
   confirmations?: Confirmations;
+  /** 신고 하나씩 확인한 목록. 넘기지 않으면 `filings.ts`의 것을 써요. */
+  checked?: CheckedFilings;
 }
 
 /** 회사마다 담는 제품 수. 나머지는 수만 적어요. */
@@ -86,6 +89,7 @@ function toProduct(report: ProductReportRecord): ShelfProduct {
 
 const toRecall = (recall: RecallRecord, about: ShelfRecall["about"]): ShelfRecall => ({
   about,
+  reportNo: recall.details.reportNo,
   productName: recall.details.productName,
   reason: recall.details.reason,
   grade: recall.details.grade,
@@ -103,13 +107,20 @@ const toPenalty = (penalty: DispositionRecord): ShelfPenalty => ({
 /** 확인하지 않은 회사의 기록. 있는지 없는지도 말하지 않아요. */
 const NOT_ATTACHED = { found: [], complete: false } as const;
 
-function toMaker(entityId: string, company: MatchedCompany, keys: NameMatch["keys"], input: ShelfInput): ShelfMaker {
-  const { recalls, penalties, confirmations = CONFIRMED } = input;
+/** 이 이름의 제품으로 확인해 둔 신고가 이 회사의 것이면, 회사도 맞는 곳으로 봐요. */
+function confirmedByFiling(name: string, { named }: MatchedCompany, checked: CheckedFilings) {
+  const numbers = checkedNumbers(name, checked);
+  const filed = named.find(({ details }) => numbers.includes(details.reportNo));
+  return filed && { by: "ai" as const, product: filed.details.productName, checkedOn: checked[filed.details.reportNo].checkedOn };
+}
+
+function toMaker(entity: { id: string; name: string }, company: MatchedCompany, keys: NameMatch["keys"], input: ShelfInput): ShelfMaker {
+  const { recalls, penalties, confirmations = CONFIRMED, checked = CHECKED_FILINGS } = input;
   const [first, ...rest] = company.products;
   const products: NonEmpty<ShelfProduct> = [toProduct(first), ...rest.slice(0, PRODUCTS_PER_MAKER - 1).map(toProduct)];
   const id = company.licenseNo ?? `name:${nameKey(company.name)}`;
   const base = { id, name: company.name, by: company.by, productCount: company.products.length, products };
-  const confirmation = confirmations[entityId]?.makers[id];
+  const confirmation = confirmations[entity.id]?.makers[id] ?? confirmedByFiling(entity.name, company, checked);
   // 근거로 본 신고가 지금 자료에 없으면(신고가 취소되거나 이름이 바뀌면) 확인하지 않은 것으로 돌아가요.
   const isFiled = confirmation && company.named.some(({ details }) => nameKey(details.productName) === nameKey(confirmation.product));
   if (!isFiled) return { ...base, confirmed: null, recalls: NOT_ATTACHED, penalties: NOT_ATTACHED };
@@ -132,19 +143,19 @@ function toMaker(entityId: string, company: MatchedCompany, keys: NameMatch["key
 }
 
 export function buildShelf(input: ShelfInput): Shelf {
-  const { topic, ranking, reports, recalls, penalties, sourceUrl, corrections = CORRECTIONS } = input;
+  const { topic, ranking, reports, recalls, penalties, sourceUrl, corrections = CORRECTIONS, checked = CHECKED_FILINGS } = input;
   const marks = new Set(topic.marks.map(nameKey));
   const isMark = (name: string) => marks.has(nameKey(name));
   const matches = matchNames(
     ranking.rows
       .filter((row) => !isMark(row.name))
-      .map(({ id, name }) => ({ id, name, aliases: corrections[id]?.aliases, blocked: corrections[id]?.blocked })),
+      .map(({ id, name }) => ({ id, name, aliases: corrections[id]?.aliases, blocked: corrections[id]?.blocked, filings: checkedNumbers(name, checked) })),
     reports.records,
     topic.words ? { topic: topic.words } : {},
   );
   const entries: ShelfEntry[] = ranking.rows.map(({ id, slug, name, rank, previousRank }) => {
     const match = matches.get(id);
-    const makers = (match?.companies ?? []).map((company) => toMaker(id, company, match?.keys ?? [], input));
+    const makers = (match?.companies ?? []).map((company) => toMaker({ id, name }, company, match?.keys ?? [], input));
     // 신고 자료를 끝까지 받았는지 모르면, 못 찾은 것을 없다고 하지 않아요.
     const missed = match && makers.length === 0 && !reports.complete ? "incomplete" : null;
     return {

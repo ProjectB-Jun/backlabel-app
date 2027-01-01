@@ -5,7 +5,6 @@ import type { UnsureReason } from "@/lib/contracts";
  * 나눠요(docs/design-rules.md 8절). 받침에 따라 바뀌는 조사는 이름 바로 뒤에 붙이지 않아요.
  */
 export const BRAND_COPY = {
-  back: (count: number) => `통 ${count}개로`,
   rank: {
     title: (rank: number) => `AI 추천 순위 ${rank}위예요`,
     body: (category: string) => `${category} 답변에 나온 이름 가운데서 매긴 순위예요.`,

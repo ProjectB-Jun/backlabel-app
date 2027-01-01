@@ -28,6 +28,7 @@ describe("상태 경로", () => {
       remaining: null,
       lastSuccessfulFetchAt: null,
       foodsafety: null,
+      tray: null,
     });
   });
 
@@ -54,6 +55,7 @@ describe("상태 경로", () => {
       remaining: { perMinute: 29, perDay: 998, perMonth: 9998 },
       lastSuccessfulFetchAt: "2026-12-20T01:00:00.000Z",
       foodsafety: null,
+      tray: null,
     });
   });
 

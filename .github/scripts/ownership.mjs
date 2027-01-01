@@ -34,7 +34,7 @@ export const OWNERSHIP = {
   5: { name: "문서", paths: ["README.md", "docs/**", "LICENSE"] },
   6: { name: "끝에서 끝 시험", paths: ["tests/e2e/**"] },
   7: { name: "외부 데이터", paths: ["lib/external/**"] },
-  8: { name: "이름 맞추기", paths: ["lib/match/**"] },
+  8: { name: "이름 맞추기", paths: ["lib/match/**", "lib/pill/**"] },
   9: {
     name: "핵심 화면",
     paths: ["app/**"],

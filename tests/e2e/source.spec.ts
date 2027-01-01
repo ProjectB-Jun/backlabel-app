@@ -3,7 +3,7 @@ import { isWeekStart } from "@/lib/contracts";
 import { SITE_COPY, SOURCE_COPY } from "@/lib/copy";
 import { warn } from "./support/known-gaps";
 import { openWithoutScript } from "./support/browser";
-import { sitePages } from "./support/pages";
+import { NO_DATA_PATHS, sitePages } from "./support/pages";
 
 // 출처: 모든 쪽에 "출처: GenRank.com"이 보이고, 데이터를 보여 주는 근거 줄마다 측정 주와
 // 그 데이터가 나온 GenRank.com 페이지로 가는 원본 링크가 보이는지 봐요.
@@ -60,7 +60,7 @@ test("출처 표기와 근거 줄의 측정 주, 원본 링크가 화면에 보�
       const lines = page.locator(`main ${SOURCE_LINE}`);
       const count = await lines.count();
       lineCount += count;
-      if (site.kind !== "home") {
+      if (site.kind !== "home" && !NO_DATA_PATHS.includes(site.path)) {
         expect.soft(count, `${site.path}: 데이터를 보여 주는 쪽이라 근거 줄이 하나 이상 있어요`).toBeGreaterThan(0);
       }
 

@@ -23,6 +23,7 @@ export const GENRANK_ENDPOINTS = [
   "aiBreakdown", // AI 서비스별 표
   "citationSources", // 인용 출처
   "entityDetail", // 개체 상세
+  "questionResults", // 질문 하나의 답
 ] as const;
 
 export type GenRankEndpoint = (typeof GENRANK_ENDPOINTS)[number];

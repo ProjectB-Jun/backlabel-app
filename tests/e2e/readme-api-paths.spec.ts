@@ -26,7 +26,7 @@ const METHOD = "GET";
 
 /** 경로 매개변수 자리에 넣는 표시 값. 만든 경로에서 다시 `{}`로 바꿔요. */
 const MARK = "e2e-path-param";
-const SAMPLE_PARAMS = { categoryKey: MARK, entityId: MARK, asOfWeek: "2026-12-20" };
+const SAMPLE_PARAMS = { categoryKey: MARK, entityId: MARK, slug: MARK, asOfWeek: "2026-12-20" };
 
 /** `GET /api/v2/categories/{key}/rankings?x=1` → `GET /categories/{}/rankings` */
 function normalize(entry: string): string {

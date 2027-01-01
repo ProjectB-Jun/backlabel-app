@@ -3,16 +3,26 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { Shelf, ShelfEntry, ShelfMaker, ShelfProduct } from "@/lib/contracts";
-import { BRAND_COPY, HOME_COPY, STATUS_COPY } from "@/lib/copy";
-import type { ShelfView } from "@/lib/snapshot";
+import { BRAND_COPY, HOME_COPY, STATUS_COPY, TRAY_COPY, TRAY_STATUS_COPY } from "@/lib/copy";
+import { pillsCode } from "@/lib/pill";
+import type { ShelfView, TrayView } from "@/lib/snapshot";
 import { sampleShelf } from "@/tests/e2e/data/make-shelf";
+import { sampleTray } from "@/tests/e2e/data/make-tray";
+import { pillHrefs, pillItems } from "./tray-view";
 import { checkedSources, confirmedFirst, movedEntries, recordCounts, siblings, toBottle, toRanked, toWatch } from "./shelf-view";
 
 const stored = vi.hoisted(() => ({ view: null as unknown }));
-vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => stored.view as ShelfView }));
+const trays = vi.hoisted(() => ({ view: null as unknown }));
+vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => (stored.view ?? { status: "empty", shelf: null }) as ShelfView, shelfIfReadable: async () => (stored.view as ShelfView | null)?.shelf ?? null, homeTray: async () => trays.view as TrayView, trayIfReadable: async () => (trays.view as TrayView | null)?.tray ?? null }));
 
 const { default: Home } = await import("./page");
+const { default: Pills } = await import("./pills/page");
+const { default: KindTray } = await import("./pills/[...at]/page");
+const { default: PillPage } = await import("./pill/[key]/page");
+const { default: Draw } = await import("./draw/page");
+const { default: How } = await import("./how/page");
 const { default: Brand } = await import("./brand/[key]/page");
+const { default: Ask } = await import("./ask/[pills]/page");
 const { splitMakers } = await import("./brand/[key]/MakerSteps");
 
 const shelf = sampleShelf();
@@ -27,12 +37,147 @@ const show = async (view: ShelfView) => {
   stored.view = view;
   return html(await Home());
 };
+const showTray = async (view: TrayView) => {
+  trays.view = view;
+  return html((await Pills())!);
+};
 const openBrand = async (name: string, from: Shelf = shelf) => {
   stored.view = { status: "ok", shelf: from };
   return html(await Brand({ params: Promise.resolve({ key: find(name).slug }) }));
 };
 
-describe("첫 화면", () => {
+describe("쟁반 화면", () => {
+  const tray = sampleTray();
+
+  const openPill = async (key: string) => html(await PillPage({ params: Promise.resolve({ key }) }));
+  const openKind = async (...at: string[]) => html((await KindTray({ params: Promise.resolve({ at }) }))!);
+
+  it("하루 양이 같은 두 알과 무게의 배수를 맨 앞에 적고, 한 화면에 여섯 알까지 놓아요", async () => {
+    const container = await showTray({ status: "ok", tray });
+    expect(container.querySelector("h1")!.textContent).toBe("같은 양인데 알 무게는 2배예요");
+    expect(container.querySelector("[data-lead]")!.textContent).toContain("하루 오메가3 600mg으로 같아요. 하나는 400mg짜리 두 알, 하나는 800mg짜리 한 알이에요.");
+    const cells = [...container.querySelectorAll(".bl-spread li")];
+    expect(cells).toHaveLength(6);
+    expect(cells[0].textContent).toMatch(/하루 두 알, 알 무게 400mg/);
+    expect(cells[1].textContent).toMatch(/하루 한 알, 알 무게 800mg/);
+    for (const cell of cells) expect(cell.textContent).toMatch(/약 \d+mm/);
+    // 다음 쪽과 종류는 주소가 따로 있는 화면이에요.
+    expect(container.querySelector('.bl-pager a[href="/pills/all/2"]')).not.toBeNull();
+    // 제목이 말하는 두 알은 첫 쪽에만 있어서, 다음 쪽에는 배수도 그 두 알의 양도 적지 않아요.
+    const rest = await openKind("all", "2");
+    expect(rest.querySelectorAll(".bl-spread li")).toHaveLength(pillItems(tray).length - 6);
+    expect(rest.querySelector("h1")!.textContent).toBe(TRAY_COPY.board.restTitle(pillItems(tray).length));
+    expect(rest.querySelector(".bl-intro")!.textContent).not.toMatch(/배예요|mg|맨 앞/);
+    const omega = await openKind("omega3");
+    expect(omega.querySelector("h1")!.textContent).toBe(TRAY_COPY.board.kindTitle("오메가3", 6));
+    expect([...omega.querySelectorAll(".bl-kinds a")].slice(0, 2).map((link) => [link.textContent, link.getAttribute("aria-current")])).toEqual([[`모두 ${pillItems(tray).length}`, null], ["오메가3 6", "page"]]);
+    for (const gone of [["omega3", "2"], ["ginseng"]]) await expect(openKind(...gone)).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+  });
+
+  it("알 하나의 화면에 신고한 회사와 기록, 신고번호, 원본 링크가 있어요. 부모님 화면에는 기록이 없어요", async () => {
+    stored.view = { status: "ok", shelf };
+    trays.view = { status: "ok", tray };
+    const facts = async (name: string) => {
+      const item = pillItems(tray, shelf).find((pill) => pill.name === name)!;
+      const container = await openPill(item.reportNo);
+      expect(container.querySelector("h1")!.textContent).toBe(name);
+      expect(container.querySelector('a[href^="https://www.genrank.com/"]')).not.toBeNull();
+      expect(container.querySelector(".bl-fit")!.textContent).toContain(TRAY_COPY.pill.estimate(item.perDay));
+      const rows = new Map([...container.querySelectorAll(".bl-pill > .bl-facts > div")].map((row) => [row.querySelector("dt")!.textContent, row.querySelector("dd")!.textContent]));
+      expect(rows.get(TRAY_COPY.pill.facts.filing)).toBe(item.reportNo);
+      return { container, item, rows };
+    };
+    // 두메찬식품은 다른 제품 세 가지가 회수됐어요. 이 알의 회수로 읽히면 안 돼요.
+    const recalled = await facts("모도리온 오메가3");
+    expect(recalled.rows.get(TRAY_COPY.pill.facts.filer)).toBe("두메찬식품");
+    expect(recalled.rows.get(TRAY_COPY.pill.facts.records)).toBe("다른 제품 회수 3건");
+    // 신고한 회사가 정말 나오는 화면에만 길을 걸어요.
+    expect(recalled.item.companyHref).toMatch(/^\/brand\//);
+    expect(recalled.container.querySelector(`a[href="${recalled.item.companyHref}"]`)!.textContent).toBe(TRAY_COPY.pill.company);
+    const mini = await facts("두루밍 식물성 오메가3 미니");
+    expect(mini.rows.get(TRAY_COPY.pill.facts.records)).toBe("찾은 기록 없음");
+    expect(mini.container.querySelector('.bl-foot a[href="/pills/omega3"]')!.textContent).toBe("오메가3 알 모두 보기");
+    // 같은 종류가 하나뿐이면 종류의 쟁반이 없어서, 쟁반으로 가요.
+    const alone = await facts("두루밍 데일리 비타민C");
+    expect(alone.container.querySelector('.bl-foot a[href="/pills"]')!.textContent).toBe(TRAY_COPY.pill.moreAll);
+    // AI가 브랜드만 말한 제품은 그렇다고 적어요.
+    expect(mini.container.querySelector("[data-link]")!.textContent).toBe(TRAY_COPY.list.link.brand);
+    const ask = html(await Ask({ params: Promise.resolve({ pills: pillsCode([recalled.item]) }) }));
+    expect(ask.textContent).toContain("모도리온 오메가3");
+    expect(ask.textContent).not.toMatch(/회수|처분/);
+    // 없는 번호는 404이고, 저장 공간을 읽지 못한 것을 없는 알이라고 하지 않아요.
+    await expect(openPill("20990990000001")).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+    trays.view = { status: "error", tray: null };
+    await expect(openPill(recalled.item.reportNo)).rejects.toThrow("tray unreadable");
+    await expect(openKind("omega3")).rejects.toThrow("tray unreadable");
+    trays.view = { status: "empty", tray: null };
+    expect((await openPill(recalled.item.reportNo)).querySelector('[data-status="collecting"]')).not.toBeNull();
+    stored.view = null;
+  });
+
+  it("알을 찾은 이름의 약통에만 이 알 대 보기로 가는 주소를 넘겨요. 쟁반을 읽지 못해도 첫 화면은 그대로예요", async () => {
+    trays.view = { status: "ok", tray };
+    const withPills = await show({ status: "ok", shelf });
+    trays.view = null;
+    const without = await show({ status: "ok", shelf });
+    const names = (container: HTMLElement) => [...container.querySelectorAll(".bl-shelf__name")].map(({ textContent }) => textContent);
+    expect(names(withPills)).toEqual(names(without));
+    expect(without.querySelector('.bl-bar a[href^="/pill/"]')).toBeNull();
+    const hrefs = pillHrefs(tray);
+    const picked = withPills.querySelector(".bl-bar__name")!.textContent!;
+    expect(withPills.querySelector('.bl-bar a[href^="/pill/"]')?.getAttribute("href")).toBe(hrefs.get(picked));
+  });
+
+  it("AI의 답을 센 결과와 센 자리를 원본 질문과 함께 적어요", async () => {
+    const container = await showTray({ status: "ok", tray });
+    expect(container.textContent).toContain(TRAY_COPY.counted.title(1, 5));
+    expect(container.querySelector('a[href="/how#counted"]')).not.toBeNull();
+    const how = html(await How());
+    expect(how.querySelector("#counted .bl-counted a")!.getAttribute("href")).toContain("/q/health-vitamins-best-omega3");
+    expect(how.querySelector("#fit .bl-card-fit")).not.toBeNull();
+    expect(html(await Draw()).textContent).toContain(TRAY_COPY.missing.title(2));
+    expect(how.querySelectorAll(".bl-table tbody tr")).toHaveLength(10);
+    expect(how.textContent).toContain("20990000002001");
+  });
+
+  it("종류마다 알이 하나뿐이거나 알이 하나뿐이어도 목록을 모두 보여 줘요", async () => {
+    const kinds = ["초롱쿠 식물성 알티지 오메가3", "두루밍 데일리 비타민C", "느루핀 멀티비타민"];
+    for (const count of [1, 2, 3]) {
+      const filings = tray.names.flatMap((name) => name.filings).filter(({ name }) => kinds.slice(0, count).includes(name));
+      const names = [...new Map(filings.map((filing) => [filing.reportNo, { ...tray.names[0], id: filing.reportNo, filings: [filing] }])).values()];
+      const container = await showTray({ status: "ok", tray: { ...tray, names } });
+      expect(container.querySelector("[data-status]"), `${count}개`).toBeNull();
+      expect(container.querySelectorAll(".bl-spread li"), `${count}개`).toHaveLength(count);
+      expect(container.querySelector("h1")!.textContent).toContain(TRAY_COPY.board.anyKind);
+    }
+  });
+
+  it("자료가 없을 때, 읽지 못했을 때, 그릴 알이 없을 때를 나눠 적고 할 일을 하나 둬요", async () => {
+    const states = [
+      [{ status: "empty", tray: null }, "collecting"],
+      [{ status: "error", tray: null }, "error"],
+      [{ status: "ok", tray: { ...tray, names: [] } }, "empty"],
+    ] as const;
+    for (const [view, status] of states) {
+      const container = await showTray(view as TrayView);
+      expect(container.querySelector(`[data-status="${status}"] h1`)!.textContent).toBe(TRAY_STATUS_COPY[status].title);
+      expect(container.querySelectorAll("main a")).toHaveLength(1);
+    }
+    expect((await showTray({ status: "stale", tray })).textContent).toContain(STATUS_COPY.stale.title);
+  });
+});
+
+it("브랜드 화면에도 그 이름의 알을 실제 크기로 두고, 알이 없으면 칸을 두지 않아요", async () => {
+  const name = "느루핀";
+  trays.view = { status: "ok", tray: sampleTray() };
+  const pills = (await openBrand(name)).querySelectorAll(".bl-name-pills > li");
+  expect(pills.length).toBeGreaterThan(0);
+  expect(pills[0].textContent).toMatch(/약 \d+mm.*신고번호 20990000/);
+  trays.view = null;
+  expect((await openBrand(name)).querySelector(".bl-name-pills")).toBeNull();
+});
+
+describe("약통 화면", () => {
   it("자료를 아직 만들지 않은 것과 읽지 못한 것을 다른 문장으로 알려요", async () => {
     expect((await show({ status: "empty", shelf: null })).textContent).toContain(STATUS_COPY.collecting.title);
     const container = await show({ status: "error", shelf: null });
@@ -134,7 +279,7 @@ describe("선반을 화면 값으로", () => {
   it("같은 회사의 이름끼리 이어요", () => {
     expect(siblings(shelf, find("하늬붐")).map(({ name }) => name)).toEqual(["두루밍", "옴폭담", "꼬물꼬물 해바라기 창가 하루 한 알"]);
     expect(siblings(shelf, find("살핀달"))).toEqual([]);
-    expect(toBottle(find("느루핀")).company).toEqual({ id: "00000000002", name: "서릿골바이오", others: 1 });
+    expect(toBottle(find("느루핀")).company).toEqual({ id: "20990000002", name: "서릿골바이오", others: 1 });
     expect(checkedSources({ ...shelf, checked: { ...shelf.checked, recalls: null } })).toHaveLength(2);
   });
 });

@@ -38,7 +38,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000001",
+     "id": "20990000001",
      "name": "봄눈재팜",
      "by": "product",
      "productCount": 3,
@@ -146,6 +146,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-oborok-bom-1",
         "productName": "오보록 비타민D 5000IU",
         "reason": "비타민D 함량이 표시한 양보다 적음",
         "grade": "3등급",
@@ -177,7 +178,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000002",
+     "id": "20990000002",
      "name": "서릿골바이오",
      "by": "product",
      "productCount": 3,
@@ -304,7 +305,7 @@
      }
     },
     {
-     "id": "00000000004",
+     "id": "20990000004",
      "name": "두메찬식품",
      "by": "product",
      "productCount": 1,
@@ -350,6 +351,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-other-1",
         "productName": "두메찬 잔대가루",
         "reason": "대장균 기준 부적합",
         "grade": "3등급",
@@ -362,6 +364,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-2",
         "productName": "두메찬 도라지차",
         "reason": "소비기한 표시 누락",
         "grade": "3등급",
@@ -374,6 +377,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-3",
         "productName": "두메찬 볶은깨",
         "reason": "금속 이물 기준 부적합",
         "grade": "3등급",
@@ -416,7 +420,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000001",
+     "id": "20990000001",
      "name": "봄눈재팜",
      "by": "product",
      "productCount": 1,
@@ -462,6 +466,7 @@
       "found": [
        {
         "about": "name",
+        "reportNo": "sample-oborok-bom-1",
         "productName": "오보록 비타민D 5000IU",
         "reason": "비타민D 함량이 표시한 양보다 적음",
         "grade": "3등급",
@@ -504,7 +509,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000002",
+     "id": "20990000002",
      "name": "서릿골바이오",
      "by": "product",
      "productCount": 1,
@@ -581,7 +586,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000004",
+     "id": "20990000004",
      "name": "두메찬식품",
      "by": "product",
      "productCount": 1,
@@ -627,6 +632,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-other-1",
         "productName": "두메찬 잔대가루",
         "reason": "대장균 기준 부적합",
         "grade": "3등급",
@@ -639,6 +645,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-2",
         "productName": "두메찬 도라지차",
         "reason": "소비기한 표시 누락",
         "grade": "3등급",
@@ -651,6 +658,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-3",
         "productName": "두메찬 볶은깨",
         "reason": "금속 이물 기준 부적합",
         "grade": "3등급",
@@ -682,7 +690,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000003",
+     "id": "20990000003",
      "name": "너울목헬스",
      "by": "product",
      "productCount": 1,
@@ -746,7 +754,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000002",
+     "id": "20990000002",
      "name": "서릿골바이오",
      "by": "product",
      "productCount": 1,
@@ -807,7 +815,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000003",
+     "id": "20990000003",
      "name": "너울목헬스",
      "by": "product",
      "productCount": 1,
@@ -857,7 +865,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000004",
+     "id": "20990000004",
      "name": "두메찬식품",
      "by": "company",
      "productCount": 6,
@@ -1006,6 +1014,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-other-1",
         "productName": "두메찬 잔대가루",
         "reason": "대장균 기준 부적합",
         "grade": "3등급",
@@ -1018,6 +1027,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-2",
         "productName": "두메찬 도라지차",
         "reason": "소비기한 표시 누락",
         "grade": "3등급",
@@ -1030,6 +1040,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-3",
         "productName": "두메찬 볶은깨",
         "reason": "금속 이물 기준 부적합",
         "grade": "3등급",
@@ -1061,7 +1072,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000004",
+     "id": "20990000004",
      "name": "두메찬식품",
      "by": "product",
      "productCount": 1,
@@ -1107,6 +1118,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-other-1",
         "productName": "두메찬 잔대가루",
         "reason": "대장균 기준 부적합",
         "grade": "3등급",
@@ -1119,6 +1131,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-2",
         "productName": "두메찬 도라지차",
         "reason": "소비기한 표시 누락",
         "grade": "3등급",
@@ -1131,6 +1144,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-3",
         "productName": "두메찬 볶은깨",
         "reason": "금속 이물 기준 부적합",
         "grade": "3등급",
@@ -1162,7 +1176,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000001",
+     "id": "20990000001",
      "name": "봄눈재팜",
      "by": "product",
      "productCount": 1,
@@ -1208,6 +1222,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-oborok-bom-1",
         "productName": "오보록 비타민D 5000IU",
         "reason": "비타민D 함량이 표시한 양보다 적음",
         "grade": "3등급",
@@ -1250,7 +1265,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000003",
+     "id": "20990000003",
      "name": "너울목헬스",
      "by": "product",
      "productCount": 1,
@@ -1302,7 +1317,7 @@
      }
     },
     {
-     "id": "00000000004",
+     "id": "20990000004",
      "name": "두메찬식품",
      "by": "product",
      "productCount": 1,
@@ -1348,6 +1363,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-other-1",
         "productName": "두메찬 잔대가루",
         "reason": "대장균 기준 부적합",
         "grade": "3등급",
@@ -1360,6 +1376,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-2",
         "productName": "두메찬 도라지차",
         "reason": "소비기한 표시 누락",
         "grade": "3등급",
@@ -1372,6 +1389,7 @@
        },
        {
         "about": "other",
+        "reportNo": "sample-other-3",
         "productName": "두메찬 볶은깨",
         "reason": "금속 이물 기준 부적합",
         "grade": "3등급",
@@ -1391,7 +1409,7 @@
      }
     },
     {
-     "id": "00000000001",
+     "id": "20990000001",
      "name": "봄눈재팜",
      "by": "product",
      "productCount": 1,
@@ -1437,6 +1455,7 @@
       "found": [
        {
         "about": "other",
+        "reportNo": "sample-oborok-bom-1",
         "productName": "오보록 비타민D 5000IU",
         "reason": "비타민D 함량이 표시한 양보다 적음",
         "grade": "3등급",
@@ -1508,7 +1527,7 @@
      }
     },
     {
-     "id": "00000000002",
+     "id": "20990000002",
      "name": "서릿골바이오",
      "by": "product",
      "productCount": 1,
@@ -1644,7 +1663,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000003",
+     "id": "20990000003",
      "name": "너울목헬스",
      "by": "product",
      "productCount": 1,
@@ -1708,7 +1727,7 @@
    "kind": "name",
    "makers": [
     {
-     "id": "00000000002",
+     "id": "20990000002",
      "name": "서릿골바이오",
      "by": "product",
      "productCount": 1,

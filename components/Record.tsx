@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CheckedSource, ExternalEvidence, ShelfConfirmation } from "@/lib/contracts";
 import { BRAND_COPY, SOURCE_COPY, formatDate } from "@/lib/copy";
-import { BackIcon, DownIcon } from "./bottle/icons";
+import { DownIcon } from "./bottle/icons";
 import { ExternalLinkIcon } from "./ExternalLinkIcon";
+import { JumpLink } from "./JumpLink";
 import { assertExternalUrl } from "./SourceAttribution";
 
 /**
@@ -24,17 +25,10 @@ export function nameSize(text: string, room: number, sizes: readonly [NameSize, 
   return sizes.find((size) => widthOf(text) * SIZE_PX[size] <= room) ?? sizes[sizes.length - 1];
 }
 
-/** 브랜드 화면 맨 위: 돌아가는 링크, 제품 종류, 이름. 벽(`Wall`) 안에 둬요. */
-export function BrandHeading({ name, topic, back }: { name: string; topic: string; back: { href: string; label: string } }) {
+/** 브랜드 화면 맨 위의 이름. 돌아가는 길은 화면 맨 위의 두 칸에 있어요. 벽(`Wall`) 안에 둬요. */
+export function BrandHeading({ name }: { name: string }) {
   return (
     <header>
-      <div className="bl-trail">
-        <Link href={back.href}>
-          <BackIcon />
-          {back.label}
-        </Link>
-        <span>{topic}</span>
-      </div>
       <h1 className="bl-name" data-size={nameSize(name, 328, ["brand", "lead", "figure"])}>
         {name}
       </h1>
@@ -96,7 +90,7 @@ export function RecordDigest({ who, title, links, children }: RecordDigestProps)
         <ul className="bl-digest">
           {links.map((link) => (
             <li key={link.target}>
-              <a href={`#${link.target}`}>
+              <JumpLink target={link.target}>
                 <span>
                   <b>{link.title}</b>
                   {link.lines.map((line) => (
@@ -107,7 +101,7 @@ export function RecordDigest({ who, title, links, children }: RecordDigestProps)
                   {BRAND_COPY.digest.go}
                   <DownIcon />
                 </span>
-              </a>
+              </JumpLink>
             </li>
           ))}
         </ul>

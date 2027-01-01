@@ -37,7 +37,7 @@ const checked = (asOf: string): CheckedSource => ({ source: "시험 자료", url
 
 function input(more: Partial<ShelfInput> = {}): ShelfInput {
   return {
-    topic: { categoryKey: "k", name: "비타민D", words: ["비타민D"], marks: [] },
+    topic: { categoryKey: "k", name: "비타민D", words: ["비타민D"], marks: [], questions: [] },
     ranking: {
       weekStart: asWeekStart("2026-12-20"),
       fetchedAt: "2026-12-21T01:00:00.000Z",
@@ -80,7 +80,7 @@ function input(more: Partial<ShelfInput> = {}): ShelfInput {
 describe("선반 만들기", () => {
   it("브랜드가 아닌 이름은 순위에 두되 회사를 찾지 않아요", () => {
     const base = input();
-    const shelf = buildShelf({ ...base, topic: { ...base.topic, marks: ["느루핀"] } });
+    const shelf = buildShelf({ ...base, topic: { ...base.topic, marks: ["느루핀"], questions: [] } });
     expect(shelf.entries.map(({ name, kind }) => [name, kind])).toEqual([
       ["끄덕담", "name"],
       ["느루핀", "mark"],
@@ -207,7 +207,7 @@ describe("선반 만들기", () => {
   });
 
   it("종류를 정하지 않으면 모든 제품을 봐요", () => {
-    const shelf = buildShelf(input({ topic: { categoryKey: "k", name: "영양제", words: null, marks: [] } }));
+    const shelf = buildShelf(input({ topic: { categoryKey: "k", name: "영양제", words: null, marks: [], questions: [] } }));
     expect(shelf.entries[0].makers.map((maker) => maker.name)).toContain("서릿골바이오");
   });
 });
@@ -238,5 +238,35 @@ describe("확인한 목록", () => {
       const linked = shelf.entries[0].makers.filter((maker) => maker.confirmed).map((maker) => maker.id);
       expect(linked.sort(), name).toEqual(Object.keys(makers).sort());
     }
+  });
+});
+
+describe("신고 하나씩 확인한 이름", () => {
+  // 실제 이름과 번호예요. 품목명에 브랜드가 없고 다른 회사가 신고해서, 규칙만으로는 가릴 수 없어요.
+  const name = "고려은단 식물성 퓨어 알티지 오메가3";
+  const filed = report("20040020006729", "식물성 퓨어 알티지 오메가3", "(주)서흥", "20040020006");
+  const build = (more: Partial<ShelfInput> = {}) =>
+    buildShelf(
+      input({
+        topic: { ...input().topic, name: "영양제", words: null },
+        ranking: { ...input().ranking, rows: [{ id: "omega", slug: "omega", name, rank: 6, previousRank: null }] },
+        reports: { ...input().reports, records: [filed, report("1", "고려은단 비타민C", "고려은단(주)", "20210010817"), report("20040020006111", "식물성 퓨어 알티지 오메가3 미니", "(주)서흥", "20040020006")] },
+        recalls: { complete: true, checked: checked("2026-12-21"), records: [recall("R1", "서흥 다른 제품", "20040020006999", "20040020006", "2026-10-01")] },
+        confirmations: {},
+        ...more,
+      }),
+    ).entries[0];
+
+  it("쟁반의 알과 같은 회사로 잇고, 기록까지 붙여요", () => {
+    const { makers, unsure } = build();
+    expect(unsure).toBeNull();
+    expect(makers.map(({ id, productCount, confirmed }) => ({ id, productCount, confirmed }))).toEqual([
+      { id: "20040020006", productCount: 1, confirmed: { by: "ai", product: "식물성 퓨어 알티지 오메가3", checkedOn: "2026-12-30" } },
+    ]);
+    expect(makers[0].recalls).toMatchObject({ complete: true, found: [{ about: "other", reportNo: "20040020006999" }] });
+  });
+
+  it("확인한 목록에 없으면 전처럼 가릴 수 없다고 해요", () => {
+    expect(build({ checked: {} })).toMatchObject({ makers: [], unsure: "similar" });
   });
 });

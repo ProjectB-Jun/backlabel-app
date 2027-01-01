@@ -16,6 +16,9 @@ export const PAGES_PER_KIND = 3;
 /** 없는 주소. 404 화면을 시험할 때 써요. */
 export const MISSING_PATH = "/__e2e-missing-page__";
 
+/** 자료를 읽지 않는 쪽: 지금 드시는 알을 맞추는 화면. 보여 주는 자료가 없어서 근거 줄도, 예시 자료라는 줄도 없어요. */
+export const NO_DATA_PATHS: readonly string[] = ["/my-pill"];
+
 export interface SitePage {
   /** 주소 경로(퍼센트 인코딩된 그대로). 예: `/`, `/category/vitamin-c` */
   path: string;

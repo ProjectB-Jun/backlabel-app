@@ -15,11 +15,13 @@ import {
   WatchButton,
   WeekChange,
 } from "@/components";
+import { NamePills } from "@/components/pill";
 import type { Shelf, ShelfEntry } from "@/lib/contracts";
-import { BRAND_COPY, CHECK_COPY, WATCH_COPY } from "@/lib/copy";
+import { BRAND_COPY, CHECK_COPY, TRAY_COPY, WATCH_COPY } from "@/lib/copy";
 import { notFoundMetadata, pageCatalog, pageMetadata, parsePageSegments } from "@/lib/seo";
-import { homeShelf } from "@/lib/snapshot";
-import { BOTTLE_COUNT, confirmedFirst, namedEntries, nonEmpty, siblings, toBottle, watchRecords } from "../../shelf-view";
+import { homeShelf, trayIfReadable } from "@/lib/snapshot";
+import { confirmedFirst, namedEntries, nonEmpty, siblings, toBottle, watchRecords } from "../../shelf-view";
+import { pillItems, toSpot } from "../../tray-view";
 import { makerAnswers } from "./maker-answers";
 import { Digest, MakerSteps, NoMaker, splitMakers } from "./MakerSteps";
 
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function find(params: Props["params"]): Promise<{ stale: boolean; shelf: Shelf; entry: ShelfEntry }> {
   const ref = parsePageSegments(["brand", (await params).key]);
   const { status, shelf } = await homeShelf();
-  const entry = ref && ref.unit !== "home" && shelf && namedEntries(shelf).find((item) => item.slug === ref.key);
+  const entry = ref && "key" in ref && shelf && namedEntries(shelf).find((item) => item.slug === ref.key);
   if (!shelf || !entry) notFound();
   return { stale: status === "stale", shelf, entry };
 }
@@ -50,14 +52,12 @@ export default async function Brand({ params }: Props) {
   const makers = confirmedFirst(entry.makers);
   const related = nonEmpty(siblings(shelf, entry));
   const [openMakers, foldedMakers] = splitMakers(makers);
+  const tray = await trayIfReadable();
+  const pills = tray ? pillItems(tray).filter(({ said }) => said === entry.name).slice(0, 3).map(toSpot) : [];
   return (
     <main>
       <Wall>
-        <BrandHeading
-          name={entry.name}
-          topic={shelf.topicName}
-          back={{ href: "/", label: BRAND_COPY.back(Math.min(BOTTLE_COUNT, namedEntries(shelf).length)) }}
-        />
+        <BrandHeading name={entry.name} />
         {stale ? <ScreenNotice status="stale" weekStart={shelf.weekStart} /> : null}
         <BottleStage item={toBottle(entry)} category={shelf.topicName} />
       </Wall>
@@ -73,6 +73,13 @@ export default async function Brand({ params }: Props) {
             <h2>{CHECK_COPY.title}</h2>
             <p>{CHECK_COPY.body}</p>
             <MakerCheck answers={makerAnswers(makers)} />
+          </RecordStep>
+        ) : null}
+        {pills.length > 0 ? (
+          <RecordStep>
+            <h2>{TRAY_COPY.name.title}</h2>
+            <p>{TRAY_COPY.name.body}</p>
+            <NamePills items={pills} />
           </RecordStep>
         ) : null}
         <RecordStep>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { HOME_PAGE, type SeoPage } from "./catalog";
-import { pagePath, type PageRef } from "./routes";
+import { isSingle, pagePath, type PageRef } from "./routes";
 import { SITE_LOCALE, SITE_NAME, absoluteUrl, siteUrl } from "./site";
 import {
   DESCRIPTION_MAX,
-  HOME_TEXT,
+  SINGLE_TEXT,
   UNIT_TEXT,
   clampText,
   formatWeek,
@@ -50,16 +50,16 @@ export interface PageText {
 export function pageText(page: SeoPage): PageText {
   const input = { name: page.name, qualifier: page.qualifier, weekStart: page.weekStart };
   const base =
-    page.ref.unit === "home"
-      ? { title: HOME_TEXT.title, description: HOME_TEXT.description(page.weekStart) }
+    isSingle(page.ref)
+      ? { title: SINGLE_TEXT[page.ref.unit].title, description: SINGLE_TEXT[page.ref.unit].description(page.weekStart) }
       : { title: withSiteName(UNIT_TEXT[page.ref.unit].title(input)), description: UNIT_TEXT[page.ref.unit].description(input) };
 
   const summary = page.summary ? normalizeText(page.summary) : "";
   const description = clampText(summary ? `${/[.!?。]$/.test(summary) ? summary : `${summary}.`} ${base.description}` : base.description, DESCRIPTION_MAX);
   const week = page.weekStart ? `, ${formatWeek(page.weekStart)}` : "";
   const ogAlt =
-    page.ref.unit === "home"
-      ? `${SITE_NAME} 공유 그림: ${HOME_TEXT.title}`
+    isSingle(page.ref)
+      ? `${SITE_NAME} 공유 그림: ${SINGLE_TEXT[page.ref.unit].title}`
       : `${SITE_NAME} 공유 그림: ${normalizeText(page.name)}${week}`;
 
   return { title: clampText(base.title, 80), description, ogAlt };
@@ -93,6 +93,24 @@ export function pageMetadata(page: SeoPage): Metadata {
       description: text.description,
       images: [image.url],
     },
+  };
+}
+
+/**
+ * 목록에 없는 화면의 메타데이터: 부모님께 보낸 링크, 답을 받은 링크, 휴대폰 폭마다 보는 화면. 사이트맵에는 넣지
+ * 않아요. `path`와 `image`는 사이트 안의 경로예요.
+ */
+export function sharedMetadata({ title, description, path, image }: { title: string; description: string; path: string; image: string }): Metadata {
+  const full = withSiteName(title);
+  const url = absoluteUrl(path);
+  const picture = { url: absoluteUrl(image), ...OG_IMAGE_SIZE, alt: title, type: "image/png" };
+  return {
+    title: { absolute: full },
+    description,
+    alternates: { canonical: url },
+    robots: INDEXABLE,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: SITE_LOCALE, url, title, description, images: [picture] },
+    twitter: { card: "summary_large_image", title, description, images: [picture.url] },
   };
 }
 

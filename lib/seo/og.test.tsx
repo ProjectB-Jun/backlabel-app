@@ -1,14 +1,16 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { asWeekStart } from "@/lib/contracts";
 import { HOME_COPY, findCopyProblems } from "@/lib/copy";
 import { GET } from "@/app/og/[[...path]]/route";
-import { HOME_PAGE, type SeoPage } from "./catalog";
+import { pillCode, type DrawnPill } from "@/lib/pill";
+import { sampleTray } from "@/tests/e2e/data/make-tray";
+import { HOME_PAGE, HOW_PAGE, PILLS_PAGE, type SeoPage } from "./catalog";
 import { FONT_GLYPH_RANGES, hasGlyph, keepDrawable } from "./glyphs";
-import { drawableText, ogContent, renderOgImage } from "./og";
+import { drawableText, ogContent, renderOgImage, trayPicture } from "./og";
 
-vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => ({ status: "error", shelf: null }) }));
+vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => ({ status: "error", shelf: null }), homeTray: async () => ({ status: "ok", tray: sampleTray() }), trayIfReadable: async () => sampleTray() }));
 
 const WEEK = asWeekStart("2026-12-20");
 
@@ -18,6 +20,8 @@ function pngSize(bytes: Uint8Array): { width: number; height: number } {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   return { width: view.getUint32(16), height: view.getUint32(20) };
 }
+
+const BROWN: DrawnPill = { reportNo: "20040020006729", mg: 800, perDay: 1, form: "oblong", color: "brown", tone: "plain", clear: true, cap: null };
 
 const brand: SeoPage = {
   ref: { unit: "brand", key: "sample" },
@@ -64,6 +68,8 @@ describe("공유 그림에 들어가는 글", () => {
     const pages: SeoPage[] = [
       { ...HOME_PAGE, weekStart: WEEK },
       HOME_PAGE,
+      PILLS_PAGE,
+      HOW_PAGE,
       brand,
       { ...brand, ref: { unit: "category", key: "c" }, name: "비타민 C", qualifier: null, weekStart: null },
       { ...brand, ref: { unit: "question", key: "q" }, name: "아침에 먹을 유산균", qualifier: null },
@@ -87,6 +93,16 @@ describe("공유 그림에 들어가는 글", () => {
 
   it("측정 주를 모르면 매주 갱신한다고 적어요", () => {
     expect(ogContent({ ...brand, weekStart: null }).rows).toContainEqual(["측정 주", "매주 갱신"]);
+  });
+});
+
+describe("쟁반 그림", () => {
+  it("한 칸을 18픽셀로 그리고, 알을 동전 가운데에 겹쳐요. 제품 이름은 넣지 않아요", () => {
+    const svg = trayPicture(BROWN);
+    expect(svg).toContain('translate(660 72) scale(18)');
+    expect(svg).toMatch(/translate\(696 216\) scale\(18\)/);
+    expect(svg).not.toMatch(/<text/);
+    expect(trayPicture(null).match(/<g /g)).toHaveLength(1);
   });
 });
 
@@ -182,6 +198,23 @@ describe("공유 그림 그리기", () => {
     expect(home.headers.get("content-type")).toBe("image/png");
     expect(home.headers.get("cache-control")).toContain("s-maxage");
     pngSize(new Uint8Array(await home.arrayBuffer()));
+
+    const code = pillCode(BROWN);
+    const ask = await GET(new Request(`http://localhost/og/ask/${code}`), { params: Promise.resolve({ path: ["ask", code] }) });
+    expect(ask.status).toBe(200);
+    const picture = new Uint8Array(await ask.arrayBuffer());
+    expect(pngSize(picture)).toEqual({ width: 1200, height: 630 });
+    if (process.env.OG_OUT) writeFileSync(process.env.OG_OUT, picture);
+    const broken = await GET(new Request("http://localhost/og/ask/x"), { params: Promise.resolve({ path: ["ask", "x"] }) });
+    expect(broken.status).toBe(404);
+
+    // 종류와 알의 화면도 그림이 있고, 쟁반에 없는 번호는 404예요.
+    for (const path of [["pills", "omega3"], ["pill", "20990000002001"], ["my-pill"], ["draw"]]) {
+      const response = await GET(new Request(`http://localhost/og/${path.join("/")}`), { params: Promise.resolve({ path }) });
+      expect(response.status, path.join("/")).toBe(200);
+      expect(pngSize(new Uint8Array(await response.arrayBuffer()))).toEqual({ width: 1200, height: 630 });
+    }
+    expect((await GET(new Request("http://localhost/og/pill/1"), { params: Promise.resolve({ path: ["pill", "1"] }) })).status).toBe(404);
 
     const unknown = await GET(new Request("http://localhost/og/brand/nope"), {
       params: Promise.resolve({ path: ["brand", "nope"] }),

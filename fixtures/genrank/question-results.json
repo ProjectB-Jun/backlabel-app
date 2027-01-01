@@ -1,0 +1,47 @@
+{
+  "meta": { "generated_at": "2026-12-21T01:00:00Z", "methodology_version": "4.2" },
+  "question": { "id": "q-1", "slug": "example-best-omega3", "text": "오메가3 추천해 줘", "status": "active" },
+  "week_start": "2026-12-20",
+  "methodology_version": "4.2",
+  "models": [
+    { "model_id": "m-1", "name": "가상 AI 하나", "provider": "example", "weight": 1, "web_search": true, "collection": "api" },
+    { "model_id": "m-2", "name": "가상 AI 둘", "provider": "example", "weight": 1, "web_search": true, "collection": "api" }
+  ],
+  "responses": [
+    {
+      "model_id": "m-1",
+      "measured_at": "2026-12-20T03:00:00Z",
+      "week_start": "2026-12-20",
+      "route": "direct",
+      "search_location": null,
+      "response_text": "**가나다 바이탈 식물성 오메가3**을 추천해요. 하루 2캡슐이면 충분하고, 순도가 높아요.",
+      "entities": [{ "id": "e-9", "slug": "ganada-omega3", "name": "가나다 바이탈 식물성 오메가3", "rank": 1, "role": "answer" }],
+      "citations": [],
+      "status": "ok"
+    },
+    {
+      "model_id": "m-2",
+      "measured_at": "2026-12-20T03:00:00Z",
+      "week_start": "2026-12-20",
+      "route": "direct",
+      "search_location": null,
+      "response_text": "캡슐 크기가 작아 목 넘김이 편한 라마바 오메가를 골라 보세요.",
+      "entities": [{ "id": "e-8", "slug": "ramaba-omega", "name": "라마바 오메가", "rank": 1, "role": "answer" }],
+      "citations": [],
+      "status": "ok"
+    },
+    {
+      "model_id": "m-2",
+      "measured_at": "2026-12-20T03:10:00Z",
+      "week_start": "2026-12-20",
+      "route": "direct",
+      "search_location": null,
+      "response_text": "",
+      "entities": [],
+      "citations": [],
+      "status": "failed"
+    }
+  ],
+  "cells_4w": { "from_week": "2026-11-29", "to_week": "2026-12-20", "cells": [] },
+  "entities": []
+}

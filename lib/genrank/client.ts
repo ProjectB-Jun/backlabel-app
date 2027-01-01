@@ -46,6 +46,8 @@ import type {
   GenRankPayload,
   MeasurementStatusBody,
   MeasurementStatusParams,
+  QuestionResultsBody,
+  QuestionResultsParams,
   RankingHistoryBody,
   RankingHistoryParams,
 } from "./types";
@@ -86,6 +88,7 @@ export interface GenRankClient {
   aiBreakdown: GenRankCall<AiBreakdownParams, GenRankPayload<AiBreakdownBody>>;
   citationSources: GenRankCall<CitationSourcesParams, GenRankPayload<CitationSourcesBody>>;
   entityDetail: GenRankCall<EntityDetailParams, GenRankPayload<EntityDetailBody>>;
+  questionResults: GenRankCall<QuestionResultsParams, GenRankPayload<QuestionResultsBody>>;
   /** 지금의 멈춤. 수집기가 다음 예약 실행에 넘기려고 저장할 수 있어요. */
   currentPause(): Pause | null;
   /** 지난 실행에서 저장해 둔 멈춤을 이어받아요. */
@@ -271,6 +274,7 @@ export function createGenRankClient(options: GenRankClientOptions = {}): GenRank
     aiBreakdown: endpoint(ENDPOINT_SPECS.aiBreakdown),
     citationSources: endpoint(ENDPOINT_SPECS.citationSources),
     entityDetail: endpoint(ENDPOINT_SPECS.entityDetail),
+    questionResults: endpoint(ENDPOINT_SPECS.questionResults),
   };
 
   return {

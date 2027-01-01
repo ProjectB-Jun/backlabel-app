@@ -12,10 +12,10 @@ import { buildShelf } from "@/lib/match/shelf";
  */
 
 const COMPANIES = {
-  bom: { name: "봄눈재팜", license: "00000000001" },
-  seo: { name: "서릿골바이오", license: "00000000002" },
-  neo: { name: "너울목헬스", license: "00000000003" },
-  du: { name: "두메찬식품", license: "00000000004" },
+  bom: { name: "봄눈재팜", license: "20990000001" },
+  seo: { name: "서릿골바이오", license: "20990000002" },
+  neo: { name: "너울목헬스", license: "20990000003" },
+  du: { name: "두메찬식품", license: "20990000004" },
   /** 신고 자료에 인허가번호가 없는 회사. 회수와 처분을 찾아볼 수 없어요. */
   noLicense: { name: "살구골식품", license: null },
 } as const;
@@ -199,7 +199,7 @@ const checked = (service: FoodSafetyServiceId): CheckedSource => ({ source: sour
 
 export function sampleShelf(): Shelf {
   return buildShelf({
-    topic: { categoryKey: "sample-supplements", name: "영양제", words: null, marks: [MARK] },
+    topic: { categoryKey: "sample-supplements", name: "영양제", words: null, marks: [MARK], questions: [] },
     ranking: {
       weekStart: asWeekStart("2026-12-20"),
       fetchedAt: "2026-12-21T01:00:00.000Z",

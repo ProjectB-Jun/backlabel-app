@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { BOTTLE_COPY } from "@/lib/copy";
+import { pillItems } from "@/app/tray-view";
+import { BOTTLE_COPY, TRAY_COPY, aboutSize } from "@/lib/copy";
 import { sampleShelf } from "./data/make-shelf";
+import { sampleTray } from "./data/make-tray";
 import { openWithoutScript, squash } from "./support/browser";
 import { sitePages } from "./support/pages";
 
@@ -46,6 +48,31 @@ test("입력 없이 연 첫 화면과 쪽마다, 스크립트 없이 받은 화�
         await noScript.context().close();
       }
     });
+  }
+});
+
+// 꿀꺽의 핵심 결과: 쟁반의 알마다 길이와 그 알의 화면으로 가는 링크, 알의 화면에 크기와 신고번호와 원본 링크가 첫 HTML에 있어요.
+test("꿀꺽: 입력 없이 연 주소에 알과 근거가 그려져요", async ({ page, browser, baseURL }) => {
+  const noScript = await openWithoutScript(browser, page, `${baseURL}/pills`);
+  try {
+    await expect(noScript.getByRole("heading", { level: 1 })).toHaveText(TRAY_COPY.board.pairTitle(2));
+    const cells = noScript.locator(".bl-spread li > a");
+    await expect(cells).toHaveCount(6);
+    for (const cell of await cells.all()) {
+      await expect(cell).toContainText(/약 \d+mm/);
+      expect(await cell.getAttribute("href")).toMatch(/^\/pill\/2099\d{10}$/);
+    }
+    await expect(noScript.locator("main")).toContainText(TRAY_COPY.counted.title(1, 5));
+
+    const pill = pillItems(sampleTray(), sampleShelf()).find(({ reportNo }) => reportNo === "20990000002001")!;
+    await noScript.goto(`${baseURL}/pill/${pill.reportNo}`);
+    const main = noScript.locator("main");
+    await expect(noScript.getByRole("heading", { level: 1 })).toHaveText(pill.name);
+    for (const text of [aboutSize(pill.length, pill.width), TRAY_COPY.pill.estimate(pill.perDay), pill.company!, pill.reportNo]) await expect(main).toContainText(text);
+    expect(await main.locator('a[href^="https://www.genrank.com/"]').count()).toBeGreaterThan(0);
+    expect(await main.locator('a[href^="https://www.foodsafetykorea.go.kr/"]').count()).toBeGreaterThan(0);
+  } finally {
+    await noScript.context().close();
   }
 });
 

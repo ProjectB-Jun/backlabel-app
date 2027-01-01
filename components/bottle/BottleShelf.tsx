@@ -163,10 +163,18 @@ export function BottleShelf({ label, items, initialId, source }: BottleShelfProp
                     <span className="bl-bar__record">{pickedItem.company ? recordSummary(pickedItem) : BOTTLE_COPY.noCompanyHint}</span>
                   )}
                 </p>
-                <Link className="bl-bar__action" href={pickedItem.href}>
-                  {BOTTLE_COPY.openRecord}
-                  <ChevronIcon />
-                </Link>
+                <span className="bl-bar__do">
+                  <Link className="bl-bar__action" href={pickedItem.href}>
+                    {BOTTLE_COPY.openRecord}
+                    <ChevronIcon />
+                  </Link>
+                  {pickedItem.pillHref ? (
+                    <Link className="bl-bar__action" href={pickedItem.pillHref}>
+                      {BOTTLE_COPY.openPill}
+                      <ChevronIcon />
+                    </Link>
+                  ) : null}
+                </span>
               </>
             ) : (
               <p className="bl-bar__text">{flat ? BOTTLE_COPY.pickHintFlat : BOTTLE_COPY.pickHint}</p>

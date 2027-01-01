@@ -5,15 +5,17 @@ import { findCopyProblems } from "./rules";
 
 type CopyTree = string | ((...args: never[]) => string) | { readonly [key: string]: CopyTree };
 
-/** 문구 모음의 모든 글을 꺼내요. 함수는 숫자와 날짜 글 두 가지로 불러 봐요. */
+/** 문구 모음의 모든 글을 꺼내요. 함수는 숫자와 날짜 글 두 가지로 불러 봐요. 쟁반의 글은 여러 숫자를 셈해서 숫자로만 불러요. */
 function collect(tree: CopyTree, path: string, out: Array<[string, string]>): void {
+  if (tree === "") return;
   if (typeof tree === "string") {
     out.push([path, tree]);
   } else if (typeof tree === "function") {
     const fn = tree as (...args: unknown[]) => string;
+    if (/^(TRAY|HOW)_COPY/.test(path)) return void out.push([`${path}(3, 2, 2)`, fn(3, 2, 2)]);
     out.push([`${path}(3)`, fn(3, "2026년 12월 20일")]);
     out.push([`${path}(글)`, fn("12월 20일 주", "2026년 12월 20일")]);
-  } else {
+  } else if (tree !== null && typeof tree === "object") {
     for (const [key, value] of Object.entries(tree)) collect(value, `${path}.${key}`, out);
   }
 }
@@ -26,6 +28,12 @@ const COPY_GROUPS = {
   BOTTLE_COPY: copy.BOTTLE_COPY,
   HOME_COPY: copy.HOME_COPY,
   BRAND_COPY: copy.BRAND_COPY,
+  ASK_COPY: copy.ASK_COPY,
+  HOW_COPY: copy.HOW_COPY,
+  PHONES_COPY: copy.PHONES_COPY,
+  TRAY_STATUS_COPY: copy.TRAY_STATUS_COPY,
+  // 목록을 받는 글 두 가지는 아래에서 따로 봐요.
+  TRAY_COPY: { ...copy.TRAY_COPY, list: { ...copy.TRAY_COPY.list, daily: "" }, board: { ...copy.TRAY_COPY.board, pairLead: copy.TRAY_COPY.board.pairLead("오메가3", 600, { mg: 400, perDay: 2 }, { mg: 800, perDay: 1 }) } },
 } as unknown as Record<string, CopyTree>;
 
 describe("화면 문구 모음", () => {
@@ -38,6 +46,25 @@ describe("화면 문구 모음", () => {
 
   it.each(texts)("%s: 빈말, 빈 칸, 예시 문구, 이모지, 순위 과장, 깎아내리기가 없어요", (_path, text) => {
     expect(findCopyProblems(text)).toEqual([]);
+  });
+
+  it("목록을 받는 글도 규칙을 지켜요", () => {
+    const { daily } = copy.TRAY_COPY.list;
+    expect(daily([{ name: "EPA와 DHA", mg: 600 }])).toBe("하루 EPA와 DHA 600mg");
+    expect(copy.TRAY_COPY.board.pairLead("오메가3", 600, { mg: 400, perDay: 2 }, { mg: 800, perDay: 1 })).toBe("맨 앞의 두 알은 하루 오메가3 600mg으로 같아요. 하나는 400mg짜리 두 알, 하나는 800mg짜리 한 알이에요.");
+  });
+
+  it("알의 크기는 언제나 “약”을 붙이고, 길이와 폭이 다른 것을 모두 적어요", () => {
+    expect(copy.aboutMm(23.4)).toBe("약 23mm");
+    expect(copy.aboutSize(23.4, 9.1)).toBe("길이 약 23mm, 폭 약 9mm");
+    expect(copy.aboutSize(15.6, 15.6)).toBe("지름 약 16mm");
+    const { diff } = copy.TRAY_COPY.list;
+    expect(diff(0, 0)).toBe("비슷해요");
+    expect(diff(6.2, 0)).toBe("약 6mm 더 길어요");
+    expect(diff(-3, 0)).toBe("약 3mm 더 짧아요");
+    expect(diff(0, 2)).toBe("폭이 약 2mm 더 넓어요");
+    expect(diff(-2.4, 7.1)).toBe("약 2mm 더 짧고, 폭은 약 7mm 더 넓어요");
+    expect([1, 2, 11].map(copy.pillsText)).toEqual(["한 알", "두 알", "11알"]);
   });
 
   it('출처 표기는 "출처: GenRank.com" 그대로예요', () => {

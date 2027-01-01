@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { BOTTLE_COPY, BRAND_COPY, HOME_COPY } from "@/lib/copy";
+import { BOTTLE_COPY, BRAND_COPY, HOME_COPY, SITE_COPY } from "@/lib/copy";
 import { sampleShelf } from "./data/make-shelf";
-import { openWithoutScript } from "./support/browser";
+import { expectSameLanding, landedOn, openWithoutScript } from "./support/browser";
 
 // 약통: 통을 누르면 돌아가고, 아래 막대에서 그 이름의 기록 화면으로 가요. 3D를 그리지 못하는
 // 기기에서는 통 대신 글자가 보이고, 누르면 바로 기록 화면으로 가요.
@@ -33,7 +33,7 @@ test("통을 누르면 돌아가고, 막대에서 기록 화면으로 가요", a
   await ready(page, "stage");
   await page.getByRole("button", { name: BOTTLE_COPY.turn }).tap();
 
-  await page.getByRole("link", { name: BRAND_COPY.back(9) }).tap();
+  await page.getByRole("link", { name: SITE_COPY.sides.back.up }).tap();
   await ready(page, "shelf");
   expect(errors).toEqual([]);
 });
@@ -73,10 +73,12 @@ test("통 바로 아래의 답은 첫 화면에 보이고, 누르면 그 기록�
   expect(title.y + title.height - note.height).toBeLessThanOrEqual(640);
 
   const [recall] = entry("오보록").makers[0].recalls.found;
-  await page.locator(".bl-digest a").first().tap();
-  const record = page.locator(".bl-route__step:target");
+  const link = page.locator(".bl-digest a").first();
+  await link.tap();
+  const record = await landedOn(page);
   await expect(record).toContainText(recall.reason!);
   await expect(record.getByRole("heading")).toBeInViewport();
+  await expectSameLanding(page, link, record);
 });
 
 test("통을 그리는 동안에는 글자가 번쩍이지 않게 빈 책상만 보이고, 스크립트가 없으면 글자가 보여요", async ({ page, browser }) => {

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { CHECK_COPY, WATCH_COPY } from "@/lib/copy";
 import { sampleShelf } from "./data/make-shelf";
+import { expectSameLanding, landedOn } from "./support/browser";
 
 // 결과를 본 뒤 이어서 하는 일: 포장의 제조원과 맞춰 보고, 이름을 지켜봐요.
 
@@ -14,15 +15,21 @@ test("제조원을 고르면 그 회사의 답만 펼쳐지고, 기록이 있으
   await check.getByText(clean.name, { exact: true }).tap();
   await check.getByText(recalled.name, { exact: true }).tap();
   await expect(check.locator("details[open]")).toHaveCount(1);
-  await check.getByRole("link", { name: CHECK_COPY.open }).tap();
-  const record = page.locator(".bl-route__step:target");
+  const open = check.getByRole("link", { name: CHECK_COPY.open });
+  await open.tap();
+  const record = await landedOn(page);
   await expect(record).toContainText(recalled.recalls.found[0].productName);
   await expect(record.getByRole("heading")).toBeInViewport();
+  await expectSameLanding(page, open, record);
 
   // 기록이 없으면 식약처 화면 목록으로 내려가요.
   await check.getByText(CHECK_COPY.other.title).tap();
-  await check.getByRole("link", { name: CHECK_COPY.lookup }).tap();
-  await expect(page.locator(".bl-lookups:target")).toBeInViewport();
+  const lookup = check.getByRole("link", { name: CHECK_COPY.lookup });
+  await lookup.tap();
+  await expect(page).toHaveURL(/#official-lookups$/);
+  const lookups = page.locator(".bl-lookups#official-lookups");
+  await expect(lookups).toBeInViewport();
+  await expectSameLanding(page, lookup, lookups);
 });
 
 test("지켜본 이름은 첫 화면에 남고, 지난번 본 뒤로 새로 찾은 기록을 알려요", async ({ page }) => {

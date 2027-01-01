@@ -59,7 +59,7 @@ export const collectorStateSchema = z.object({
   moved: z.record(z.string(), z.string()),
   /** 열쇠 ID → "측정 주:본문 해시". 같은 주에 같은 본문이면 다시 쓰지 않아요. */
   bodies: z.record(z.string(), z.string()),
-  /** 열쇠 ID → 마지막으로 확인한 시각(새 응답이든 304든). */
+  /** 열쇠 ID → 마지막으로 확인한 시각. 새 응답과 304, 그리고 다음 실행에 다시 받기로 한 실패예요. */
   checkedAt: z.record(z.string(), z.string()),
   /**
    * 열쇠 ID → 마지막 새 응답의 조건부 요청 값과 그 측정 주. 저장본에도 같은 값이 있지만,
@@ -113,7 +113,7 @@ export async function readCollectorState(
  * `weekStart`는 측정 상태가 끝났다고 알린 가장 최근 주예요. 측정 상태 저장본 자체는 아직
  * 측정 중인 주에 속할 수 있어서, 저장본의 주를 그대로 내보내면 끝나지 않은 주가 보여요.
  */
-export function toCollectorStatus(state: CollectorState | null): Omit<CollectorStatus, "foodsafety"> {
+export function toCollectorStatus(state: CollectorState | null): Omit<CollectorStatus, "foodsafety" | "tray"> {
   return {
     weekStart: state?.finishedWeek ?? null,
     lastFetchedAt: state?.last?.at ?? null,

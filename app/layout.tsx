@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SampleNote, SiteFooter, SiteHeader, THEME_COLOR } from "@/components";
+import { SCALE_SCRIPT } from "@/components/pill/scale";
 import { SITE_COPY } from "@/lib/copy";
 import { TITLE_SEPARATOR, rootMetadata } from "@/lib/seo";
 import { sampleDir } from "@/lib/snapshot";
@@ -25,8 +26,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko">
+    // 아래 글이 화면을 그리기 전에 <html>에 1mm의 크기를 적어서, 서버가 보낸 것과 속성이 달라요.
+    <html lang="ko" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: SCALE_SCRIPT }} />
         {sampleDir() ? <SampleNote /> : null}
         <SiteHeader />
         <div className="bl-shell">{children}</div>

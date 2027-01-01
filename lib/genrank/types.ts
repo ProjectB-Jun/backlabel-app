@@ -88,6 +88,13 @@ export interface EntityDetailParams extends CommonParams {
   asOfWeek: WeekStart;
 }
 
+/** GET /questions/{slug}/results: 질문 하나의 이번 주 답. */
+export interface QuestionResultsParams extends CommonParams {
+  slug: string;
+  /** 받을 측정 주. 없으면 끝난 가장 최근 주. */
+  week?: WeekStart;
+}
+
 // ---------------------------------------------------------------------------
 // 응답 본문
 // ---------------------------------------------------------------------------
@@ -277,6 +284,23 @@ export interface EntityDetailBody {
     category_key: string;
     rank: number;
     inclusion_rate_4w: number;
+  }[];
+}
+
+/** API 문서 2.13.1판(2026-12-22)에서 읽은 모양이에요. 실제 응답은 아직 받아 보지 않아서, 읽는 쪽이 모양을 다시 봐요. */
+export interface QuestionResultsBody {
+  meta: GenRankMeta;
+  question: { id: string; slug: string; text: string; status: "active" | "retired" };
+  week_start: string;
+  methodology_version: string;
+  models: { model_id: string; name: string; provider: string; weight: number }[];
+  responses: {
+    model_id: string;
+    week_start: string;
+    /** AI가 답한 글 그대로. */
+    response_text: string;
+    entities: { id: string; slug: string; name: string; rank: number; role: string }[];
+    status: "ok" | "empty" | "failed";
   }[];
 }
 

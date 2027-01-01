@@ -819,6 +819,63 @@ describe("수집기: 순위 밖 기록과 상태 저장", () => {
   });
 });
 
+describe("수집기: 다음 실행에 다시 받아도 되는 경로", () => {
+  const ids = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"];
+  const withLater: readonly CollectItem[] = [
+    ...ids.map((id): CollectItem => ({ endpoint: "entityDetail", params: { id }, weekParam: "asOfWeek", retryLater: true })),
+    items[0],
+  ];
+  const run = (blob: MemoryBlobStore, entity: Responder, clock = fakeClock(), limits = LIMITS) => {
+    const { callers: c, calls } = callers({ status: statusOk, ranking: rankingOk, entity });
+    const ids = () => calls.filter(({ endpoint }) => endpoint === "entityDetail").map(({ params }) => params.id);
+    return runCollector({ blob, plan: plan(asWeekStart(WEEK), withLater), callers: c, limits, ...clock }).then((summary) => ({ summary, calls, asked: ids() }));
+  };
+
+  it.each([
+    ["서버 오류", failed("unavailable", { http: 503 })],
+    ["모양이 다른 200", failed("unavailable", { http: 200 })],
+  ])("%s 하나가 다른 경로를 막지 않고, 다음 실행은 그것만 다시 받아요", async (_, bad) => {
+    const blob = memoryBlobStore();
+    const first = await run(blob, (p, o) => (p.id === "q2" ? bad : entityOk(p, o)));
+    // 꼭 필요한 순위를 먼저 받아요. 계획에 늦게 적혀 있어도 그래요.
+    expect(first.calls.map(({ endpoint }) => endpoint).slice(0, 2)).toEqual(["measurementStatus", "categoryRanking"]);
+    expect(first.asked).toEqual(ids);
+    expect(first.summary).toMatchObject({ outcome: "stopped", progress: { done: 8, total: 9 } });
+    expect((await state(blob))?.progress?.complete).toBe(false);
+
+    const second = await run(blob, entityOk);
+    expect(second.asked).toEqual(["q2"]);
+    expect(second.summary).toMatchObject({ outcome: "done", progress: { done: 9, total: 9 } });
+  });
+
+  it("모두 실패하면 실행마다 세 번만 부르고, 지난번에 못 부른 것부터 이어 가요", async () => {
+    const blob = memoryBlobStore();
+    const clock = fakeClock();
+    const asked: unknown[][] = [];
+    for (let at = 0; at < 3; at += 1) {
+      receivedAt = clock.now().toISOString();
+      asked.push((await run(blob, () => failed("unavailable", { http: 200 }), clock)).asked);
+      clock.advance(6 * 3_600_000);
+    }
+    receivedAt = DEFAULT_RECEIVED_AT;
+    expect(asked).toEqual([["q1", "q2", "q3"], ["q4", "q5", "q6"], ["q7", "q8", "q1"]]);
+  });
+
+  it("한 주 내내 모두 실패해도 순위는 받고, 주 상한에 닿지 않아요", async () => {
+    const blob = memoryBlobStore();
+    const clock = fakeClock("2026-12-20T18:00:00.000Z");
+    let calls = 0;
+    for (let at = 0; at < 24; at += 1) {
+      const { summary } = await run(blob, () => failed("unavailable", { http: 500 }), clock, { ...COLLECT_LIMITS, minIntervalMs: 1000 });
+      expect(summary.stoppedBecause).toContain("다음 실행");
+      calls += summary.calls;
+      clock.advance(6 * 3_600_000);
+    }
+    expect(calls).toBe(24 + 1 + 24 * 3);
+    expect(calls).toBeLessThan(COLLECT_LIMITS.perWeek);
+  });
+});
+
 describe("호출 한도 값", () => {
   it("하루 80건, 주 160건, 간격 7초예요", () => {
     expect(COLLECT_LIMITS).toMatchObject({ perDay: 80, perWeek: 160, minIntervalMs: 7_000 });

@@ -235,7 +235,7 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
     params: SnapshotParams,
     week: WeekStart | null,
     keyId: string,
-  ): Promise<"retry" | "skip"> {
+  ): Promise<"retry" | "skip" | "later"> {
     switch (outcome.kind) {
       case "rate_limited": {
         const seconds = outcome.retryAfterSeconds ?? limits.defaultRetryAfterSeconds;
@@ -269,6 +269,7 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
       case "unauthorized":
         throw new StopRun("stopped", "키가 거절됐어요(401 또는 403)");
       case "unavailable":
+        if (item.retryLater) return "later";
         // 응답(200)은 왔는데 측정 주가 맞지 않으면, 넘긴 주가 낡은 거예요. 같은 주로 다시
         // 불러도 또 실패하니 측정 상태를 다시 읽어요.
         if (outcome.meta.httpStatus === 200 && item.weekParam) throw new StaleWeek();
@@ -288,6 +289,7 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
 
   /**
    * 한 경로를 받아 저장해요. 새 응답이었으면 그 본문과 측정 주를 돌려줘요.
+   * 다음 실행에 다시 받을 것이면 "later"예요.
    * `week`가 있으면 그 측정 주를 매개변수로 넘기고, 그 주에 받은 응답의 조건부 요청 값만
    * 실어요. 새 측정 주의 경로를 지난주 값으로 물어 304를 받으면 그 주의 저장본이 생기지
    * 않기 때문이에요.
@@ -295,7 +297,7 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
   async function fetchAndStore(
     item: CollectItem,
     week: WeekStart | null,
-  ): Promise<{ body: unknown; weekStart: WeekStart } | null> {
+  ): Promise<{ body: unknown; weekStart: WeekStart } | "later" | null> {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const baseParams = paramsFor(item);
       const key = itemKey(item, baseParams);
@@ -314,8 +316,11 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
 
       const outcome = await call(item, callParams, conditional);
       if (outcome.status === "failed") {
-        if ((await handleFailure(outcome, item, baseParams, week, keyId)) === "retry") continue;
-        return null;
+        const next = await handleFailure(outcome, item, baseParams, week, keyId);
+        if (next === "retry") continue;
+        if (next === "skip") return null;
+        state.checkedAt[keyId] = outcome.meta.receivedAt;
+        return next;
       }
       state.checkedAt[keyId] = outcome.meta.receivedAt;
       if (outcome.status === "not_modified") {
@@ -364,8 +369,17 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
   /** 측정 상태를 읽어 끝난 주를 새로 적어요. */
   async function readStatus(): Promise<void> {
     const status = await fetchAndStore(plan.status, null);
-    if (status) state.finishedWeek = laterWeek(state.finishedWeek, plan.finishedWeek(status.body));
+    if (status && status !== "later") state.finishedWeek = laterWeek(state.finishedWeek, plan.finishedWeek(status.body));
     if (quotaStop) throw new StopRun("budget_exhausted", quotaStop);
+  }
+
+  /** 꼭 필요한 경로를 계획의 순서로 먼저, 나중에 다시 받아도 되는 경로는 확인한 지 오래된 것부터. 늘 실패하는 하나가 앞을 막지 않아요. */
+  function ordered(): CollectItem[] {
+    const checked = (item: CollectItem) => {
+      const key = item.retryLater ? itemKey(item, item.params) : null;
+      return (key && state.checkedAt[snapshotKeyId(key)]) ?? "";
+    };
+    return [...plan.items].sort((a, b) => Number(a.retryLater ?? false) - Number(b.retryLater ?? false) || checked(a).localeCompare(checked(b)));
   }
 
   /** 끝난 주의 경로를 받아요. 넘긴 주가 낡았으면 측정 상태를 한 번 다시 읽고 이어 가요. */
@@ -379,14 +393,17 @@ export async function runCollector(deps: CollectorDeps): Promise<CollectRunSumma
       }
       const progress = state.progress;
       try {
-        for (const item of plan.items) {
+        let later = 0;
+        for (const item of ordered()) {
           const id = itemId(item);
           if (progress.done.includes(id)) continue;
-          await fetchAndStore(item, progress.weekStart);
-          progress.done.push(id);
+          if ((await fetchAndStore(item, progress.weekStart)) === "later") later += 1;
+          else progress.done.push(id);
+          if (later >= limits.laterPerRun) break;
           if (quotaStop) throw new StopRun("budget_exhausted", quotaStop);
         }
         progress.complete = plan.items.every((item) => progress.done.includes(itemId(item)));
+        if (later > 0) throw new StopRun("stopped", `받지 못한 경로 ${later}개는 다음 실행이 다시 받아요`);
         return;
       } catch (error) {
         if (!(error instanceof StaleWeek)) throw error;

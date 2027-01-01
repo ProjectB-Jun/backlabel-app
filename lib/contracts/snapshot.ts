@@ -1,6 +1,7 @@
 import type { GenRankValidators, RateRemaining } from "./genrank";
 import type { FoodSafetyCollectorStatus } from "./foodsafety";
 import type { SourceUrl } from "./source";
+import type { TrayCoverage } from "./tray";
 import type { WeekStart } from "./week";
 
 /**
@@ -99,4 +100,24 @@ export interface CollectorStatus {
    * 키, 응답 원문, 응답 메시지는 싣지 않아요.
    */
   foodsafety: FoodSafetyCollectorStatus | null;
+  /** 쟁반 파일의 요약. 아직 만들지 않았거나 읽지 못했으면 null. 답의 글은 싣지 않아요. */
+  tray: TrayStatus | null;
+}
+
+/** 쟁반에 무엇이 담겼는지 센 것. */
+export interface TrayStatus {
+  builtAt: string;
+  weekStart: WeekStart;
+  /** AI가 말한 이름의 수와, 그 가운데 신고를 찾은 수, 이름이 똑같은 신고를 찾은 수. */
+  names: number;
+  namesWithFiling: number;
+  namesWithSameFiling: number;
+  /** 답을 받은 질문의 수, 답의 수, 그 가운데 알의 크기와 하루 알 수를 말한 답의 수. */
+  questions: number;
+  /** 이번 주 답을 읽지 못한 질문의 수. 세지 않았으면 null. */
+  unreadQuestions: number | null;
+  answers: number;
+  answersWithSize: number;
+  answersWithCount: number;
+  coverage: TrayCoverage | null;
 }

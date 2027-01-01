@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { BRAND_COPY } from "@/lib/copy";
 import { BrandHeading, Confirmed, NameForks, OfficialLookups, RecordDigest, RecordFacts, RecordSource, type NameLink } from "./index";
 import { nameSize } from "./Record";
@@ -17,7 +17,7 @@ describe("브랜드 화면의 기록 부품", () => {
     expect(size("끄덕담")).toBe("brand");
     expect(size("가나다라마바사아자")).toBe("lead");
     expect(size("꼬물꼬물 해바라기 창가 하루 한 알")).toBe("figure");
-    render(<BrandHeading name="끄덕담" topic="비타민D" back={{ href: "/", label: "통 9개로" }} />);
+    render(<BrandHeading name="끄덕담" />);
     expect(screen.getByRole("heading", { level: 1 }).dataset.size).toBe("brand");
   });
 
@@ -30,6 +30,27 @@ describe("브랜드 화면의 기록 부품", () => {
     rerender(<RecordDigest title="찾은 기록이 없어요" links={[]}>안내</RecordDigest>);
     expect(container.querySelector("a, ul")).toBeNull();
     expect(container.querySelector("li")?.dataset.kind).toBe("none");
+  });
+
+  it("이미 내려간 자리의 줄을 다시 눌러도 그 자리로 내려가요. 다른 창으로 여는 누르기는 브라우저에 맡겨요", () => {
+    // 시험용 브라우저에는 이 기능이 없어요.
+    const went = vi.fn();
+    Element.prototype.scrollIntoView = went;
+    // 신고번호에 한글이 섞여도 주소에서는 바뀐 글자로 적혀요.
+    const target = "recall-가1";
+    const { container } = render(
+      <>
+        <RecordDigest title="회수 1건을 찾았어요" links={[{ target, title: "봄눈재팜", lines: [] }]}>안내</RecordDigest>
+        <p id={target}>기록</p>
+      </>,
+    );
+    const line = container.querySelector("a")!;
+    window.location.hash = target;
+    expect([fireEvent.click(line), fireEvent.click(line)]).toEqual([false, false]);
+    expect(went.mock.contexts).toEqual([document.getElementById(target), document.getElementById(target)]);
+    fireEvent.click(line, { ctrlKey: true });
+    expect(went).toHaveBeenCalledTimes(2);
+    window.location.hash = "";
   });
 
   it("기록의 날짜는 다른 값처럼 이름과 함께 온전하게 적어요", () => {

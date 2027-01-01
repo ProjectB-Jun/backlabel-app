@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BOTTLE_COLORWAYS, BOTTLE_PALETTE, DESK_COLOR, LABEL_BACK, LABEL_INK } from "./bottle/looks";
+import { BOTTLE_COLORS as BOTTLE_SCENE, PILL_COLORS, TRAY_COLORS, tonesOf, type PillColor } from "@/lib/pill";
 import { THEME_COLOR } from "./tokens";
 
 /**
@@ -55,23 +56,43 @@ const BOTTLE_COLORS = {
 const SHELF_SELECTOR = ".bl-shelf__list";
 const SHELF_COLUMNS = /^repeat\([35], minmax\(0, 1fr\)\)$/;
 
-// 브라우저에서 도는 부품은 약통과 지켜보기뿐이고, 색 값은 통의 색을 정하는 파일과 조명 파일에만 둬요.
+// 브라우저에서 도는 부품은 맨 위의 두 칸, 약통, 지켜보기, 쟁반뿐이고, 색 값은 통의 색을 정하는 파일과 조명 파일에만 둬요.
 const BROWSER_FILES = [
+  "components/JumpLink.tsx",
+  "components/SiteSwitch.tsx",
   "components/bottle/BottleIntro.tsx",
   "components/bottle/BottleShelf.tsx",
   "components/bottle/BottleStage.tsx",
   "components/bottle/SoundToggle.tsx",
   "components/bottle/useBottleView.ts",
+  "components/pill/AnswerCard.tsx",
+  "components/pill/AskPills.tsx",
+  "components/pill/CardFit.tsx",
+  "components/pill/DragSpot.tsx",
+  "components/pill/DrawByWeight.tsx",
+  "components/pill/MyPill.tsx",
+  "components/pill/PickBar.tsx",
+  "components/pill/PillFit.tsx",
+  "components/pill/SendPills.tsx",
+  "components/pill/ShareButtons.tsx",
+  "components/pill/SpotMarks.tsx",
+  "components/pill/TrayError.tsx",
+  "components/pill/back.ts",
+  "components/pill/stored.ts",
   "components/watch/WatchButton.tsx",
   "components/watch/WatchList.tsx",
   "components/watch/useWatch.ts",
 ];
 const COLOR_FILES = ["components/tokens.ts", "components/bottle/looks.ts", "components/bottle/engine.ts"];
 
-// 스타일에 까는 그림은 직접 만든 나뭇결 둘뿐이에요: 책상과, 책상에서 내려온 나무 판.
+// 스타일에 까는 그림은 직접 만든 넷뿐이에요: 책상과 나무 판의 나뭇결, 쟁반의 1cm 점과 테.
 const STYLE_IMAGE = 'url("../components/bottle/desk.webp")';
-const PLANK_IMAGE = 'url("../components/plank.webp")';
-const withoutStyleImages = (value: string) => value.replace(STYLE_IMAGE, "").replace(PLANK_IMAGE, "");
+const STYLE_IMAGES = [STYLE_IMAGE, 'url("../components/plank.webp")', 'url("../components/pill/tray.svg")', 'url("../components/pill/rim.svg")'];
+const withoutStyleImages = (value: string) => STYLE_IMAGES.reduce((left, image) => left.replace(image, " "), value);
+
+// 규칙이 정한 예외(7절 "쟁반의 움직임", 3절 "쟁반과 알"): 끊어서 떨어지는 알, 기다리는 동안 흔들리는 통, 매끈한 점선.
+const SLOW_ANIMATIONS = ["bl-drop 500ms steps(9, end) both", "bl-shake 500ms steps(1, end) infinite"];
+const SMOOTH_SELECTOR = /^\.bl-ghost(\[data-shape="oval"\])?$/;
 
 const ALLOWED_SPACING_PX = [0, 4, 8, 12, 16, 24, 32, 48];
 const SPACE_SCALE_PX = [4, 8, 12, 16, 24, 32, 48];
@@ -115,6 +136,8 @@ const NON_COLOR_WORDS = new Set([
   "auto",
   "underline",
   "light",
+  "calc",
+  "collapse",
 ]);
 const COLOR_PROP = /(^|-)(color|background|fill|stroke|outline|border|caret|accent|text-decoration)(-|$)/;
 
@@ -151,9 +174,7 @@ export function findStyleProblems(css: string): string[] {
     }
     // animation-fill-mode는 이름에 fill이 있지만 색이 아니라 움직임이 끝난 뒤의 모습을 정해요.
     if (COLOR_PROP.test(prop) && !prop.startsWith("--") && prop !== "border-radius" && prop !== "animation-fill-mode") {
-      const words = value
-        .replace(STYLE_IMAGE, " ")
-        .replace(PLANK_IMAGE, " ")
+      const words = withoutStyleImages(value)
         .replace(/var\([^)]*\)/g, " ")
         .replace(/#[0-9a-f]{3,8}\b/gi, " ")
         .replace(/-?\d*\.?\d+[a-z%]*/gi, " ")
@@ -177,8 +198,8 @@ export function findStyleProblems(css: string): string[] {
     }
     if (prop === "font-weight" && !["400", "700"].includes(value)) problems.push(`굵기 ${where}`);
     if (prop === "font-size" && !/^(var\(--text-[a-z]+\)|100%)$/.test(value)) problems.push(`글자 크기 ${where}`);
-    if (prop === "border-radius" && value !== "var(--radius)") problems.push(`모서리 ${where}`);
-    if (prop === "transition" || prop === "animation" || prop.endsWith("-duration")) {
+    if (prop === "border-radius" && value !== "var(--radius)" && !SMOOTH_SELECTOR.test(selector)) problems.push(`모서리 ${where}`);
+    if ((prop === "transition" || prop === "animation" || prop.endsWith("-duration")) && !SLOW_ANIMATIONS.includes(value)) {
       for (const t of value.matchAll(/(\d+(?:\.\d+)?)(ms|s)\b/g)) {
         const ms = t[2] === "s" ? Number(t[1]) * 1000 : Number(t[1]);
         if (ms > 150) problems.push(`긴 움직임 ${where}`);
@@ -248,6 +269,12 @@ describe("실제 스타일과 부품", () => {
         !(BROWSER_FILES.includes(file) && p === "브라우저 전용 파일"),
     );
     expect(problems).toEqual([]);
+  });
+});
+
+describe("화면 안의 길", () => {
+  it("같은 화면의 자리로도 Link로 가요(JumpLink). 보통 <a>로 가면 다른 화면에서 뒤로 올 때 화면이 그대로예요", () => {
+    for (const file of COMPONENT_FILES) expect(stripTsComments(read(file)), file).not.toMatch(/<a\b[^>]*href=(["'{`]+)#/);
   });
 });
 
@@ -359,6 +386,22 @@ describe("색", () => {
       expect(contrast(LABEL_INK, BOTTLE_PALETTE[accent]), accent).toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast(LABEL_INK, LABEL_BACK)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("쟁반의 색은 화면, 공유 그림, 무늬 그림에서 같아요", () => {
+    expect(TRAY_COLORS).toEqual({ tray: PALETTE.desk, dot: PALETTE.wood, rim: PALETTE.wood, rimDark: PALETTE["wood-side"] });
+    expect(BOTTLE_SCENE.l).toBe(BOTTLE_COLORS.sky);
+    expect(BOTTLE_SCENE.k).toBe(BOTTLE_COLORS.slate);
+    expect(read("components/pill/tray.svg")).toContain(TRAY_COLORS.dot);
+    expect(read("components/pill/rim.svg")).toContain(TRAY_COLORS.rimDark);
+  });
+
+  it("어떤 색의 알도 쟁반에서 테두리가 3:1 넘게 보여요", () => {
+    for (const color of Object.keys(PILL_COLORS) as PillColor[]) {
+      for (const tone of ["light", "plain", "deep"] as const) {
+        expect(contrast(tonesOf(color, tone).o, TRAY_COLORS.tray), `${color} ${tone}`).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 
   it("밝은 화면 하나만 둬요", () => {

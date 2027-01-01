@@ -4,15 +4,19 @@ import type { Metadata } from "next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { asWeekStart, type Shelf, type ShelfMaker, type SourceUrl } from "@/lib/contracts";
 import { findCopyProblems } from "@/lib/copy";
+import { kindCounts } from "@/lib/pill";
+import { sampleTray } from "@/tests/e2e/data/make-tray";
+import { pillItems } from "@/app/tray-view";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { auditHeads, blocksIndexing, headFromHtml, headFromMetadata } from "./audit";
 import type { ShelfView } from "@/lib/snapshot";
-import { HOME_PAGE, createStaticCatalog, pageCatalog, shelfPages, type SeoPage } from "./catalog";
-import { notFoundMetadata, ogImagePath, pageMetadata, pageText, rootMetadata } from "./metadata";
+import { HOME_PAGE, createStaticCatalog, pageCatalog, shelfPages, trayPages, type SeoPage } from "./catalog";
+import { INDEXABLE, notFoundMetadata, ogImagePath, pageMetadata, pageText, rootMetadata, sharedMetadata } from "./metadata";
 import {
   PAGE_UNITS,
   enabledUnits,
+  isSingle,
   isValidKey,
   pagePath,
   parsePagePath,
@@ -27,9 +31,11 @@ import { DESCRIPTION_MAX, TITLE_MAX, clampText, formatWeek } from "./text";
 
 // 저장해 둔 선반을 읽는 곳을 바꿔 넣어요. 기본은 읽지 못한 상태예요.
 const stored = vi.hoisted(() => ({ view: { status: "error", shelf: null } as unknown }));
-vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => stored.view as ShelfView }));
+const trays = vi.hoisted(() => ({ view: { status: "error", tray: null } as unknown }));
+vi.mock("@/lib/snapshot", () => ({ homeShelf: async () => stored.view as ShelfView, homeTray: async () => trays.view, trayIfReadable: async () => null }));
 afterEach(() => {
   stored.view = { status: "error", shelf: null };
+  trays.view = { status: "error", tray: null };
 });
 
 const WEEK = asWeekStart("2026-12-20");
@@ -40,6 +46,8 @@ const SAMPLE_NAMES: Record<PageUnit, [string, string]> = {
   brand: ["가나다 영양", "Example Labs"],
   question: ["아침에 먹기 좋은 유산균 추천해 줘", "비타민 C 고르는 법 알려 줘"],
   company: ["가나다 주식회사", "다라홀딩스"],
+  kind: ["오메가3", "비타민B"],
+  pill: ["가나다 오메가3", "라마바 비타민C 1000"],
 };
 
 function samplePage(ref: PageRef, name: string, extra: Partial<SeoPage> = {}): SeoPage {
@@ -58,7 +66,7 @@ function allSamplePages(): SeoPage[] {
 }
 
 function isEnabled(page: SeoPage): boolean {
-  return page.ref.unit === "home" || PAGE_UNITS[page.ref.unit].enabled;
+  return isSingle(page.ref) || PAGE_UNITS[page.ref.unit].enabled;
 }
 
 /** 모든 단위를 켠 설정. 꺼진 단위도 켜졌을 때 규칙을 지키는지 보려고 써요. */
@@ -349,7 +357,7 @@ describe("사이트맵과 robots.txt", () => {
     stored.view = { status: "ok", shelf };
 
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toEqual(["/", "/brand/%EB%81%84%EB%8D%95%EB%8B%B4", "/brand/neurupin", "/brand/neurupin-2"].map((path) => absoluteUrl(path)));
+    expect(urls).toEqual(["/", "/brand/%EB%81%84%EB%8D%95%EB%8B%B4", "/brand/neurupin", "/brand/neurupin-2", "/pills", "/my-pill", "/ask", "/draw", "/how"].map((path) => absoluteUrl(path)));
 
     const pages = shelfPages(shelf);
     expect(auditHeads(pages.map((page) => headFromMetadata(pagePath(page.ref), pageMetadata(page))))).toEqual([]);
@@ -358,6 +366,25 @@ describe("사이트맵과 robots.txt", () => {
     expect(pages.map((page) => page.qualifier)).toEqual([null, null, "neurupin", "neurupin-2"]);
     expect(await pageCatalog.get({ unit: "brand", key: "neurupin" })).toMatchObject({ name: "느루핀", weekStart: WEEK });
     expect(await pageCatalog.get({ unit: "brand", key: "없는-이름" })).toBeNull();
+  });
+
+  it("쟁반에 놓은 알과 종류마다 화면이 목록에 올라가고, 머리 정보가 서로 달라요", async () => {
+    const tray = sampleTray();
+    trays.view = { status: "ok", tray };
+    const urls = (await sitemap()).map((e) => e.url);
+    for (const { reportNo } of pillItems(tray)) expect(urls).toContain(absoluteUrl(`/pill/${reportNo}`));
+    for (const { kind, count } of kindCounts(pillItems(tray))) {
+      expect(urls.includes(absoluteUrl(`/pills/${kind}`))).toBe(count > 1);
+    }
+    expect(new Set(urls).size).toBe(urls.length);
+    // 보낸 링크는 그 사람들만의 것이라 목록에 넣지 않아요.
+    expect(urls.some((url) => /\/(ask|answer)\/./.test(url))).toBe(false);
+    const pages = trayPages(tray);
+    expect(auditHeads(pages.map((page) => headFromMetadata(pagePath(page.ref), pageMetadata(page))))).toEqual([]);
+    // 품목명이 같은 신고가 둘이면 신고번호로 갈라요.
+    const twins = trayPages({ ...tray, names: tray.names.map((name) => ({ ...name, filings: name.filings.map((filing) => ({ ...filing, name: "같은 이름" })) })) });
+    const heads = twins.filter(({ ref }) => ref.unit === "pill").map((page) => pageText(page).title);
+    expect(new Set(heads).size).toBe(heads.length);
   });
 
   it("같은 페이지를 두 번 넣으면 목록을 만들지 않아요", () => {
@@ -413,6 +440,12 @@ describe("저장소 전체에 색인 차단이 없어요", () => {
     expect(files).toEqual(expect.arrayContaining(["next.config.ts", "app/robots.ts"]));
     const offenders = files.filter((f) => BLOCKING.test(readFileSync(join(root, f), "utf8")));
     expect(offenders).toEqual([]);
+  });
+
+  it("보낸 링크의 화면도 색인을 막지 않아요. 위의 낱말 찾기는 이 폴더를 건너뛰어서 값으로 봐요", () => {
+    expect(sharedMetadata({ title: "가", description: "나", path: "/ask/x", image: "/og" }).robots).toEqual(INDEXABLE);
+    const source = readFileSync(join(root, "lib/seo/metadata.ts"), "utf8");
+    expect(BLOCKING.test(source)).toBe(false);
   });
 
   it("뿌리의 proxy.ts나 next.config의 머리말로 다는 X-Robots-Tag도 잡아요", () => {

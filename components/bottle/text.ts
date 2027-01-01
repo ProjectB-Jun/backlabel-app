@@ -43,6 +43,8 @@ export interface BottleItem {
   company: BottleCompany | null;
   /** 비슷한 이름은 있지만 회사를 가릴 수 없으면 true. */
   unsure?: boolean;
+  /** 이 이름의 알을 대 보는 화면. 알을 찾지 못했으면 비워 둬요. */
+  pillHref?: string;
   records: BottleRecords;
 }
 

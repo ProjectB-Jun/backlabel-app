@@ -17,12 +17,13 @@ import {
 } from "@/lib/contracts";
 import { sitePages } from "./support/pages";
 
-// 상태 경로와 비밀 값: 상태 경로(/api/status)가 정해 둔 여섯 값만 내보내고, 키나 응답 원문,
+// 상태 경로와 비밀 값: 상태 경로(/api/status)가 정해 둔 일곱 값만 내보내고, 키나 응답 원문,
 // 수집 진행 목록은 내보내지 않는지 봐요. 수집기 경로와 쪽 HTML, 스크립트에도 키가 섞여
 // 나오지 않는지 봐요.
 //
 // 저장 공간에 닿지 못하는 곳(내 컴퓨터, CI)에서는 상태 경로가 503과 정해 둔 오류 값 하나를
-// 돌려줘요. 저장 공간에 닿는 곳(배포)에서는 200과 여섯 값이에요. 이 시험은 두 경우를 다 받아요.
+// 돌려줘요. 저장 공간에 닿는 곳(배포)에서는 200과 일곱 값이에요. 이 시험은 두 경우를 다 받아요.
+// 쟁반의 요약(tray)은 일곱째 칸이에요. 아직 만들지 않았으면 null이에요.
 // 식품안전나라 수집 상태(foodsafety)는 여섯째 칸으로 늘 있어요. null이거나 lib/contracts의
 // FoodSafetyCollectorStatus 모양이어야 하고, 정해 두지 않은 칸이 있으면 실패예요.
 
@@ -41,6 +42,7 @@ const STATUS_FIELDS = namesOf<keyof CollectorStatus>({
   remaining: true,
   lastSuccessfulFetchAt: true,
   foodsafety: true,
+  tray: true,
 });
 const REMAINING_FIELDS = namesOf<keyof RateRemaining>({ perMinute: true, perDay: true, perMonth: true });
 const UNAVAILABLE_BODY = { error: "storage_unavailable" };
@@ -201,7 +203,7 @@ function statusBodyProblems(body: unknown): string[] {
   const record = body;
   const problems: string[] = [];
   if (!sameKeys(record, STATUS_FIELDS)) {
-    problems.push(`값 이름이 정해 둔 여섯 개와 달라요: ${Object.keys(record).sort().join(", ")}`);
+    problems.push(`값 이름이 정해 둔 일곱 개와 달라요: ${Object.keys(record).sort().join(", ")}`);
   }
   const { weekStart, lastFetchedAt, lastHttpStatus, remaining, lastSuccessfulFetchAt } = record;
   if (weekStart !== null && !(typeof weekStart === "string" && isWeekStart(weekStart))) {
@@ -275,6 +277,7 @@ function keyLeaks(responses: ReadonlyMap<string, string>): string[] {
 test("상태 경로 본문 검사가 어긋난 값을 잡아요", () => {
   const good = {
     foodsafety: null,
+    tray: null,
     weekStart: "2026-12-20",
     lastFetchedAt: "2026-12-21T01:00:00.000Z",
     lastHttpStatus: 200,
@@ -288,9 +291,9 @@ test("상태 경로 본문 검사가 어긋난 값을 잡아요", () => {
   expect(statusBodyProblems({ ...good, weekStart: "2026-12-21" })).not.toEqual([]);
   expect(statusBodyProblems({ ...good, remaining: { perMinute: 1, perDay: 1, perMonth: 1, key: "x" } })).not.toEqual([]);
   expect(statusBodyProblems({ ...good, lastHttpStatus: "200" })).not.toEqual([]);
-  const { lastSuccessfulFetchAt, ...five } = good;
+  const { lastSuccessfulFetchAt, ...rest } = good;
   void lastSuccessfulFetchAt;
-  expect(statusBodyProblems(five)).not.toEqual([]);
+  expect(statusBodyProblems(rest)).not.toEqual([]);
 });
 
 test("상태 경로 본문 검사가 foodsafety 칸을 정해 둔 모양으로만 받아요", () => {
@@ -300,6 +303,7 @@ test("상태 경로 본문 검사가 foodsafety 칸을 정해 둔 모양으로�
     lastHttpStatus: null,
     remaining: null,
     lastSuccessfulFetchAt: null,
+    tray: null,
   };
   const service = {
     phase: "full",

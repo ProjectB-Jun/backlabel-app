@@ -1,0 +1,364 @@
+{
+ "version": 1,
+ "builtAt": "2026-12-22T08:00:00.000Z",
+ "inputs": "sample",
+ "weekStart": "2026-12-20",
+ "fetchedAt": "2026-12-22T06:00:00.000Z",
+ "category": {
+  "key": "sample-supplements",
+  "name": "영양제",
+  "sourceUrl": "https://www.genrank.com/ko-kr/c/sample-supplements"
+ },
+ "reports": {
+  "source": "식품안전나라 건강기능식품 품목제조 신고사항 현황",
+  "asOf": "2026-12-22",
+  "url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=I0030"
+ },
+ "questions": [
+  {
+   "slug": "health-vitamins-best-omega3",
+   "text": "오메가3",
+   "sourceUrl": "https://www.genrank.com/ko-kr/q/health-vitamins-best-omega3",
+   "weekStart": "2026-12-20",
+   "answers": [
+    {
+     "model": "model-1",
+     "modelName": "가나 AI",
+     "names": 3,
+     "size": "초롱쿠와 끄덕담을 추천해요. 캡슐이 커서 삼키기 어려울 수 있어요.",
+     "count": null
+    },
+    {
+     "model": "model-2",
+     "modelName": "다라 AI",
+     "names": 3,
+     "size": null,
+     "count": "…리온, Moru Nuvo를 비교해 보세요. 하루 1캡슐이면 돼요."
+    },
+    {
+     "model": "model-3",
+     "modelName": "마바 AI",
+     "names": 2,
+     "size": null,
+     "count": null
+    }
+   ]
+  },
+  {
+   "slug": "health-vitamins-best-multivitamin-2",
+   "text": "종합비타민",
+   "sourceUrl": "https://www.genrank.com/ko-kr/q/health-vitamins-best-multivitamin-2",
+   "weekStart": "2026-12-20",
+   "answers": [
+    {
+     "model": "model-1",
+     "modelName": "가나 AI",
+     "names": 2,
+     "size": null,
+     "count": null
+    },
+    {
+     "model": "model-2",
+     "modelName": "다라 AI",
+     "names": 3,
+     "size": null,
+     "count": null
+    }
+   ]
+  }
+ ],
+ "unreadQuestions": null,
+ "names": [
+  {
+   "id": "chorongku",
+   "slug": "chorongku",
+   "name": "초롱쿠 식물성 알티지 오메가3",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/chorongku",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "가나 AI",
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000002001",
+     "name": "초롱쿠 식물성 알티지 오메가3",
+     "company": "서릿골바이오",
+     "filedOn": "2025-04-15",
+     "link": "same",
+     "intake": "1일 1회, 1회 1캡슐(0.8g)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 진한 갈색의 내용물을 함유한 갈색의 투명한 장방형 연질캡슐\n2) EPA와 DHA의 합: 표시량(600 mg/0.8 g)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "chorongku-petit",
+   "slug": "chorongku-petit",
+   "name": "초롱쿠 식물성 알티지 오메가3 쁘띠",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/chorongku-petit",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "가나 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000002002",
+     "name": "초롱쿠 식물성 알티지 오메가3 쁘띠",
+     "company": "서릿골바이오",
+     "filedOn": "2025-04-15",
+     "link": "same",
+     "intake": "1일 1회, 1회 2캡슐(0.8g)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 진한 갈색의 내용물을 함유한 갈색의 투명한 타원형 연질캡슐\n2) EPA와 DHA의 합: 표시량(600 mg/0.8 g)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "kkeudeokdam",
+   "slug": "kkeudeokdam",
+   "name": "끄덕담",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/kkeudeokdam",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "가나 AI",
+      "마바 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000001002",
+     "name": "끄덕담 오메가3 골드",
+     "company": "봄눈재팜",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 1캡슐(1.2g)을 충분한 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 노란색의 내용물을 함유한 투명의 장방형 연질캡슐\n2) EPA와 DHA의 합: 표시량(900 mg/1.2 g)의 80 ~ 120%\n3) 대장균군: 음성"
+    },
+    {
+     "reportNo": "20990000001001",
+     "name": "끄덕담 알티지 오메가3 듀얼",
+     "company": "봄눈재팜",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 2캡슐(0.84g)을 충분한 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 노란색의 내용물을 함유한 투명의 타원형 장용성 연질캡슐\n2) EPA와 DHA의 합: 표시량(600 mg/0.84 g)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "modorion",
+   "slug": "modorion",
+   "name": "모도리온 오메가3",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/modorion",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000004001",
+     "name": "모도리온 오메가3",
+     "company": "두메찬식품",
+     "filedOn": "2025-04-15",
+     "link": "same",
+     "intake": "1일 3회, 1회 1캡슐(500mg)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 노란색 내용물을 함유한 투명한 타원형 연질캡슐\n2) EPA와 DHA의 합: 표시량(500 mg/1,500 mg)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "moru-nuvo",
+   "slug": "moru-nuvo",
+   "name": "Moru Nuvo Ultimate Omega",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/moru-nuvo",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": []
+  },
+  {
+   "id": "duruming",
+   "slug": "duruming",
+   "name": "두루밍",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/duruming",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-omega3",
+     "models": [
+      "마바 AI"
+     ]
+    },
+    {
+     "question": "health-vitamins-best-multivitamin-2",
+     "models": [
+      "가나 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000003002",
+     "name": "두루밍 데일리 비타민C",
+     "company": "너울목헬스",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 1정(1,100mg)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 고유의 향미가 있는 흰색의 장방형 정제\n2) 비타민C: 표시량(1,000 mg/1,100 mg)의 80 ~ 120%\n3) 대장균군: 음성"
+    },
+    {
+     "reportNo": "20990000003001",
+     "name": "두루밍 식물성 오메가3 미니",
+     "company": "너울목헬스",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 6캡슐(1.8g)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 노란색 내용물을 함유한 투명한 구형 연질캡슐\n2) EPA와 DHA의 합: 표시량(600 mg/1.8 g)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "neurupin",
+   "slug": "neurupin",
+   "name": "느루핀",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/neurupin",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-multivitamin-2",
+     "models": [
+      "가나 AI",
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000002004",
+     "name": "느루핀 우먼 종합비타민",
+     "company": "서릿골바이오",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 2정(1.6g)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 보라색의 장방형 제피정제\n2) 대장균군: 음성"
+    },
+    {
+     "reportNo": "20990000002003",
+     "name": "느루핀 멀티비타민",
+     "company": "서릿골바이오",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 1정(1.5g)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 분홍색의 타원형 제피정제\n2) 대장균군: 음성"
+    },
+    {
+     "reportNo": "20990000004003",
+     "name": "느루핀 비타민C 츄어블",
+     "company": "두메찬식품",
+     "filedOn": "2024-03-02",
+     "link": "brand",
+     "intake": "1일 1회, 1회 2정(2,000mg)을 씹어서 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 주황색의 원형 정제\n2) 비타민C: 표시량(1,000 mg/2,000 mg)의 80 ~ 120%\n3) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "hanuibum",
+   "slug": "hanuibum",
+   "name": "하늬붐",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/hanuibum",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-multivitamin-2",
+     "models": [
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000003003",
+     "name": "하늬붐 유산균 캡슐",
+     "company": "너울목헬스",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 1캡슐(400mg)을 물과 함께 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 흰색의 분말을 함유한 상부 녹색, 하부 흰색 경질캡슐\n2) 대장균군: 음성"
+    },
+    {
+     "reportNo": "20990000003004",
+     "name": "하늬붐 유산균 스틱",
+     "company": "너울목헬스",
+     "filedOn": "2025-04-15",
+     "link": "brand",
+     "intake": "1일 1회, 1회 1포(2g)를 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 연한 노란색의 분말\n2) 대장균군: 음성"
+    }
+   ]
+  },
+  {
+   "id": "poseuldam",
+   "slug": "poseuldam",
+   "name": "포슬담 홍삼정",
+   "sourceUrl": "https://www.genrank.com/ko-kr/e/poseuldam",
+   "rank": null,
+   "said": [
+    {
+     "question": "health-vitamins-best-multivitamin-2",
+     "models": [
+      "다라 AI"
+     ]
+    }
+   ],
+   "filings": [
+    {
+     "reportNo": "20990000002005",
+     "name": "포슬담 홍삼정",
+     "company": "서릿골바이오",
+     "filedOn": "2025-04-15",
+     "link": "same",
+     "intake": "1일 3회, 1회 1g을 섭취하십시오.",
+     "standards": "1) 성상: 고유의 향미가 있고 이미, 이취가 없는 흑갈색의 점조성이 있는 액상\n2) 대장균군: 음성"
+    }
+   ]
+  }
+ ],
+ "coverage": {
+  "total": 14,
+  "read": 12,
+  "matched": 8,
+  "label": {
+   "daily": 5,
+   "other": 0
+  },
+  "unread": {
+   "powder": 1,
+   "liquid": 1
+  }
+ }
+}

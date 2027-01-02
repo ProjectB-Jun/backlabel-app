@@ -36,7 +36,7 @@ export function PillFit({ pill }: { pill: TrayPill }) {
       </p>
       <p role="status">{versus()}</p>
       <div className="bl-fit__do">
-        <Link className="bl-action" data-variant={mine ? "plain" : "solid"} href={SINGLE_PAGES.mine} onClick={rememberWay}>
+        <Link className="bl-action" data-variant={mine ? "plain" : "solid"} href={SINGLE_PAGES.mine} onClick={() => rememberWay(pill)}>
           {mine ? copy.again : copy.compare}
         </Link>
         <button type="button" className="bl-action" data-variant={mine && !picked ? "solid" : "plain"} aria-pressed={picked} disabled={full || !isReportNo(pill.reportNo)} onClick={toggle}>

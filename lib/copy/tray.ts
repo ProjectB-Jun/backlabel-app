@@ -89,11 +89,11 @@ export const TRAY_COPY = {
     bigger: "지금 알보다 길거나 넓어요",
     picked: "담음",
     estimate: "그림 한 칸이 1mm예요. 크기는 식약처 신고의 무게로 어림했어요.",
-    how: "세는 법과 화면 크기 맞추기",
+    how: "크기를 어림한 방법과 화면 크기 맞추기",
     missing: "찾는 제품이 없으면 통에 적힌 무게로 그려 볼 수 있어요.",
     draw: "목록에 없는 제품 그려 보기",
     counted: "질문마다 센 결과 보기",
-    desk: "컴퓨터에서는 실제 크기로 나오지 않아요. 휴대폰으로 열면 어림한 실제 크기로 볼 수 있어요.",
+    desk: "컴퓨터에서는 실제 크기와 다르게 나와요. 휴대폰으로 열거나 교통카드로 화면 크기를 맞추면 어림한 실제 크기로 볼 수 있어요.",
   },
   /** 알 하나의 화면. */
   pill: {
@@ -125,17 +125,26 @@ export const TRAY_COPY = {
   },
   scale: {
     open: "교통카드로 크기 맞추기",
-    body: "휴대폰마다 화면이 달라서 조금 크거나 작게 나올 수 있어요. 카드의 짧은 쪽을 아래 띠에 대고, 폭이 같아질 때까지 움직이면 이 휴대폰에서 딱 맞아요.",
+    body: "기기마다 화면이 달라서 조금 크거나 작게 나올 수 있어요. 카드의 짧은 쪽을 아래 띠에 대고, 폭이 같아질 때까지 움직이면 이 화면에서 딱 맞아요.",
     slider: "띠의 폭",
     band: "카드의 짧은 쪽, 54mm",
-    done: "맞췄어요. 이 휴대폰에 적어 뒀어요.",
+    done: "맞췄어요. 이 브라우저에 적어 뒀어요.",
     reset: "처음 크기로",
     failed: "이 브라우저가 저장을 막아 두어서, 다시 열면 처음 크기로 돌아가요.",
   },
   mine: {
     title: "지금 드시는 알을 맞춰 주세요",
-    body: "지금 잘 넘기시는 제일 큰 알을 화면에 놓고, 점선을 알에 맞추면 돼요. 이 휴대폰에만 남아요.",
-    now: (length: number, width: number) => `길이 ${formatNumber(length)}mm, 폭 ${formatNumber(width)}mm`,
+    body: "지금 잘 넘기시는 제일 큰 알을 화면에 놓고 점선을 맞추면, 쟁반의 알마다 견준 말이 나와요.",
+    /** 알을 보다가 왔을 때. 그 알이 점선 뒤에 옅게 깔려 있어요. */
+    bodySeen: "옅은 그림은 보던 알, 점선은 내 알이에요. 잘 넘기시는 제일 큰 알을 화면에 놓고 점선을 맞춰 주세요.",
+    kept: "맞춘 크기는 이 브라우저에만 남아요.",
+    seen: "보던 알",
+    /** 점선을 맞추기 전에 차이 대신 적는 말. */
+    before: "점선을 맞추면 보던 알과의 차이가 여기에 나와요.",
+    versus: (diff: string) => `보던 알이 내 알보다 ${diff}`,
+    same: "보던 알이 내 알과 비슷해요",
+    desk: "컴퓨터에서는 알을 자로 재서 막대를 맞추면 돼요.",
+    now: (length: number, width: number) => `내 알 길이 ${formatNumber(length)}mm, 폭 ${formatNumber(width)}mm`,
     done: "다 맞췄어요",
     length: "길이",
     width: "폭",
@@ -149,6 +158,7 @@ export const TRAY_COPY = {
     ],
     clear: "점선 지우기",
     scene: (length: number, width: number) => `길이 ${formatNumber(length)}mm, 폭 ${formatNumber(width)}mm인 점선`,
+    sceneSeen: (name: string, length: number, width: number) => `${name} 알에 겹친, 길이 ${formatNumber(length)}mm, 폭 ${formatNumber(width)}mm인 점선`,
   },
   list: {
     /** 지금 드시는 알과의 차이(mm). 0은 비슷하다는 뜻이에요. */
@@ -217,11 +227,33 @@ export const TRAY_COPY = {
   /** AI의 답에서 센 것. */
   counted: {
     title: (size: number, total: number) =>
-      size === 0 ? `AI 답 ${total}개 가운데 알 크기를 말한 답은 없었어요` : `AI 답 ${total}개 가운데 알 크기를 말한 답은 ${size}개예요`,
+      size === 0 ? `AI 답 ${total}개 가운데 알 크기나 삼키기를 말한 답은 없었어요` : `AI 답 ${total}개 가운데 알 크기나 삼키기를 말한 답은 ${size}개예요`,
     body: (questions: number, count: number) => `질문 ${questions}개의 답을 모두 읽고, 알의 크기나 삼키기를 말한 답을 세었어요. 하루에 몇 알인지 말한 답은 ${count}개예요. 이 사이트가 센 값이에요.`,
+    more: (length: number, record: number) => `크기를 몇 mm인지 적은 답은 ${length}개, 회수나 행정처분을 말한 답은 ${record}개예요.`,
+    way: "답의 글에서 “크기”, “삼키기”, “mm”, “하루 2캡슐”, “회수”, “행정처분” 같은 말을 찾아서 세요. 다른 말로 적은 답은 놓칠 수 있어요.",
     row: (size: number, count: number, total: number) => `답 ${total}개, 크기 ${size}개, 하루 알 수 ${count}개`,
     quote: (model: string, text: string) => `${model}: “${text}”`,
-    quotes: "크기를 말한 자리 보기",
+    quotes: "센 자리 보기",
+  },
+  /** 첫 화면에서 AI 답을 모두 읽고 센 것. 수는 모두 이번 측정 주의 답에서 나와요. */
+  answers: {
+    /** 길이를 적은 답을 센 자료가 있을 때의 제목. */
+    length: (total: number, count: number) => `AI 답 ${total}개 가운데 알이 몇 mm인지 적은 답은 ${count}개예요`,
+    body: (questions: number, models: number) => `영양제를 추천해 달라는 질문 ${questions}개에 AI ${models}곳이 한 답을 모두 읽고 세었어요. 이 사이트가 센 값이에요.`,
+    rows: {
+      count: "하루 몇 알인지 말한 답",
+      size: "알 크기나 삼키기를 말한 답",
+      length: "몇 mm인지 적은 답",
+      record: "회수나 행정처분을 말한 답",
+    },
+    value: (count: number) => `${count}개`,
+    /** 신고에서 읽은 것이라 답의 수와 나눠 적어요. 길이가 아니라 무게의 배수이고, 하루에 몇 알인지를 함께 적어야 같은 양인 까닭이 보여요. */
+    pair: (amount: string, ratio: number, light: { perDay: number }, heavy: { perDay: number }) =>
+      `신고를 보면 차이가 나요. 하루 ${amount} 양이 같은 두 제품도 알 하나의 무게는 ${formatNumber(ratio)}배예요. ${
+        light.perDay === heavy.perDay ? `둘 다 하루 ${pillsText(light.perDay)}이에요.` : `하나는 하루 ${pillsText(light.perDay)}, 하나는 ${pillsText(heavy.perDay)}이에요.`
+      }`,
+    go: "알 크기 대 보기",
+    how: "어떻게 세었는지 보기",
   },
   /** 브랜드 화면의 알 크기 칸. */
   name: {

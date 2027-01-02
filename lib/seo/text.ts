@@ -120,7 +120,7 @@ export const SINGLE_TEXT: Record<SinglePage, { title: string; description: (week
   },
   mine: {
     title: `지금 드시는 알 맞추기${TITLE_SEPARATOR}${SITE_NAME}`,
-    description: () => "진짜 알을 휴대폰 화면에 놓고 점선을 맞추면, AI가 추천한 영양제의 알과 바로 대 볼 수 있어요. 맞춘 크기는 이 휴대폰에만 남아요.",
+    description: () => "진짜 알을 휴대폰 화면에 놓고 점선을 맞추면, AI가 추천한 영양제의 알과 바로 대 볼 수 있어요. 맞춘 크기는 이 브라우저에만 남아요.",
   },
   send: {
     title: `담은 알, 부모님께 묻기${TITLE_SEPARATOR}${SITE_NAME}`,

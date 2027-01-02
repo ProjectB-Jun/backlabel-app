@@ -70,6 +70,9 @@ describe("쟁반 화면", () => {
     expect(rest.querySelector(".bl-intro")!.textContent).not.toMatch(/배예요|mg|맨 앞/);
     const omega = await openKind("omega3");
     expect(omega.querySelector("h1")!.textContent).toBe(TRAY_COPY.board.kindTitle("오메가3", 6));
+    // 종류의 차례는 어느 종류를 골라도 같아서, 눌러도 칸이 자리를 옮기지 않아요.
+    const order = (screen: Element) => [...screen.querySelectorAll(".bl-kinds a")].map((link) => link.getAttribute("href"));
+    expect(order(await openKind("multi"))).toEqual(order(omega));
     expect([...omega.querySelectorAll(".bl-kinds a")].slice(0, 2).map((link) => [link.textContent, link.getAttribute("aria-current")])).toEqual([[`모두 ${pillItems(tray).length}`, null], ["오메가3 6", "page"]]);
     for (const gone of [["omega3", "2"], ["ginseng"]]) await expect(openKind(...gone)).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
   });
@@ -130,14 +133,42 @@ describe("쟁반 화면", () => {
 
   it("AI의 답을 센 결과와 센 자리를 원본 질문과 함께 적어요", async () => {
     const container = await showTray({ status: "ok", tray });
-    expect(container.textContent).toContain(TRAY_COPY.counted.title(1, 5));
+    expect(container.textContent).toContain("AI 답 5개 가운데 알 크기나 삼키기를 말한 답은 1개예요");
     expect(container.querySelector('a[href="/how#counted"]')).not.toBeNull();
     const how = html(await How());
+    // 여러 휴대폰 폭으로 보는 화면은 만드는 사람과 심사하는 사람의 것이라, 쓰는 분이 가는 길에는 없어요.
+    expect(how.querySelector('a[href="/phones"]')).toBeNull();
     expect(how.querySelector("#counted .bl-counted a")!.getAttribute("href")).toContain("/q/health-vitamins-best-omega3");
+    expect(how.querySelector("#counted")!.textContent).toContain(TRAY_COPY.counted.more(0, 0));
     expect(how.querySelector("#fit .bl-card-fit")).not.toBeNull();
     expect(html(await Draw()).textContent).toContain(TRAY_COPY.missing.title(2));
     expect(how.querySelectorAll(".bl-table tbody tr")).toHaveLength(10);
     expect(how.textContent).toContain("20990000002001");
+  });
+
+  it("첫 화면에 답을 센 사실과 세는 법으로 가는 길이 있어요. 세지 않은 수는 적지 않아요", async () => {
+    const open = async (view: TrayView) => {
+      trays.view = view;
+      return (await show({ status: "ok", shelf })).querySelector("#answers");
+    };
+    const copy = TRAY_COPY.answers;
+    const facts = (await open({ status: "ok", tray }))!;
+    // 지어낸 답 다섯 가운데 몇 mm인지 적은 답은 없어요.
+    expect(facts.querySelector("h2")!.textContent).toBe("AI 답 5개 가운데 알이 몇 mm인지 적은 답은 0개예요");
+    expect([...facts.querySelectorAll("dl > div")].map((row) => row.textContent)).toEqual([`${copy.rows.count}1개`, `${copy.rows.size}1개`, `${copy.rows.length}0개`, `${copy.rows.record}0개`]);
+    // 하루에 몇 알인지는 저장된 신고에서 읽어요. 가벼운 쪽이 먼저예요.
+    expect(facts.textContent).toContain("하루 오메가3 양이 같은 두 제품도 알 하나의 무게는 2배예요. 하나는 하루 두 알, 하나는 한 알이에요.");
+    expect([...facts.querySelectorAll("a")].map((link) => link.getAttribute("href")).slice(0, 2)).toEqual(["/pills", "/how#counted"]);
+    expect(facts.querySelector("time")!.getAttribute("datetime")).toBe(tray.weekStart);
+    // 예전에 만든 파일에는 길이와 회수를 센 칸이 없어요.
+    const questions = tray.questions.map((question) => ({ ...question, answers: question.answers.map(({ model, modelName, names, size, count }) => ({ model, modelName, names, size, count })) }));
+    const old = (await open({ status: "ok", tray: { ...tray, questions } }))!;
+    expect(old.querySelector("h2")!.textContent).toBe(TRAY_COPY.counted.title(1, 5));
+    expect(old.querySelectorAll("dl > div")).toHaveLength(2);
+    expect(await open({ status: "ok", tray: { ...tray, questions: [] } })).toBeNull();
+    expect(await open({ status: "error", tray: null })).toBeNull();
+    trays.view = null;
+    stored.view = null;
   });
 
   it("종류마다 알이 하나뿐이거나 알이 하나뿐이어도 목록을 모두 보여 줘요", async () => {

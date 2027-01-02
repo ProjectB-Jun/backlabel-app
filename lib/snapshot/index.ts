@@ -2,7 +2,7 @@ import "server-only";
 import { connection } from "next/server";
 import { cache } from "react";
 import { SERVER_ENV, type CollectorStatus, type FoodSafetyServiceId, type Shelf, type Tray, type TrayStatus } from "@/lib/contracts";
-import { trayFromShelf } from "@/lib/match/tray";
+import { answerCounts, trayFromShelf } from "@/lib/match/tray";
 import { vercelBlobStore, type JsonBlobStore } from "./blob-store";
 import { folderStore } from "./folder-store";
 import { readFoodSafetyRecords, type FoodSafetyRecordSet } from "./foodsafety/read";
@@ -134,7 +134,7 @@ export async function readCollectorStatus(): Promise<CollectorStatus> {
 
 /** 쟁반의 요약. 글은 빼고 수만 세요. */
 function toTrayStatus({ builtAt, weekStart, names, questions, unreadQuestions, coverage }: Tray): TrayStatus {
-  const answers = questions.flatMap((question) => question.answers);
+  const counts = answerCounts({ questions });
   return {
     builtAt,
     weekStart,
@@ -143,9 +143,12 @@ function toTrayStatus({ builtAt, weekStart, names, questions, unreadQuestions, c
     namesWithSameFiling: names.filter(({ filings }) => filings.some(({ link }) => link === "same")).length,
     questions: questions.length,
     unreadQuestions,
-    answers: answers.length,
-    answersWithSize: answers.filter(({ size }) => size !== null).length,
-    answersWithCount: answers.filter(({ count }) => count !== null).length,
+    answers: counts.answers,
+    answersWithSize: counts.size,
+    answersWithCount: counts.count,
+    answersWithLength: counts.length,
+    answersWithSwallow: counts.swallow,
+    answersWithRecord: counts.record,
     coverage,
   };
 }

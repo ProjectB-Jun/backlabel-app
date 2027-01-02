@@ -17,7 +17,7 @@ import { amountsOf } from "./amounts";
 import { CORRECTIONS, type Corrections } from "./corrections";
 import { CHECKED_FILINGS, type CheckedFilings } from "./filings";
 import { matchNames, type MatchTarget } from "./index";
-import { mentionsIn } from "./mentions";
+import { mentionsIn, type Mentions } from "./mentions";
 import { baseName, isGenericName, nameKey, nameWords, recordNumber } from "./names";
 import type { RankingInput, RecordInput } from "./shelf";
 import { PRODUCT_WORDS } from "./vocabulary";
@@ -232,6 +232,15 @@ function toQuestion({ slug, text, sourceUrl, weekStart, models, answers }: Quest
       ...mentionsIn(answer.text),
     })),
   };
+}
+
+export type AnswerCounts = { answers: number } & Record<keyof Mentions, number | null>;
+
+/** 답의 수와, 종류마다 그것을 말한 답의 수. 한 답이라도 세지 않은 종류(예전에 만든 파일)는 0이 아니라 null이에요. */
+export function answerCounts({ questions }: Pick<Tray, "questions">): AnswerCounts {
+  const answers = questions.flatMap((question) => question.answers);
+  const count = (kind: keyof Mentions) => (answers.some((answer) => answer[kind] === undefined) ? null : answers.filter((answer) => answer[kind] !== null).length);
+  return { answers: answers.length, size: count("size"), count: count("count"), length: count("length"), swallow: count("swallow"), record: count("record") };
 }
 
 export function buildTray(input: TrayInput): Tray {

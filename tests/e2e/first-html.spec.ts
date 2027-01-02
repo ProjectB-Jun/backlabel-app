@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { pillItems } from "@/app/tray-view";
+import { answerFacts, pillItems } from "@/app/tray-view";
 import { BOTTLE_COPY, TRAY_COPY, aboutSize } from "@/lib/copy";
 import { sampleShelf } from "./data/make-shelf";
 import { sampleTray } from "./data/make-tray";
@@ -95,6 +95,13 @@ test("첫 화면: 입력 없이 연 첫 주소에 결과 칸이 그려져요", a
     await expect(source.locator("time")).toHaveAttribute("datetime", shelf.weekStart);
     // 회사, 회수, 행정처분을 찾은 외부 자료도 함께 적어요.
     await expect(source.locator("a[data-external-link]")).toHaveCount(3);
+    // AI 답을 센 사실과, 세는 법으로 가는 길도 첫 HTML에 있어요.
+    const facts = noScript.locator("#answers");
+    const { title, rows, pair } = answerFacts(sampleTray())!;
+    await expect(facts.getByRole("heading", { name: title })).toBeVisible();
+    for (const { label, value } of rows) await expect(facts.locator("dl > div", { hasText: label })).toContainText(value);
+    await expect(facts).toContainText(pair!);
+    await expect(facts.locator('a[href="/how#counted"]')).toBeVisible();
     // 순위 목록에는 선반에 없는 이름까지 모두 있어요.
     for (const { name } of shelf.entries) await expect(noScript.locator("main ol")).toContainText(name);
   } finally {

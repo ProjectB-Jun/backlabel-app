@@ -3,9 +3,10 @@ import type { SentPill } from "@/components/pill/AskPills";
 import type { MissingItem, PillItem, TrayPill } from "@/components/pill/types";
 import type { Shelf, Tray } from "@/lib/contracts";
 import { HOME_TOPIC } from "@/lib/contracts";
+import { TRAY_COPY } from "@/lib/copy";
 import { amountsOf } from "@/lib/match/amounts";
-import { drawnFilings, readFiling, type DrawnFiling } from "@/lib/match/tray";
-import { dailyAmounts, lookSentence, widestPair, type DrawnPill, type KindCount, type PillKind, type PillPair } from "@/lib/pill";
+import { answerCounts, drawnFilings, readFiling, type DrawnFiling } from "@/lib/match/tray";
+import { dailyAmounts, kindCounts, lookSentence, widestPair, type DailyAmount, type DrawnPill, type KindCount, type PillKind, type PillPair } from "@/lib/pill";
 import { SINGLE_PAGES, pagePath } from "@/lib/seo/routes";
 import { pillRecords, showsFiler } from "./pill-records";
 
@@ -45,6 +46,17 @@ function toItem({ said, filing, pill, kind }: DrawnFiling, shelf: Shelf | null):
     look: lookSentence(filing.standards),
   };
 }
+
+/** 이 화면의 값이 나온 측정과 신고 자료. */
+export const sourceOf = (tray: Tray) => ({
+  weekStart: tray.weekStart,
+  sourceUrl: tray.category.sourceUrl,
+  kind: "category" as const,
+  external: [{ ...tray.reports, recordId: "dataset" }],
+});
+
+/** 하루 양을 말할 때 쓰는 이름. */
+export const amountName = ({ key, name }: DailyAmount): string => (key === "omega3" ? TRAY_COPY.kinds.omega3 : name);
 
 /** 쟁반에 놓을 알. 선반을 넘기면 회사의 기록도 붙여요. */
 export const pillItems = (tray: Tray, shelf: Shelf | null = null): PillItem[] => drawnFilings(tray).map((drawn) => toItem(drawn, shelf));
@@ -147,8 +159,31 @@ export function countedQuestions(tray: Tray): CountedQuestion[] {
       total: answers.length,
       size: answers.filter(({ size }) => size !== null).length,
       count: answers.filter(({ count }) => count !== null).length,
-      quotes: answers.flatMap(({ modelName, size }) => (size === null ? [] : [{ model: modelName, text: size }])),
+      // 크기를 말한 자리 다음에, 길이나 회수를 말한 자리가 따로 있으면 함께 보여요.
+      quotes: answers.flatMap(({ modelName, size, length, record }) => [...new Set([size, length, record])].flatMap((text) => (text ? [{ model: modelName, text }] : []))),
     }));
+}
+
+/** 첫 화면에 적는 답의 통계. 제목은 길이를 적은 답이고, 그것을 세지 않은 예전 파일이면 크기를 말한 답이에요. 답이 없으면 null. */
+export function answerFacts(tray: Tray) {
+  const counts = answerCounts(tray);
+  if (counts.answers === 0) return null;
+  const { answers: copy } = TRAY_COPY;
+  const items = pillItems(tray);
+  const opening = openingOf(items, kindCounts(items));
+  const rows = (["count", "size", "length", "record"] as const).flatMap((kind) => {
+    const count = counts[kind];
+    return count === null ? [] : [{ kind, label: copy.rows[kind], value: copy.value(count) }];
+  });
+  return {
+    title: counts.length === null ? TRAY_COPY.counted.title(counts.size ?? 0, counts.answers) : copy.length(counts.answers, counts.length),
+    body: copy.body(
+      tray.questions.filter(({ answers }) => answers.length > 0).length,
+      new Set(tray.questions.flatMap(({ answers }) => answers.map(({ modelName }) => modelName))).size,
+    ),
+    rows,
+    pair: opening?.kind === "pair" ? copy.pair(amountName(opening.pair.amount), opening.pair.ratio, opening.light, opening.heavy) : null,
+  };
 }
 
 /** 주소에 담긴 알에 이번 쟁반에서 찾은 이름을 붙여요. 쟁반에서 빠졌으면 이름 없이 그려요. */

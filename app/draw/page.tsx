@@ -4,8 +4,7 @@ import { DrawByWeight, MissingPills, PickBar } from "@/components/pill";
 import { TRAY_COPY } from "@/lib/copy";
 import { DRAW_PAGE, pageCatalog, pageMetadata } from "@/lib/seo";
 import { homeTray } from "@/lib/snapshot";
-import { sourceOf } from "../pills/TrayScreen";
-import { missingItems } from "../tray-view";
+import { missingItems, sourceOf } from "../tray-view";
 
 export const revalidate = 600;
 

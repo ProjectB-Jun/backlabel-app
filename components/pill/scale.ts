@@ -13,8 +13,8 @@ export const SCALE_KEY = browserStorageKey("scale");
 
 /** 카드의 짧은 쪽, mm(ISO/IEC 7810 ID-1). */
 export const CARD_MM = 53.98;
-/** 맞출 수 있는 폭. */
-export const SCALE_RANGE = { min: 4.4, max: 7.4, step: 0.01 } as const;
+/** 맞출 수 있는 폭. 아래쪽은 27인치 FHD 모니터(3.2)까지 맞출 수 있는 값이에요. */
+export const SCALE_RANGE = { min: 3, max: 7.4, step: 0.01 } as const;
 /** 스타일의 처음 값과 같아요. 스크립트가 돌지 않으면 이 값이에요. */
 export const BASE_SCALE = 6.04;
 

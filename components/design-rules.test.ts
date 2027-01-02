@@ -70,6 +70,7 @@ const BROWSER_FILES = [
   "components/pill/CardFit.tsx",
   "components/pill/DragSpot.tsx",
   "components/pill/DrawByWeight.tsx",
+  "components/pill/KindStrip.tsx",
   "components/pill/MyPill.tsx",
   "components/pill/PickBar.tsx",
   "components/pill/PillFit.tsx",

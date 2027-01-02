@@ -138,6 +138,11 @@ describe("쟁반을 화면 값으로", () => {
     expect(first).toMatchObject({ total: 3, size: 1, count: 1 });
     expect(first.quotes[0].text).toContain("삼키기");
     expect(second).toMatchObject({ total: 2, size: 0, count: 0, quotes: [] });
+    // 길이나 회수를 말한 자리도 보여 줘요. 같은 글은 한 번만이에요.
+    const [answer] = tray.questions[0].answers;
+    const said = { ...answer, size: "캡슐 길이 12mm", length: "캡슐 길이 12mm", record: "회수된 적" };
+    const [only] = countedQuestions({ ...tray, questions: [{ ...tray.questions[0], answers: [said] }] });
+    expect(only.quotes.map(({ text }) => text)).toEqual(["캡슐 길이 12mm", "회수된 적"]);
   });
 
   it("보낸 링크의 알은 쟁반에서 빠진 뒤에도 그려요. 그때는 이름만 비어요", () => {

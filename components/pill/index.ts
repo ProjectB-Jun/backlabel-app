@@ -4,6 +4,7 @@ export { CountedAnswers, MissingPills, type CountedQuestion } from "./Answers";
 export { AskPills, type SentPill } from "./AskPills";
 export { CardFit } from "./CardFit";
 export { DrawByWeight } from "./DrawByWeight";
+export { KindStrip } from "./KindStrip";
 export { NamePills } from "./NamePills";
 export { MyPill } from "./MyPill";
 export { PickBar } from "./PickBar";

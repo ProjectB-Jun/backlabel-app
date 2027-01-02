@@ -6,7 +6,7 @@ import { ENDPOINT_SPECS, type EndpointSpec } from "@/lib/genrank/endpoints";
 import * as collectPlan from "@/lib/snapshot/plan";
 import { triage, warn, type Finding } from "./support/known-gaps";
 
-// README의 "쓴 GenRank.com API 경로" 목록이 코드가 실제로 부르는 경로와 맞는지 봐요.
+// README의 "쓴 API 경로" 구획에서 GenRank.com 목록이 코드가 실제로 부르는 경로와 맞는지 봐요.
 //
 // - README 쪽: `<!-- genrank-api-paths:start -->`와 `<!-- genrank-api-paths:end -->` 사이의 줄.
 //   한 줄에 `` `GET /categories/{key}/rankings` `` 꼴의 코드 조각이 하나씩 있어야 해요. 줄의 나머지

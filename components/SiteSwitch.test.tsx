@@ -23,6 +23,9 @@ describe("맨 위의 두 칸", () => {
       [`${back.name} ${back.about}`, "/", "page"],
       [`${pills.name} ${pills.about}`, "/pills", null],
     ]);
+    // 서버가 첫 화면을 미리 그려 둘 때의 주소. 바로 열어도 뒷면 칸이 채워져 있어야 해요.
+    const home = show("/");
+    for (const path of ["/index", ""]) expect(show(path), path).toEqual(home);
   });
 
   it("안쪽 화면에서는 지금 있는 쪽에 돌아갈 곳을 적어요", () => {

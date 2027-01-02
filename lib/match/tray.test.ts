@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asWeekStart } from "@/lib/contracts";
 import type { ProductReportRecord } from "@/lib/external/foodsafety/records";
 import { sourceUrl } from "@/lib/genrank/source-url";
-import { FILINGS_PER_NAME, buildTray, coverageOf, wantedNames, type QuestionInput, type TrayInput } from "./tray";
+import { FILINGS_PER_NAME, answerCounts, buildTray, coverageOf, wantedNames, type QuestionInput, type TrayInput } from "./tray";
 
 // 이름, 회사, 번호는 모두 지어낸 것이에요.
 const WEEK = asWeekStart("2026-12-20");
@@ -110,9 +110,15 @@ describe("쟁반 만들기", () => {
 
   it("답의 글은 담지 않고, 크기와 알 수를 말한 자리만 짧게 담아요", () => {
     expect(tray.questions[0].answers).toEqual([
-      { model: "m1", modelName: "AI 하나", names: 1, size: null, count: "하루 2캡슐을 드세요." },
-      { model: "m2", modelName: "AI 둘", names: 2, size: "캡슐이 작은 제품이에요.", count: null },
+      { model: "m1", modelName: "AI 하나", names: 1, size: null, count: "하루 2캡슐을 드세요.", length: null, swallow: null, record: null },
+      { model: "m2", modelName: "AI 둘", names: 2, size: "캡슐이 작은 제품이에요.", count: null, length: null, swallow: null, record: null },
     ]);
+  });
+
+  it("종류마다 말한 답을 세고, 예전에 만든 파일에서 세지 않은 종류는 0이 아니라 null이에요", () => {
+    expect(answerCounts(tray)).toEqual({ answers: 2, size: 1, count: 1, length: 0, swallow: 0, record: 0 });
+    const old = tray.questions.map((question) => ({ ...question, answers: question.answers.map(({ model, modelName, names, size, count }) => ({ model, modelName, names, size, count })) }));
+    expect(answerCounts({ questions: old })).toEqual({ answers: 2, size: 1, count: 1, length: null, swallow: null, record: null });
   });
 
   it("이름마다 담는 신고 수를 넘지 않고, 알을 그릴 수 있는 신고를 먼저 골라요", () => {

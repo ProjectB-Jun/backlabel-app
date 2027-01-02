@@ -28,7 +28,7 @@ const traySchema = z.object({
       text: z.string(),
       sourceUrl: z.url(),
       weekStart,
-      answers: z.array(z.object({ model: z.string(), modelName: z.string(), names: count, size: text, count: text })),
+      answers: z.array(z.object({ model: z.string(), modelName: z.string(), names: count, size: text, count: text, length: text.optional(), swallow: text.optional(), record: text.optional() })),
     }),
   ),
   names: z.array(

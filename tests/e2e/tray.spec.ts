@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { pillItems } from "@/app/tray-view";
+import { compare } from "@/components/pill/compare";
 import { ownRecallText } from "@/components/pill/record";
 import { MY_PILL, PICKED } from "@/components/pill/stored";
 import { ASK_COPY, PHONES_COPY, SITE_COPY, TRAY_COPY, TRAY_STATUS_COPY } from "@/lib/copy";
@@ -164,6 +165,101 @@ test("종류와 쪽은 주소에 남아서, 새로 고쳐도 뒤로 가도 그 �
   await expect(title(page)).toHaveText(board.restTitle(items.length));
   await page.goBack();
   await expect(page.locator(".bl-spread li")).toHaveCount(6);
+});
+
+test("종류가 많아 한 줄을 넘쳐도, 고른 종류가 보이고 화살표와 탭 키로 끝까지 가요", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone-390", "폭을 직접 정해서 한 번만 돌려요");
+  test.setTimeout(testInfo.project.timeout * 3);
+  // 예시 자료에는 종류가 적어서, 칸을 넓혀 실제 자료처럼 넘치게 해요. 스타일 파일에 붙여서 처음 그릴 때부터 그 폭이에요.
+  await page.route(/\.css(\?|$)/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: `${await response.text()}\n.bl-kinds .bl-chip { min-width: 190px; }` });
+  });
+  /** 링크마다 이 줄에서 다 보이는지. 화살표 밑에 있는 것은 보이지 않는 것으로 보고, 어디에 있는지 적어요. */
+  const SEEN = "다 보임";
+  const seen = () =>
+    page.locator(".bl-kinds").evaluate((nav) => {
+      const row = nav.querySelector(".bl-kinds__row")!.getBoundingClientRect();
+      const [before, after] = ["before", "after"].map((way) => nav.querySelector(`[data-way="${way}"]`)?.getBoundingClientRect());
+      const [from, to] = [before?.right ?? row.left, after?.left ?? row.right];
+      return [...nav.querySelectorAll("a")].map((link) => {
+        const box = link.getBoundingClientRect();
+        const at = (x: number) => Math.round(x - row.left);
+        return box.left >= from - 1 && box.right <= to + 1 ? "다 보임" : `자리 ${at(box.left)}~${at(box.right)}, 보이는 곳 ${at(from)}~${at(to)}`;
+      });
+    });
+  const arrow = (way: "before" | "after") => page.locator(`.bl-kinds [data-way="${way}"]`);
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/pills");
+    await expect(arrow("before"), `폭 ${width}`).toHaveCount(0);
+    await expect.poll(async () => (await seen())[0], `폭 ${width} 맨 앞`).toBe(SEEN);
+    for (let press = 0; press < 6 && (await arrow("after").count()) > 0; press += 1) {
+      await arrow("after").tap();
+      await page.waitForTimeout(600);
+    }
+    await expect(arrow("after"), `폭 ${width} 끝까지`).toHaveCount(0);
+    expect((await seen()).at(-1), `폭 ${width} 맨 뒤`).toBe(SEEN);
+
+    // 주소로 바로 열어도 고른 종류가 보이는 자리에서 시작해요.
+    for (const [at, kind] of ["omega3", "multi"].entries()) {
+      await page.goto(`/pills/${kind}`);
+      await expect(page.locator(".bl-kinds [aria-current]")).toContainText(TRAY_COPY.kinds[kind as "omega3" | "multi"]);
+      await expect(arrow("before"), `${kind} 폭 ${width}`).toHaveCount(1);
+      expect.soft((await seen())[at + 1], `${kind} 폭 ${width}에서 고른 종류`).toBe(SEEN);
+    }
+
+    // 탭 키로 옮겨 갈 때마다 줄이 밀려서, 지금 있는 종류가 화살표에 가리지 않아요.
+    await page.goto("/pills");
+    await page.locator(".bl-kinds a").first().focus();
+    for (const at of [1, 2]) {
+      await page.keyboard.press("Tab");
+      await expect(page.locator(".bl-kinds a").nth(at)).toBeFocused();
+      await expect.poll(async () => (await seen())[at], `탭 ${at}, 폭 ${width}`).toBe(SEEN);
+    }
+  }
+});
+
+test("보던 알이 점선 뒤에 옅게 깔리고, 점선을 움직이면 차이가 바로 바뀌어요", async ({ page }) => {
+  await page.goto(`/pill/${heavy.reportNo}`);
+  await page.getByRole("link", { name: PILL.compare }).tap();
+  await expect(title(page)).toHaveText(MINE.title);
+  const status = page.locator(".bl-mine__seen [role=status]");
+  await expect(status).toHaveText(MINE.before);
+  await expect(page.locator(".bl-mine__seen")).toContainText(heavy.name);
+  /** 쟁반의 왼쪽 위를 0으로 본 자리. 화면이 조금 내려가도 같아요. */
+  const places = () =>
+    page.locator(".bl-tray").evaluate((tray) => {
+      const from = tray.getBoundingClientRect();
+      const [pill, ghost] = [".bl-px", ".bl-ghost"].map((selector) => {
+        const { left, top, width, height } = tray.querySelector(selector)!.getBoundingClientRect();
+        return { x: left - from.left, y: top - from.top, width, height };
+      });
+      return { pill, ghost, room: from.width };
+    });
+  const before = await places();
+  for (const length of [12, 30]) {
+    await page.getByLabel(MINE.length, { exact: true }).fill(String(length));
+    const diff = compare(heavy, { length, width: 8 });
+    await expect(status).toHaveText(MINE.versus(TRAY_COPY.list.diff(diff.length, diff.width)));
+    const { pill, ghost, room } = await places();
+    // 알은 제자리에 있고, 점선만 어림한 실제 크기로 달라져요. 왼쪽 끝과 가운데 높이는 같아요.
+    expect(pill).toEqual(before.pill);
+    expect(ghost.width).toBeCloseTo(length * (await scaleOf(page)), 0);
+    expect(Math.abs(pill.x - ghost.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(pill.y + pill.height / 2 - ghost.y - ghost.height / 2)).toBeLessThanOrEqual(1);
+    expect(ghost.x + ghost.width).toBeLessThanOrEqual(room);
+  }
+  expect(await page.locator(".bl-mine__pair .bl-px").evaluate((art) => getComputedStyle(art).opacity)).toBe("0.4");
+  await page.screenshot({ path: join(process.cwd(), "e2e-screens", "first", `my-pill-seen-${test.info().project.name}.png`) });
+  // 새로 고쳐도 보던 알이 남고, 다른 탭에서 바로 열면 점선만 있어요.
+  await page.reload();
+  await expect(status).not.toHaveText(MINE.before);
+  const other = await page.context().newPage();
+  await other.goto("/my-pill");
+  await expect(other.locator(".bl-ghost")).toHaveCount(1);
+  await expect(other.locator(".bl-mine__seen")).toHaveCount(0);
+  await other.close();
 });
 
 /** 알 둘을 담고 지금 드시는 알을 맞춘 브라우저로 만들어요. */

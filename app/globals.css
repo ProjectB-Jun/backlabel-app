@@ -1297,8 +1297,11 @@ button.bl-bar__action {
   min-height: var(--tap);
 }
 
+/* 첫 화면의 막대는 폭이 정해진 상판 아래에 있고, 다른 화면의 막대는 화면 끝에서 끝까지 이어져요 */
+
 .bl-shell > main > .bl-bar {
   width: 100%;
+  max-width: none;
 }
 
 .bl-bar__action:hover {
@@ -1645,6 +1648,11 @@ button.bl-bar__action {
   font-weight: 700;
 }
 
+/* 쟁반의 1cm 점이 글자 뒤로 지나가지 않게, 글에는 쟁반의 바탕색을 깔아요 */
+.bl-spread li > a > :not(.bl-spread__pill) {
+  background: var(--desk);
+}
+
 .bl-spread small {
   font-size: var(--text-small);
 }
@@ -1838,14 +1846,59 @@ a.bl-chip {
   font-weight: 700;
 }
 
-/* 종류는 한 줄에 두고, 넘치면 옆으로 밀어요. 고른 종류는 늘 앞쪽에 있어요 */
+/* 종류를 고르는 줄. 좁은 화면에서는 한 줄이고, 더 있는 쪽 끝에 화살표가 있어요. 넓은 화면에서는 줄을 바꿔 모두 보여요 */
 
 .bl-kinds {
+  position: relative;
+}
+
+.bl-kinds__row {
+  /* 고른 종류의 자리를 이 줄의 왼쪽 끝부터 재요 */
+  position: relative;
   display: flex;
   gap: var(--space-2);
   overflow-x: auto;
   padding-block: var(--space-1);
+  /* 탭 키로 옮겨 갈 때 화살표 밑에 가려지지 않아요 */
+  scroll-padding-inline: var(--space-7);
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bl-kinds__row {
+    scroll-behavior: smooth;
+  }
+}
+
+.bl-kinds__go {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  border: 0;
+  background: var(--wall);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.bl-kinds__go[data-way="before"] {
+  left: 0;
+}
+
+.bl-kinds__go[data-way="after"] {
+  right: 0;
+}
+
+@media (min-width: 600px) {
+  .bl-kinds__row {
+    flex-wrap: wrap;
+  }
+
+  .bl-kinds__go {
+    display: none;
+  }
 }
 
 .bl-pager {
@@ -1937,6 +1990,24 @@ a.bl-chip {
   align-items: center;
   justify-content: center;
   height: calc(var(--w) * var(--mm));
+}
+
+/* 보던 알과 점선. 점선의 가장 긴 길이만큼 자리를 잡아서, 점선을 늘려도 알이 움직이지 않아요 */
+
+.bl-mine__pair {
+  flex: none;
+  display: flex;
+  width: calc(var(--l) * var(--mm));
+}
+
+/* 보던 알은 옅게 깔아서, 또렷한 점선과 헷갈리지 않아요 */
+.bl-mine__pair > .bl-over > :first-child {
+  opacity: 0.4;
+}
+
+.bl-mine__seen > [role="status"] {
+  font-size: var(--text-bar);
+  font-weight: 700;
 }
 
 .bl-mine__line {
@@ -2184,6 +2255,13 @@ a.bl-chip {
 
 .bl-ask > .bl-tray {
   margin-inline: calc(-1 * var(--gutter));
+}
+
+/* 글이 가장 넓은 폭에 닿으면 쟁반도 글과 같은 폭이에요 */
+@media (min-width: 672px) {
+  .bl-ask > .bl-tray {
+    margin-inline: 0;
+  }
 }
 
 .bl-ask__pills {

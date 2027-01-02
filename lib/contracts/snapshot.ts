@@ -117,7 +117,11 @@ export interface TrayStatus {
   /** 이번 주 답을 읽지 못한 질문의 수. 세지 않았으면 null. */
   unreadQuestions: number | null;
   answers: number;
-  answersWithSize: number;
-  answersWithCount: number;
+  answersWithSize: number | null;
+  answersWithCount: number | null;
+  /** 길이를 숫자로 적은 답, 삼키기를 말한 답, 회수나 행정처분을 말한 답의 수. 예전에 만든 파일이라 세지 않았으면 null. */
+  answersWithLength: number | null;
+  answersWithSwallow: number | null;
+  answersWithRecord: number | null;
   coverage: TrayCoverage | null;
 }

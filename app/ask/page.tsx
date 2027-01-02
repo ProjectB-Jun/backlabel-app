@@ -3,8 +3,7 @@ import { SourceAttribution } from "@/components";
 import { SendPills } from "@/components/pill";
 import { SEND_PAGE, pageMetadata } from "@/lib/seo";
 import { homeTray } from "@/lib/snapshot";
-import { sourceOf } from "../pills/TrayScreen";
-import { pillItems, toSpot } from "../tray-view";
+import { pillItems, sourceOf, toSpot } from "../tray-view";
 
 export const revalidate = 600;
 export const metadata: Metadata = pageMetadata(SEND_PAGE);

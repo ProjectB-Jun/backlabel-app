@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ActionLink, PageIntro, ScreenNotice, SourceAttribution, Wall } from "@/components";
-import { PickBar, PillTray, TrayStatus } from "@/components/pill";
-import type { Tray } from "@/lib/contracts";
+import { KindStrip, PickBar, PillTray, TrayStatus } from "@/components/pill";
 import { TRAY_COPY, TRAY_STATUS_COPY } from "@/lib/copy";
 import { kindCounts } from "@/lib/pill";
 import { SINGLE_PAGES } from "@/lib/seo/routes";
 import type { TrayView } from "@/lib/snapshot";
-import { PER_TRAY, countedQuestions, openingOf, pillItems, toSpot, trayHref, trayOrder, type Opening, type TrayAt } from "../tray-view";
+import { PER_TRAY, amountName, countedQuestions, openingOf, pillItems, sourceOf, toSpot, trayHref, trayOrder, type Opening, type TrayAt } from "../tray-view";
 
 /** 쟁반 맨 위의 제목과 설명. 배수는 이름이 똑같은 두 알을 찾았을 때, 그 두 알이 놓인 첫 쪽에서만 말해요. */
 function introOf(opening: Opening, { kind, page }: TrayAt, count: number): { title: string; lead: string } {
@@ -15,20 +14,11 @@ function introOf(opening: Opening, { kind, page }: TrayAt, count: number): { tit
   if (page > 1) return { title: copy.restTitle(count), lead: copy.lead };
   if (opening.kind === "pair") {
     const { amount, ratio } = opening.pair;
-    const name = amount.key === "omega3" ? TRAY_COPY.kinds.omega3 : amount.name;
-    return { title: copy.pairTitle(ratio), lead: copy.pairLead(name, amount.mg, opening.light, opening.heavy) };
+    return { title: copy.pairTitle(ratio), lead: copy.pairLead(amountName(amount), amount.mg, opening.light, opening.heavy) };
   }
   const topic = opening.topic === null ? copy.anyKind : TRAY_COPY.kinds[opening.topic];
   return { title: opening.loose ? copy.looseTitle(topic) : copy.title(topic), lead: copy.lead };
 }
-
-/** 이 화면의 값이 나온 측정과 신고 자료. */
-export const sourceOf = (tray: Tray) => ({
-  weekStart: tray.weekStart,
-  sourceUrl: tray.category.sourceUrl,
-  kind: "category" as const,
-  external: [{ ...tray.reports, recordId: "dataset" }],
-});
 
 /** 쟁반 한 화면. 알은 여섯 개까지 놓고, 나머지는 다음 쪽에 있어요. 없는 쪽이면 null이에요. */
 export function trayScreen({ status, tray }: TrayView, { kind, page }: TrayAt) {
@@ -54,22 +44,17 @@ export function trayScreen({ status, tray }: TrayView, { kind, page }: TrayAt) {
   const pages = Math.ceil(ordered.length / PER_TRAY);
   const counted = countedQuestions(tray);
   const sum = (pick: (question: (typeof counted)[number]) => number) => counted.reduce((total, question) => total + pick(question), 0);
-  // 고른 종류를 앞에 둬서, 한 줄에 다 들어가지 않아도 무엇을 골랐는지 보여요.
-  const chosenFirst = [...kinds.filter((option) => option.kind === kind), ...kinds.filter((option) => option.kind !== kind)];
-  const options = [{ kind: null, label: copy.all, count: items.length }, ...chosenFirst.map((option) => ({ ...option, label: TRAY_COPY.kinds[option.kind] }))];
+  const options = [{ kind: null, label: copy.all, count: items.length }, ...kinds.map((option) => ({ ...option, label: TRAY_COPY.kinds[option.kind] }))];
   return (
     <main>
       <Wall>
         <PageIntro {...introOf(opening, { kind, page }, ordered.length)} hint={copy.hint} />
         {status === "stale" ? <ScreenNotice status="stale" weekStart={tray.weekStart} /> : null}
         {kinds.length > 1 ? (
-          <nav className="bl-kinds" aria-label={copy.kindLabel}>
-            {options.map((option) => (
-              <Link key={option.label} className="bl-chip" href={trayHref({ kind: option.kind, page: 1 })} aria-current={option.kind === kind ? "page" : undefined}>
-                {option.label} {option.count}
-              </Link>
-            ))}
-          </nav>
+          <KindStrip
+            label={copy.kindLabel}
+            options={options.map((option) => ({ href: trayHref({ kind: option.kind, page: 1 }), text: `${option.label} ${option.count}`, chosen: option.kind === kind }))}
+          />
         ) : null}
         <PillTray items={shown.map(toSpot)} />
       </Wall>

@@ -26,21 +26,30 @@
      "modelName": "가나 AI",
      "names": 3,
      "size": "초롱쿠와 끄덕담을 추천해요. 캡슐이 커서 삼키기 어려울 수 있어요.",
-     "count": null
+     "count": null,
+     "length": null,
+     "swallow": "초롱쿠와 끄덕담을 추천해요. 캡슐이 커서 삼키기 어려울 수 있어요.",
+     "record": null
     },
     {
      "model": "model-2",
      "modelName": "다라 AI",
      "names": 3,
      "size": null,
-     "count": "…리온, Moru Nuvo를 비교해 보세요. 하루 1캡슐이면 돼요."
+     "count": "…리온, Moru Nuvo를 비교해 보세요. 하루 1캡슐이면 돼요.",
+     "length": null,
+     "swallow": null,
+     "record": null
     },
     {
      "model": "model-3",
      "modelName": "마바 AI",
      "names": 2,
      "size": null,
-     "count": null
+     "count": null,
+     "length": null,
+     "swallow": null,
+     "record": null
     }
    ]
   },
@@ -55,14 +64,20 @@
      "modelName": "가나 AI",
      "names": 2,
      "size": null,
-     "count": null
+     "count": null,
+     "length": null,
+     "swallow": null,
+     "record": null
     },
     {
      "model": "model-2",
      "modelName": "다라 AI",
      "names": 3,
      "size": null,
-     "count": null
+     "count": null,
+     "length": null,
+     "swallow": null,
+     "record": null
     }
    ]
   }

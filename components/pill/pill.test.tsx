@@ -2,13 +2,14 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pillItems, sentPills } from "@/app/tray-view";
-import { ASK_COPY, SITE_COPY, TRAY_COPY, TRAY_STATUS_COPY, aboutMm } from "@/lib/copy";
+import { ASK_COPY, SITE_COPY, TRAY_COPY, TRAY_STATUS_COPY, aboutMm, aboutSize } from "@/lib/copy";
 import { MAX_SENT, pillsCode, sizeOf } from "@/lib/pill";
 import { sampleTray } from "@/tests/e2e/data/make-tray";
 import { AnswerCard } from "./AnswerCard";
 import { AskPills } from "./AskPills";
 import { CardFit } from "./CardFit";
 import { DragSpot } from "./DragSpot";
+import { KindStrip } from "./KindStrip";
 import { MyPill } from "./MyPill";
 import { PickBar, PickedLink } from "./PickBar";
 import { PillFit } from "./PillFit";
@@ -17,7 +18,7 @@ import { PillTray } from "./PillTray";
 import { SendPills } from "./SendPills";
 import { compare, isNoBigger } from "./compare";
 import { SCALE_KEY, SCALE_SCRIPT } from "./scale";
-import { MY_PILL, PICKED, store } from "./stored";
+import { MY_PILL, PICKED, SEEN, store } from "./stored";
 
 const router = vi.hoisted(() => ({ back: vi.fn(), push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => router, usePathname: () => "/pills" }));
@@ -28,7 +29,9 @@ const items = pillItems(tray);
 beforeEach(() => {
   store(PICKED, null);
   store(MY_PILL, null);
+  store(SEEN, null);
   window.localStorage.clear();
+  window.sessionStorage.clear();
   vi.clearAllMocks();
 });
 afterEach(() => {
@@ -189,6 +192,41 @@ describe("대 보기와 담기", () => {
     expect(router.push).toHaveBeenCalledWith("/pills");
   });
 
+  it("알을 보다가 온 맞추는 화면에는 그 알이 점선 뒤에 깔리고, 점선을 움직일 때마다 차이를 적어요", () => {
+    const MINE = TRAY_COPY.mine;
+    // 주소로 바로 열었으면 견줄 알이 없어서, 점선만 있고 아무 알도 권하지 않아요.
+    const direct = render(<MyPill />);
+    expect(direct.container.querySelectorAll(".bl-tray .bl-px")).toHaveLength(0);
+    expect(direct.container.querySelectorAll(".bl-tray .bl-ghost")).toHaveLength(1);
+    expect(direct.container.querySelector(".bl-mine__seen")).toBeNull();
+    expect(direct.container.textContent).toContain(MINE.body);
+    direct.unmount();
+
+    render(<PillFit pill={heavy} />);
+    fireEvent.click(screen.getByRole("link", { name: COPY.compare }));
+    cleanup();
+    const { container } = render(<MyPill />);
+    const status = () => container.querySelector(".bl-mine__seen [role=status]")!.textContent;
+    expect(container.querySelectorAll(".bl-tray .bl-px")).toHaveLength(1);
+    expect(container.querySelectorAll(".bl-tray .bl-ghost:not([data-filled])")).toHaveLength(1);
+    expect(container.textContent).toContain(MINE.bodySeen);
+    expect(container.querySelector(".bl-mine__seen")!.textContent).toContain(`${MINE.seen} ${heavy.name}, ${aboutSize(heavy.length, heavy.width)}`);
+    // 처음 점선은 이 분의 알이 아니라서, 맞추기 전에는 차이를 적지 않아요.
+    expect(status()).toBe(MINE.before);
+    for (const value of [12, 20]) {
+      fireEvent.change(screen.getByLabelText(MINE.length), { target: { value: String(value) } });
+      const { length, width } = compare(heavy, { length: value, width: 8 });
+      expect(status()).toBe(MINE.versus(TRAY_COPY.list.diff(length, width)));
+      expect(screen.getByRole("img").getAttribute("aria-label")).toBe(MINE.sceneSeen(heavy.name, value, 8));
+    }
+    act(() => setMine(heavy));
+    expect(status()).toBe(MINE.same);
+    // 보던 알은 이 탭에만 적어 둬요. 읽을 수 없는 글이면 없는 것으로 봐요.
+    expect(window.localStorage.getItem(SEEN.key)).toBeNull();
+    expect(SEEN.parse(window.sessionStorage.getItem(SEEN.key)!)).toEqual({ code: pillsCode([heavy]), name: heavy.name });
+    expect(SEEN.parse(JSON.stringify({ code: "x", name: "가" }))).toBeNull();
+  });
+
   it("담은 알이 없으면 쟁반으로 가는 길을, 있으면 보낼 링크와 빼기를 보여 줘요. 링크에는 신고번호와 그림 값만 있어요", () => {
     render(<SendPills items={items} />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(TRAY_STATUS_COPY.unpicked.title);
@@ -203,6 +241,56 @@ describe("대 보기와 담기", () => {
     expect(link).toMatch(/^\/ask\/(2099\d{10}_\d+_\d+_[a-z]_[a-z]+-[lpd]c?\.?){2}$/);
     fireEvent.click(screen.getByRole("button", { name: ASK_COPY.send.removeLabel(heavy.name) }));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ASK_COPY.send.title(1));
+  });
+});
+
+describe("종류를 고르는 줄", () => {
+  const options = ["모두 50", "오메가3 12", "유산균 9", "그 밖 4"].map((text, at) => ({ href: `/pills/${at}`, text, chosen: at === 2 }));
+  const sizes = { clientWidth: 300, scrollWidth: 900 };
+  const scrollTo = vi.fn();
+  const arrows = (container: HTMLElement) => [...container.querySelectorAll<HTMLElement>(".bl-kinds__go")].map((button) => button.dataset.way);
+
+  beforeEach(() => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.assign(Element.prototype, { scrollTo });
+    for (const key of ["clientWidth", "scrollWidth"] as const) vi.spyOn(Element.prototype, key, "get").mockImplementation(() => sizes[key]);
+    // 한 칸의 폭은 200px, 사이는 8px이에요.
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
+      return [...this.parentElement!.children].indexOf(this) * 208;
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("더 있는 쪽에만 화살표가 있고, 누르면 잘려 있던 종류가 통째로 보이게 밀어요. 모든 종류는 늘 링크로 있어요", () => {
+    const { container } = render(<KindStrip label="종류" options={options} />);
+    const row = container.querySelector(".bl-kinds__row")!;
+    const at = (left: number) => {
+      row.scrollLeft = left;
+      fireEvent.scroll(row);
+      return arrows(container);
+    };
+    expect(screen.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("aria-current")])).toEqual(options.map(({ text, chosen }) => [text, chosen ? "page" : null]));
+    // 열 때 고른 종류가 보이는 자리로 밀어요.
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 2 * 208 - 50, behavior: "instant" });
+    expect(at(0)).toEqual(["after"]);
+    fireEvent.click(container.querySelector('[data-way="after"]')!);
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 208 - 48 });
+    expect(at(200)).toEqual(["before", "after"]);
+    fireEvent.click(container.querySelector('[data-way="before"]')!);
+    // 둘째 칸이 왼쪽 화살표에 잘려 있어서, 그 칸의 오른쪽 끝을 오른쪽 화살표 옆에 맞춰요.
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 208 + 200 - 300 + 48 });
+    expect(at(600)).toEqual(["before"]);
+  });
+
+  it("다 들어가면 화살표가 없어요", () => {
+    sizes.scrollWidth = 300;
+    expect(arrows(render(<KindStrip label="종류" options={options} />).container)).toEqual([]);
+    sizes.scrollWidth = 900;
   });
 });
 

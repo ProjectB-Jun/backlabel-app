@@ -91,6 +91,13 @@ export interface TrayAnswer {
   size: string | null;
   /** 하루에 몇 알인지 말한 자리. 찾지 못했으면 null. */
   count: string | null;
+  /**
+   * 알의 길이를 mm나 cm로 적은 자리, 삼키기를 말한 자리, 회수나 행정처분을 말한 자리. 찾지 못했으면 null. 예전에 만든 파일에는
+   * 없어요. 그때는 세지 않은 것이라, 없다고 적으면 안 돼요.
+   */
+  length?: string | null;
+  swallow?: string | null;
+  record?: string | null;
 }
 
 /** 신고를 몇 건이나 읽는지. */

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ActionLink,
   BottleIntro,
   BottleShelf,
   PageIntro,
@@ -14,8 +15,9 @@ import {
   WeekChange,
   type SourceProps,
 } from "@/components";
-import { HOME_COPY, SITE_COPY, WATCH_COPY } from "@/lib/copy";
+import { HOME_COPY, SITE_COPY, TRAY_COPY, WATCH_COPY } from "@/lib/copy";
 import { HOME, HOME_PAGE, pageCatalog, pageMetadata } from "@/lib/seo";
+import { SINGLE_PAGES } from "@/lib/seo/routes";
 import { homeShelf, trayIfReadable } from "@/lib/snapshot";
 import {
   BOTTLE_COUNT,
@@ -28,7 +30,7 @@ import {
   toRanked,
   toWatch,
 } from "./shelf-view";
-import { pillHrefs } from "./tray-view";
+import { answerFacts, pillHrefs, sourceOf } from "./tray-view";
 
 /** 10분마다 새로 그려요. 저장본은 하루에 몇 번만 바뀌어요. */
 export const revalidate = 600;
@@ -58,6 +60,7 @@ export default async function Home() {
   const { category, entries, weekStart } = shelf;
   const ranking: SourceProps = { weekStart, sourceUrl: category.sourceUrl, kind: "category" };
   const moved = movedEntries(namedEntries(shelf), MOVED_COUNT);
+  const facts = tray && answerFacts(tray);
   return (
     <main>
       <Wall>
@@ -74,6 +77,29 @@ export default async function Home() {
           source={{ ...ranking, external: checkedSources(shelf) }}
         />
       </Wall>
+      {tray && facts ? (
+        <Section id="answers" title={facts.title}>
+          <p>{facts.body}</p>
+          <dl className="bl-facts">
+            {facts.rows.map(({ kind, label, value }) => (
+              <div key={kind}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {facts.pair ? <p>{facts.pair}</p> : null}
+          <p>
+            <ActionLink href={SINGLE_PAGES.pills}>{TRAY_COPY.answers.go}</ActionLink>
+          </p>
+          <p>
+            <ActionLink href={`${SINGLE_PAGES.how}#counted`} variant="plain">
+              {TRAY_COPY.answers.how}
+            </ActionLink>
+          </p>
+          <SourceAttribution {...sourceOf(tray)} folded />
+        </Section>
+      ) : null}
       <Section title={WATCH_COPY.list.title}>
         <WatchList items={namedEntries(shelf).map(toWatch)}>
           <SourceAttribution {...ranking} external={checkedSources(shelf)} folded />
